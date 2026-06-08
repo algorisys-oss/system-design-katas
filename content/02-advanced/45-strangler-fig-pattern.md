@@ -144,6 +144,21 @@ value-delivering throughout**. Make it work with an **API gateway, zero-downtime
 }
 ```
 
+## Recap — key terms
+
+Flip each card to check yourself, then move through the deck:
+
+```flashcards
+{ "title": "Strangler fig pattern — key terms", "cards": [
+  { "front": "Strangler fig pattern", "back": "Modernize a legacy system incrementally: build the new system around the old, reroute functionality piece by piece, and retire the legacy gradually until it's gone." },
+  { "front": "Big-bang rewrite", "back": "Build a whole new system then switch over at once. A classic failure mode: chases a moving target, delivers value only at the end, and risks a catastrophic cutover." },
+  { "front": "Facade / router", "back": "An API gateway, reverse proxy, or routing layer in front of everything that decides per request whether to send it to legacy or new, enabling gradual, reversible, canary migration." },
+  { "front": "Anti-corruption layer", "back": "A DDD translation layer between new and legacy so the legacy model and assumptions don't contaminate the new system's cleaner design." },
+  { "front": "Coexistence (shared data)", "back": "Old and new run together during migration; use zero-downtime techniques (dual-write, sync, CDC) so both stay consistent, keeping a clear source of truth." },
+  { "front": "When NOT to use it", "back": "For small systems, a clean rewrite may be simpler than the facade and coexistence machinery; the strangler fig shines for large, business-critical, long-lived systems." }
+] }
+```
+
 ## Key takeaways
 
 - The **strangler fig pattern** modernizes legacy systems **incrementally**: a **facade/router** in

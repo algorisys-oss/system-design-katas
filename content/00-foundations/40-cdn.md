@@ -124,6 +124,21 @@ images. The main caution is **not caching personalized/sensitive data at shared 
 }
 ```
 
+## Recap — key terms
+
+Flip each card to check yourself, then move through the deck:
+
+```flashcards
+{ "title": "CDN — key terms", "cards": [
+  { "front": "CDN (Content Delivery Network)", "back": "Caching applied geographically: copies of your content live on edge servers worldwide, so users are served from the nearest edge instead of a distant origin." },
+  { "front": "Edge server", "back": "A CDN server in/near a user's city that holds cached copies of content. A hit serves it in milliseconds with no cross-region trip." },
+  { "front": "Origin", "back": "Your source servers. The edge fetches from origin only on a miss, then caches the copy; the origin serves content once instead of millions of times." },
+  { "front": "Cache busting", "back": "Giving a changed file a new URL (e.g. logo.abc123.png with a content hash) so it becomes a new cache key and is fetched fresh, while old URLs stay cached." },
+  { "front": "Purge / invalidation", "back": "Explicitly clearing a cached asset at CDN edges so the next request refetches from origin — one standard fix for stale content after a redeploy." },
+  { "front": "What not to cache at a shared edge", "back": "Personalized or sensitive per-user data (bank balance, private dashboards) — caching it at a shared edge risks serving one user's data to another." }
+] }
+```
+
 ## Key takeaways
 
 - A **CDN** caches content on **edge servers near users**, turning long cross-region trips into short

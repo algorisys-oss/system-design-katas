@@ -137,6 +137,17 @@ key) also fits a key-value store perfectly.
 }
 ```
 
+The redirect status code is a dial between offloading work to clients and keeping control on your server:
+
+```tradeoff
+{ "title": "301 (permanent) vs 302 (temporary) for redirects?", "axis": { "left": "301 — cacheable / fast", "right": "302 — controlled / measurable" }, "steps": [
+  { "label": "301 permanent", "detail": "Browsers and intermediaries cache the redirect, so repeat visits may skip your server entirely — best latency and load, but you can't count those clicks or easily change the target." },
+  { "label": "301 + own cache", "detail": "Lean on a permanent redirect for offload when the mapping is fixed and raw performance matters most; suitable when analytics aren't needed." },
+  { "label": "302 + own cache", "detail": "Route visits through your server for control while serving the mapping from your own cache for speed — a middle ground when you want both analytics and low latency." },
+  { "label": "302 temporary", "detail": "Every visit hits your server, enabling click analytics and target changes, at the cost of more load. The right call when click analytics matter." }
+] }
+```
+
 ## 5 · Apply the trade-offs you've learned
 
 - **Caching (the big one):** because it's read-heavy, a cache fronting the DB serves the vast majority
@@ -210,6 +221,21 @@ Notice the shape of what we did — it's reusable for *any* design problem:
   "answer": 1,
   "explanation": "Since a short→long mapping is effectively immutable, prioritizing availability (always redirect) over strict consistency is the right CAP call for reads."
 }
+```
+
+## Recap — key terms
+
+Flip each card to check yourself, then move through the deck:
+
+```flashcards
+{ "title": "URL shortener capstone — key terms", "cards": [
+  { "front": "Why establish 'read-heavy' first?", "back": "Redirects vastly outnumber creations (often 100:1+), so it drives the whole architecture toward optimizing the read path: cache aggressively, use replicas, make redirects a cheap key lookup." },
+  { "front": "Base62 encoding", "back": "Using a-z A-Z 0-9 to keep codes short: 62⁷ ≈ 3.5 trillion codes in just 7 characters — far more than a 5-year estimate needs." },
+  { "front": "Hash vs counter for short codes", "back": "Hashing the URL dedups same URLs but must handle collisions; a counter + base62 is unique by construction but needs a distributed unique ID source." },
+  { "front": "301 vs 302 redirect", "back": "301 (permanent) is cacheable by browsers — fast, less load, but no click counting. 302 (temporary) routes every visit through your server — enables analytics and target changes at higher load." },
+  { "front": "Why an AP-leaning read path?", "back": "Short→long mappings rarely change, so brief staleness is harmless; serving a cached redirect always beats erroring. Favoring availability over strict consistency is the right CAP call for reads." },
+  { "front": "Thundering herd on a viral link", "back": "When a hot cache key expires, millions of requests can stampede the DB. Mitigate with single-flight/locking (one reload) and TTL jitter (avoid synchronized expiry)." }
+] }
 ```
 
 ## Key takeaways

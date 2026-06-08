@@ -86,6 +86,12 @@ a single Redis lock is usually adequate.
 }
 ```
 
+The "why" behind the lock sets how much machinery you need — slide from pure efficiency to strict correctness:
+
+```tradeoff
+{ "title": "How much rigor does your distributed lock need?", "axis": { "left": "Efficiency (dup-work)", "right": "Correctness (no double-effect)" }, "steps": [ { "label": "Single Redis TTL lock", "detail": "Lock only avoids duplicate work (e.g. regenerating a cache entry). If it briefly fails and two holders run, it's wasteful but harmless — a plain SET NX EX is adequate." }, { "label": "Redis lock + fencing tokens", "detail": "Pushing toward correctness: keep the simple lock but have the resource reject any operation carrying a token lower than the highest it has seen, fencing out stale holders." }, { "label": "Consensus-backed lock + fencing", "detail": "Correctness-critical (double-charge, corruption): use etcd/ZooKeeper for ordered, fenceable acquisition rather than relying on Redis timing/clock assumptions." } ] }
+```
+
 ## In the wild
 
 - **Consensus-backed locks** (ZooKeeper, etcd) are the safe choice for correctness-critical mutual
@@ -140,6 +146,14 @@ ideally a **consensus-backed** service; a plain Redis TTL lock suits **efficienc
   "answer": 1,
   "explanation": "Efficiency locks tolerate rare double-execution (just wasted work); correctness locks need fencing tokens + ideally consensus-backed services."
 }
+```
+
+## Recap — key terms
+
+Flip each card to check yourself, then move through the deck:
+
+```flashcards
+{ "title": "Distributed locks — key terms", "cards": [ { "front": "Distributed lock", "back": "Mutual exclusion across processes/machines — at most one holder of a named lock at a time, coordinated through a shared service (Redis, ZooKeeper/etcd, a database)." }, { "front": "Lease / TTL", "back": "An auto-expiry on a lock so a crashed holder's lock frees and others can acquire it. Provides liveness, but a paused holder's lease can expire mid-work." }, { "front": "Fencing token", "back": "A monotonically increasing token returned on each acquisition; the protected resource rejects any operation carrying a token lower than the highest it has seen, fencing out stale holders." }, { "front": "Efficiency vs correctness", "back": "Why you hold the lock: efficiency avoids duplicate work (failure merely wasteful); correctness prevents wrong results (failure is a disaster needing fencing + consensus)." }, { "front": "Redlock", "back": "A multi-Redis-instance locking algorithm, contested because it still depends on timing/clock assumptions and provides no fencing — so it's unsafe for correctness-critical locks." }, { "front": "Liveness vs safety", "back": "A TTL gives liveness (the lock frees if a holder dies) but can't guarantee safety (at-most-one) since you can't tell slow from dead; fencing tokens provide the safety." } ] }
 ```
 
 ## Key takeaways

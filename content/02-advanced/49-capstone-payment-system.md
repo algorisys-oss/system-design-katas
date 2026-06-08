@@ -136,6 +136,12 @@ correct" isn't good enough for money**.
   idempotency + outbox + saga) → verify (reconciliation) → trade-offs. Compare with the KV capstone:
   **same toolkit, opposite priorities** — the essence of system design.
 
+Slide the dial to see how the same toolkit serves opposite priorities, from the KV store's stance to the payment system's:
+
+```tradeoff
+{ "title": "When uncertain, stay available or stay correct?", "axis": { "left": "Availability-first (AP)", "right": "Correctness-first (CP)" }, "steps": [ { "label": "Always writable (KV store)", "detail": "The Dynamo-style KV store stays available no matter what, accepting eventual consistency and conflict resolution — a brief inconsistency in a cart is acceptable." }, { "label": "Tolerate then reconcile", "detail": "Embrace at-least-once delivery and idempotency so retries are safe, and verify after the fact — accept some divergence as long as it's caught and repaired." }, { "label": "Hold or reject when unsure", "detail": "When the system is uncertain (e.g. a provider timeout), it prefers to hold or reject rather than risk a wrong charge — fail safe toward correctness." }, { "label": "Provably correct, audited", "detail": "Money must never be lost, double-charged, or created; double-entry ledgers, idempotency, and reconciliation make conservation and auditability structural — correctness above all." } ] }
+```
+
 ## Self-test
 
 ```quiz
@@ -178,6 +184,14 @@ correct" isn't good enough for money**.
   "answer": 1,
   "explanation": "Like anti-entropy reconciling replicas, reconciliation compares your ledger against the provider's and repairs discrepancies — 'probably correct' isn't enough for money."
 }
+```
+
+## Recap — key terms
+
+Flip each card to check yourself, then move through the deck:
+
+```flashcards
+{ "title": "Payment system design — key terms", "cards": [ { "front": "Exactly-once in effect", "back": "Since exactly-once delivery is impossible, payments combine at-least-once delivery with idempotency so retries/duplicates don't double-apply — effectively-once money movement." }, { "front": "Idempotency key", "back": "A unique key per payment intent sent on every (re)try; the service records key + result and returns the original result on a repeat instead of charging again." }, { "front": "Double-entry ledger", "back": "The source of truth: each movement is a balanced debit + credit in one ACID transaction, so money is conserved (sums to zero), auditable, and balances are derived, not mutated." }, { "front": "Transactional outbox", "back": "Emit payment events atomically with the ledger write (no dual-write), so downstream fulfillment and notifications reliably react to a committed payment." }, { "front": "Saga", "back": "Multi-step flows (reserve → charge → fulfill → release) using local transactions plus compensations on failure, since you can't 2PC an external provider." }, { "front": "Reconciliation", "back": "A background job comparing the internal ledger against the provider's records, flagging and repairing drift — the financial analogue of anti-entropy." } ] }
 ```
 
 ## Key takeaways

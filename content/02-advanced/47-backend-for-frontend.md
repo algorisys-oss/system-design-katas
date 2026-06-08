@@ -142,6 +142,21 @@ across BFFs** and **scope creep** (keep core logic in the services).
 }
 ```
 
+## Recap — key terms
+
+Flip each card to check yourself, then move through the deck:
+
+```flashcards
+{ "title": "Backend for Frontend — key terms", "cards": [
+  { "front": "Backend for Frontend (BFF)", "back": "A dedicated backend layer per client type (mobile/web/TV) that aggregates, transforms, and tailors downstream data into exactly the shape that client needs." },
+  { "front": "Over-fetching / under-fetching", "back": "A generic API returns one fixed shape: mobile over-fetches large payloads it doesn't need, while rich web clients under-fetch. A BFF returns right-sized payloads per client." },
+  { "front": "BFF aggregation", "back": "The BFF makes the multiple downstream service calls and combines them server-side, so the client makes one call per screen instead of seven — cutting round trips, great for high-latency mobile." },
+  { "front": "BFF vs API gateway", "back": "A gateway is one shared entry point for cross-cutting concerns (auth, rate limiting, routing) for all clients; a BFF is one per client type doing client-specific aggregation/shaping. They coexist." },
+  { "front": "BFF vs GraphQL", "back": "GraphQL lets each client query exactly the fields it wants from one endpoint — tailoring via the query, not a separate backend. BFF tailors on the server; some teams use GraphQL as the BFF." },
+  { "front": "BFF pitfalls", "back": "Duplication of shared logic across BFFs (extract common pieces), more services to run/own, and scope creep — keep core business logic in the domain services, not the BFF." }
+] }
+```
+
 ## Key takeaways
 
 - A **BFF** is a **dedicated backend per client type** (mobile/web/TV) that **aggregates and tailors**

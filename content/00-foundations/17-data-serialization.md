@@ -53,6 +53,17 @@ Two big axes:
 }
 ```
 
+Where you sit on this dial depends on call volume and who reads the messages — drag from low-volume reach to high-volume efficiency:
+
+```tradeoff
+{ "title": "Text format or binary+schema?", "axis": { "left": "Text (JSON/XML)", "right": "Binary+schema (Protobuf/Avro)" }, "steps": [
+  { "label": "Public web API", "detail": "JSON: broad compatibility and debuggability win. Any client can read it, humans can inspect it, no schema or codegen needed — verbosity is an acceptable cost." },
+  { "label": "Config / low volume", "detail": "Still text. Readability and editing by hand matter more than bytes; the parse cost is negligible at low call rates." },
+  { "label": "Internal microservices", "detail": "Lean binary+schema. Shared .proto enforces the contract; smaller, faster messages cut bandwidth and latency across many service-to-service calls." },
+  { "label": "Hot, high-volume path", "detail": "Binary+schema. At 100k req/s of large nested objects, JSON's repeated field names and parse CPU become the bottleneck; Protobuf shrinks size several-fold and frees CPU." }
+] }
+```
+
 ## Build it up — schema evolution (the part that bites in production)
 
 Services deploy independently, so the *real* question isn't "which is smaller" but **"what happens
@@ -125,6 +136,21 @@ and safe evolution on hot internal paths.
   "answer": 1,
   "explanation": "Forward compatibility = older readers tolerate newer data, which lets services deploy independently."
 }
+```
+
+## Recap — key terms
+
+Flip each card to check yourself, then move through the deck:
+
+```flashcards
+{ "title": "Data serialization — key terms", "cards": [
+  { "front": "Serialization", "back": "Flat-packing an in-memory object into a linear sequence of bytes so it can be shipped to another machine or language, then reassembled (deserialized) on the other side." },
+  { "front": "Text vs binary formats", "back": "Text (JSON, XML) is human-readable, self-describing, universal, but verbose and slower. Binary (Protobuf, Avro, MessagePack) is compact and fast, often schema-driven, but not human-readable." },
+  { "front": "Schema-driven format", "back": "A format where both sides share a schema definition (e.g. a .proto). It enables compact encoding, fast parsing, and safe evolution but needs codegen/tooling." },
+  { "front": "Backward compatibility", "back": "New code can read data written by old code." },
+  { "front": "Forward compatibility", "back": "Old code can safely read data written by newer code, e.g. by ignoring unknown fields. This is what lets services deploy independently." },
+  { "front": "Schema registry", "back": "A service (e.g. with Kafka) that enforces compatibility rules so a bad schema change can't be deployed." }
+] }
 ```
 
 ## Key takeaways

@@ -122,6 +122,14 @@ consistency needs, query patterns, and real scale** — not by which sounds more
 }
 ```
 
+## Recap — key terms
+
+Flip each card to check yourself, then move through the deck:
+
+```flashcards
+{ "title": "SQL vs NoSQL — key terms", "cards": [ { "front": "SQL (relational)", "back": "Structured tables with a fixed schema, related via keys, queried/joined/aggregated with SQL. Offers ACID transactions and strong consistency; scales up, harder to scale writes horizontally." }, { "front": "NoSQL", "back": "Umbrella for non-relational stores that relax rigid schema and the relational model to gain flexibility and scale. Includes document, key-value, wide-column, and graph families." }, { "front": "Document store (e.g. MongoDB)", "back": "NoSQL family for flexible, nested records such as a product catalog." }, { "front": "Wide-column store (e.g. Cassandra)", "back": "NoSQL family built for huge write volume across many nodes, e.g. events and time-series data." }, { "front": "Schema-on-read vs schema-on-write", "back": "'Schemaless' NoSQL interprets structure when reading (schema-on-read); SQL enforces it on write. The schema doesn't vanish — it moves to your application code." }, { "front": "Polyglot persistence", "back": "Using multiple databases per workload in one system, e.g. PostgreSQL for orders, Redis for sessions, Elasticsearch for search, S3 for blobs." } ] }
+```
+
 ## Key takeaways
 
 - **SQL** = fixed schema, joins, ad-hoc queries, ACID, strong consistency; **NoSQL** = flexible

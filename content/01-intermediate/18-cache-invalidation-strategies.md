@@ -52,6 +52,12 @@ retire stale copies. The main strategies, from simplest to most precise:
 }
 ```
 
+Drag the TTL dial to feel the freshness-vs-hit-rate trade:
+
+```tradeoff
+{ "title": "How long should a cache TTL be?", "axis": { "left": "Short TTL", "right": "Long TTL" }, "steps": [ { "label": "Near-zero TTL", "detail": "Almost always fresh, but entries expire constantly so most requests miss and hammer the source; synchronized expirations invite stampedes." }, { "label": "Short TTL", "detail": "Fresher data, lower staleness window, but a reduced hit rate means more load on the database." }, { "label": "Long TTL", "detail": "Higher hit rate and less source load, but data can stay stale for up to the TTL window after a change." }, { "label": "Very long / no expiry", "detail": "Maximum hit rate, but un-invalidated data stays stale indefinitely; you need explicit invalidation to retire copies." } ] }
+```
+
 ## Build it up — precise and resilient strategies
 
 - **Event-driven invalidation:** when data changes, publish a change event (via pub/sub — next
@@ -125,6 +131,14 @@ just a tiny TTL, which sacrifices hit rate and invites herds.
   "answer": 1,
   "explanation": "Pub/sub change events let many caches invalidate the right keys without every writer knowing every cache."
 }
+```
+
+## Recap — key terms
+
+Flip each card to check yourself, then move through the deck:
+
+```flashcards
+{ "title": "Cache invalidation strategies — key terms", "cards": [ { "front": "Stale copy", "back": "A cached copy whose source data has since changed; invalidation is how you retire stale copies so readers stop getting outdated values." }, { "front": "TTL (expiry)", "back": "An entry auto-expires after N seconds. Simple and self-healing; short TTL = fresher but lower hit rate, long TTL = higher hit rate but staler." }, { "front": "Write-invalidate (delete-on-write)", "back": "Delete the cache key whenever its data is written, making it fresh right after a write — but you must wire it into every write path." }, { "front": "Event-driven invalidation", "back": "On a data change, publish a change event via pub/sub; caches across services subscribe and invalidate affected keys. The scalable cross-service answer." }, { "front": "Versioned keys / key bumping", "back": "Embed a version in the key (product:7:v5). Bump it to v6 to invalidate; old entries are never read again and expire on their own, avoiding races and mass deletes." }, { "front": "Stale-while-revalidate", "back": "Serve the stale value immediately while asynchronously refreshing it in the background — low latency, eventual freshness, and stampede protection." } ] }
 ```
 
 ## Key takeaways

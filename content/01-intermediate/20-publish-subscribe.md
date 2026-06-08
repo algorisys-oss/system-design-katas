@@ -138,6 +138,21 @@ whether each message needs **one** handler or **many**.
 }
 ```
 
+## Recap — key terms
+
+Flip each card to check yourself, then move through the deck:
+
+```flashcards
+{ "title": "Publish/Subscribe — key terms", "cards": [
+  { "front": "Publish/subscribe (pub/sub)", "back": "A messaging pattern where publishers emit messages to a topic and every subscriber gets its own copy — broadcast/fan-out, versus a queue's deliver-to-one." },
+  { "front": "Topic", "back": "The channel publishers send to; it delivers a copy of each message to every registered subscriber, decoupling the publisher from who listens." },
+  { "front": "Fan-out", "back": "One published event reaches many independent subscribers, each reacting for its own purpose (email, inventory, analytics, search)." },
+  { "front": "Loose coupling in pub/sub", "back": "The publisher emits an event without knowing its subscribers, so consumers can be added or removed without changing the source." },
+  { "front": "Topic-to-queues composition", "back": "A topic fans out into a durable per-subscriber queue; each subscriber's workers drain its queue for reliable, at-least-once, scalable processing." },
+  { "front": "Pub/sub delivery semantics", "back": "Typically at-least-once and asynchronous, so subscribers must be idempotent and reactions are eventually consistent." }
+] }
+```
+
 ## Key takeaways
 
 - **Pub/sub** broadcasts each message to **every subscriber** (fan-out) via **topics**; a **queue**

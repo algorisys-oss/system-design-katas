@@ -147,6 +147,14 @@ random one" instinct is the whole game in system design.
 }
 ```
 
+## Recap — key terms
+
+Flip each card to check yourself, then move through the deck:
+
+```flashcards
+{ "title": "How computers work — key terms", "cards": [ { "front": "CPU", "back": "The decision maker. Runs a tight fetch–decode–execute loop billions of times per second. Everything else exists to feed this loop." }, { "front": "RAM", "back": "Fast (nanoseconds) but volatile working memory holding the programs and data in use right now. Limited and relatively expensive per GB." }, { "front": "Storage (SSD/HDD)", "back": "The persistent library: cheap per GB and survives power off, but orders of magnitude slower than RAM. Files live here until needed." }, { "front": "I/O", "back": "The doors of the machine — keyboard/mouse in, screen/speakers out, and crucially the network card, the road to every other machine." }, { "front": "Bottleneck", "back": "The one slow part that sets the pace for everything else. Almost every performance problem is the CPU waiting on a slower tier." }, { "front": "Access-time ladder", "back": "Speed shape: CPU register < cache < RAM (~100 ns) < SSD (~100 µs, ~1000×) < network round trip (~1–100 ms). Why we cache and keep hot data in RAM." } ] }
+```
+
 ## Key takeaways
 
 - A computer is four cooperating parts — **CPU, RAM, storage, I/O** — wired together by the bus,

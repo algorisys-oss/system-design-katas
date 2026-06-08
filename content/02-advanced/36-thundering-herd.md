@@ -145,6 +145,21 @@ locks), plus **circuit breakers/caps** for retries. **Backoff without jitter** s
 }
 ```
 
+## Recap — key terms
+
+Flip each card to check yourself, then move through the deck:
+
+```flashcards
+{ "title": "Thundering herd — key terms", "cards": [
+  { "front": "Thundering herd", "back": "A synchronized spike of many actors doing the same work at the same instant, overwhelming a resource. The danger is the synchronization, not the total volume over time." },
+  { "front": "Cache stampede", "back": "A hot cache key expires (or is evicted) and all concurrent requests miss simultaneously, all hitting the DB to recompute the same value at once." },
+  { "front": "Jitter", "back": "Adding randomness so actions spread out instead of aligning — randomized cache TTLs and randomized retry backoff so clients don't act in lockstep. The single most important defense." },
+  { "front": "Request coalescing / single-flight", "back": "When many requests need the same uncached value, let one do the work while the others wait for and share that result, collapsing identical recomputations into one." },
+  { "front": "Stale-while-revalidate / early refresh", "back": "Refresh a hot key in the background before it expires (or have one request probabilistically refresh ahead of time) so the key never hard-expires under load." },
+  { "front": "Why backoff alone fails", "back": "Exponential backoff without jitter only changes how long clients wait, not whether they're synchronized — they retry in lockstep at the same longer intervals, still herding." }
+] }
+```
+
 ## Key takeaways
 
 - A **thundering herd** is a **synchronized** spike of identical work overwhelming a resource — **cache

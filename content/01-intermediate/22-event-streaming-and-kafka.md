@@ -78,6 +78,16 @@ broker cluster) than a simple queue, and you must size retention and partitions 
 }
 ```
 
+Retention is the dial you size deliberately — drag from short windows to keeping the log forever:
+
+```tradeoff
+{ "title": "How long should you retain the event log?", "axis": { "left": "Short retention (hours)", "right": "Retain forever" }, "steps": [
+  { "label": "Hours", "detail": "Cheapest storage and lightest ops, but replay is limited to a short window — fine for transient hand-off, useless for reprocessing history or late-joining consumers." },
+  { "label": "Days", "detail": "Enough to recover from a consumer bug or backfill recent data (e.g. the data-science 30-day reprocess), at moderate storage cost — a common default." },
+  { "label": "Forever (with compaction)", "detail": "New services can consume from the beginning of time and the log can act as a source of truth; log compaction keeps the latest per key to bound size, but you pay the most storage and ops." }
+] }
+```
+
 ## In the wild
 
 - **Apache Kafka** is the dominant event-streaming platform (also Pulsar, AWS Kinesis, Redpanda);
@@ -131,6 +141,21 @@ accept its heavier operational model.
   "answer": 1,
   "explanation": "Each partition is an ordered log; keying events routes related events to one partition to preserve their order, while many partitions give parallelism."
 }
+```
+
+## Recap — key terms
+
+Flip each card to check yourself, then move through the deck:
+
+```flashcards
+{ "title": "Event Streaming & Kafka — key terms", "cards": [
+  { "front": "Event stream (vs message queue)", "back": "A durable, append-only log: events are appended and retained, and consumers read by offset without deleting — unlike a queue, where a consumed message is removed." },
+  { "front": "Partition", "back": "An append-only, ordered log that a topic is split into. Order is guaranteed within a partition; many partitions give parallelism." },
+  { "front": "Offset", "back": "A consumer's position in a partition. Advancing it means 'read up to here'; resetting it backward lets the consumer replay history." },
+  { "front": "Consumer group", "back": "A set of consumers with shared offsets. Different groups each get ALL events (fan-out); within one group, partitions are split among members (work-sharing)." },
+  { "front": "Retention", "back": "How long events are kept (hours to forever). Because events are retained, consumers can replay and late-joining consumers can read the past." },
+  { "front": "Replay / reprocessing", "back": "Rewinding offsets to re-read past events — for training new models, recovering from a consumer bug, or letting a new service consume from the beginning." }
+] }
 ```
 
 ## Key takeaways

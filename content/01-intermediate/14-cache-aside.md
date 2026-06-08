@@ -131,6 +131,14 @@ every write** (and use TTLs as a backstop). The sync is your responsibility, not
 }
 ```
 
+## Recap — key terms
+
+Flip each card to check yourself, then move through the deck:
+
+```flashcards
+{ "title": "Cache-aside — key terms", "cards": [ { "front": "Cache-aside (lazy loading)", "back": "The app orchestrates the cache: read the cache first; on a miss, load from the DB and lazily populate the cache. Only requested data ever gets cached." }, { "front": "Write rule for cache-aside", "back": "Update the database, then delete (invalidate) the cache key. The next read misses and reloads the fresh value from the source of truth." }, { "front": "Why delete instead of update on write?", "back": "Updating the cache in place invites a race where a slow read overwrites the key with a stale value. Deleting forces the next read to re-fetch the current DB value." }, { "front": "TTL as a backstop", "back": "A time-to-live on cached keys so any missed invalidation self-heals eventually, capping how long stale data can linger." }, { "front": "Cold start / stampede", "back": "After a restart or a hot key's expiry, many requests miss at once and hammer the DB. Mitigate with cache warming, single-flight, and TTL jitter." }, { "front": "Graceful degradation", "back": "If the cache is down, reads simply miss and fall back to the database. The app is slower and the DB sees more load, but it keeps serving correct data." } ] }
+```
+
 ## Key takeaways
 
 - **Cache-aside** = the **app** checks the cache, and on a miss loads the DB and lazily fills the cache

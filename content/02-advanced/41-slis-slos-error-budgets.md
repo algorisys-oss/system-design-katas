@@ -96,6 +96,17 @@ It reframes reliability from "never fail" to "fail no more than X," which:
 }
 ```
 
+Where you set the SLO is itself a dial between feature velocity and reliability spend:
+
+```tradeoff
+{ "title": "How high should you set the SLO?", "axis": { "left": "Lower SLO (more velocity)", "right": "Higher SLO (more reliability)" }, "steps": [
+  { "label": "Too low", "detail": "A lax SLO yields a huge error budget and maximum freedom to ship, but the service fails more than users will tolerate — you're under-investing in reliability." },
+  { "label": "99.9%-ish", "detail": "Often the user-perceived sweet spot: ~43 min of budget over 30 days to spend on deploys and experiments while users stay happy. Reliable enough, not wasteful." },
+  { "label": "99.99%+", "detail": "Each extra nine costs exponentially more in engineering and redundancy. The shrinking budget leaves little room for risk; justified only for genuinely critical paths." },
+  { "label": "100%", "detail": "The wrong target: impossibly expensive, imperceptible (users' own device/ISP fails more), and it eliminates the error budget — reviving the velocity-vs-reliability war." }
+] }
+```
+
 ## In the wild
 
 - **SRE practice** (Google's SRE books) formalizes SLI/SLO/error-budget; widely adopted (Datadog,
@@ -153,6 +164,21 @@ and stabilize). **100% is the wrong target**; pick **user-perceived** SLOs and *
   "answer": 1,
   "explanation": "The SLO (internal target) is set tighter than the SLA (customer contract) so breaching it warns you before you owe customers penalties."
 }
+```
+
+## Recap — key terms
+
+Flip each card to check yourself, then move through the deck:
+
+```flashcards
+{ "title": "SLIs, SLOs & error budgets — key terms", "cards": [
+  { "front": "SLI (Service Level Indicator)", "back": "A measured number — the actual reliability metric (e.g. % of requests served under 300ms, success rate, availability), ideally measured from the user's perspective." },
+  { "front": "SLO (Service Level Objective)", "back": "Your internal target for an SLI (e.g. 99.9% of requests succeed). It's the warning line you manage to and the basis of the error budget." },
+  { "front": "SLA (Service Level Agreement)", "back": "A contractual promise to customers, usually with penalties. Set deliberately looser than the SLO so you breach the SLO as a warning before owing customers." },
+  { "front": "Error budget", "back": "100% minus the SLO — the allowed amount of failure you're permitted to spend on deploys, experiments, and risk (e.g. 0.1% at a 99.9% SLO, ~43 min over 30 days)." },
+  { "front": "Error-budget decision rule", "back": "Budget remaining → ship features freely (reliable enough). Budget exhausted → freeze risky changes and focus on reliability until it recovers." },
+  { "front": "Burn rate", "back": "How fast you're consuming the error budget. Fast burn pages immediately; slow burn is a lower-urgency alert. Alert on burn rate, not every blip." }
+] }
 ```
 
 ## Key takeaways

@@ -127,6 +127,21 @@ authorization check** — UI hiding is convenience, not security.
 }
 ```
 
+## Recap — key terms
+
+Flip each card to check yourself, then move through the deck:
+
+```flashcards
+{ "title": "Authentication vs authorization — key terms", "cards": [
+  { "front": "Authentication (authn)", "back": "Proving who you are — verifying identity via password, token, or key. Happens first; failure returns 401 Unauthorized." },
+  { "front": "Authorization (authz)", "back": "Checking what you are allowed to do — permissions/roles per action. Happens after identity is known; failure returns 403 Forbidden." },
+  { "front": "Session (server-side)", "back": "Server stores session state and gives the client a session ID in a cookie. Easy to revoke (delete it), but needs shared session storage across servers." },
+  { "front": "JWT / bearer token", "back": "A signed token containing identity/claims, verified by signature with no server lookup. Stateless and scalable, but hard to revoke before it expires." },
+  { "front": "RBAC vs ABAC", "back": "RBAC: permissions granted via roles like admin. ABAC: rules over attributes, e.g. owner can edit own doc." },
+  { "front": "OAuth 2.0", "back": "Standard for delegated access (e.g. 'Sign in with Google'), issuing tokens that let an app act on your behalf without sharing your password." }
+] }
+```
+
 ## Key takeaways
 
 - **Authn = who you are (401); authz = what you may do (403).** Always authenticate first, then

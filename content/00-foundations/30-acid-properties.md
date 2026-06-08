@@ -70,6 +70,12 @@ performance*. Serializable is the strongest (as if fully sequential) but costs t
 }
 ```
 
+Slide the isolation dial and watch safety trade against concurrency:
+
+```tradeoff
+{ "title": "How strict should the isolation level be?", "axis": { "left": "More concurrency", "right": "More isolation" }, "steps": [ { "label": "Read Committed", "detail": "Weakest of the three here: prevents dirty reads but allows non-repeatable reads and lost updates. Highest concurrency/throughput; the default in PostgreSQL/Oracle/SQL Server." }, { "label": "Repeatable Read", "detail": "Stronger: rows you read stay stable within the transaction, cutting more anomalies. MySQL/InnoDB's default. Costs some throughput versus Read Committed." }, { "label": "Serializable", "detail": "Strongest: results are as if transactions ran one after another, eliminating concurrency anomalies. Costs the most throughput, so reserve it where double-booking-style bugs matter." } ] }
+```
+
 ## In the wild
 
 - **Relational databases (PostgreSQL, MySQL)** provide ACID transactions — the reason they're the
@@ -119,6 +125,14 @@ isolation deliberately.
   "answer": 1,
   "explanation": "Stronger isolation prevents more anomalies but serializes more, trading throughput for safety."
 }
+```
+
+## Recap — key terms
+
+Flip each card to check yourself, then move through the deck:
+
+```flashcards
+{ "title": "ACID properties — key terms", "cards": [ { "front": "Transaction", "back": "A group of operations treated as one logical unit: either the entire group takes effect or none of it does, and once committed it stays committed." }, { "front": "Atomicity", "back": "All steps of a transaction happen or none do. On failure the database rolls back partial changes, so there are no half-done transactions." }, { "front": "Consistency", "back": "A transaction moves the database from one valid state to another, keeping invariants/constraints (no negative balances, valid foreign keys, conserved totals)." }, { "front": "Isolation", "back": "Concurrent transactions don't corrupt each other's view; results are as if they ran sequentially, to the chosen isolation level." }, { "front": "Durability", "back": "Once a transaction is committed, the data is on stable storage (via write-ahead log / flush) and survives crashes and power loss." }, { "front": "Isolation levels", "back": "Read Committed, Repeatable Read, and Serializable trade more anomaly-prevention for less concurrency/throughput; Serializable is strongest but costs the most." } ] }
 ```
 
 ## Key takeaways

@@ -145,6 +145,14 @@ replacement for request/response. Match the style to whether the caller needs th
 }
 ```
 
+## Recap — key terms
+
+Flip each card to check yourself, then move through the deck:
+
+```flashcards
+{ "title": "Synchronous vs asynchronous communication — key terms", "cards": [ { "front": "Synchronous communication", "back": "Request/response where the caller waits on the line for the result. Immediate answer and simple to reason about, but couples the caller to the callee's uptime and latency." }, { "front": "Asynchronous communication", "back": "The caller sends a message and continues without waiting; the receiver processes it later. Decoupled and resilient, but gives up the immediate result." }, { "front": "Critical path stays sync, side effects go async", "back": "The dominant resilient pattern: keep must-happen-now work (payment) synchronous and offload can-happen-later work (email, analytics, indexing) to async messaging." }, { "front": "Temporal decoupling", "back": "An async benefit: sender and receiver needn't be up at the same time. A slow or down consumer just leaves the event waiting in the queue until it recovers." }, { "front": "Load leveling", "back": "A queue absorbs spikes so consumers process at their own pace (backpressure), instead of being overwhelmed by bursts of synchronous calls." }, { "front": "Cost of async (eventual consistency)", "back": "No inline result — you design for eventual consistency, run a broker, and handle duplicate/at-least-once delivery with idempotent consumers; flows are also harder to debug." } ] }
+```
+
 ## Key takeaways
 
 - **Sync** (request/response) gives an immediate result but **couples** caller to callee's uptime and

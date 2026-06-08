@@ -115,6 +115,14 @@ top-down so the cheap-to-change big picture is settled before the expensive deta
 }
 ```
 
+## Recap — key terms
+
+Flip each card to check yourself, then move through the deck:
+
+```flashcards
+{ "title": "HLD vs LLD — key terms", "cards": [ { "front": "High-Level Design (HLD)", "back": "The map: major components (services, DBs, caches, queues, load balancers), how they connect, and how data flows. Answers what the pieces are and how they fit." }, { "front": "Low-Level Design (LLD)", "back": "The street view: the internals of one component — its classes, data structures, schemas, APIs, and algorithms. Answers how a piece is actually built." }, { "front": "Altitude", "back": "The level of detail you design at. The core skill is choosing the right altitude for the question and switching deliberately between HLD and LLD." }, { "front": "Outside-in (top-down) design", "back": "Clarify requirements, do HLD first (components and data flow), then drill into LLD for critical parts, iterating between levels as details reveal HLD changes." }, { "front": "Why HLD before LLD", "back": "HLD is cheap to change (move a box); LLD is expensive (rewrite code). Settling the architecture first catches big mistakes while they are still cheap." } ] }
+```
+
 ## Key takeaways
 
 - **HLD = the map** (services, DBs, caches, queues, data flow, scaling/trade-offs); **LLD = the street

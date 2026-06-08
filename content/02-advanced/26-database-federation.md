@@ -143,6 +143,14 @@ still need sharding; large systems do **both**.
 }
 ```
 
+## Recap — key terms
+
+Flip each card to check yourself, then move through the deck:
+
+```flashcards
+{ "title": "Database federation — key terms", "cards": [ { "front": "Database federation (functional partitioning)", "back": "Splitting a database into multiple databases by function/domain — each owning a distinct set of tables for a business area (users DB | products DB | orders DB)." }, { "front": "Federation vs sharding", "back": "Federation splits by FEATURE/domain (different data → different DBs). Sharding splits one table's ROWS by a shard key (same data shape, divided across nodes)." }, { "front": "Main benefit of federation", "back": "Load isolation and independent scaling — each domain DB handles only its traffic, with smaller focused schemas; it's also the data side of microservices (database-per-service)." }, { "front": "Main cost of federation", "back": "No cross-database joins or transactions. You join in the application, denormalize, or use CQRS read models; coordinate cross-domain writes with sagas/outbox." }, { "front": "Federation then sharding", "back": "Federate first into per-domain databases; then shard whichever domain's table individually outgrows a node. Federation handles 'different things'; sharding handles 'too much of one thing'." } ] }
+```
+
 ## Key takeaways
 
 - **Database federation (functional partitioning)** splits a DB **by function/domain** (users | products

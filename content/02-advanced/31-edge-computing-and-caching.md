@@ -80,6 +80,17 @@ back to the region.
 }
 ```
 
+Where a given piece of work should live is a dial along the proximity spectrum — pushing outward buys latency, pulling inward buys consistency and capacity:
+
+```tradeoff
+{ "title": "Where should this work run along the edge -> origin spectrum?", "axis": { "left": "Edge (latency)", "right": "Origin (consistency / capacity)" }, "steps": [
+  { "label": "Edge function + cache", "detail": "Latency-sensitive, lightweight, mostly-stateless logic: auth/JWT checks, redirects, A/B routing, personalization, WAF, cached API responses — handled milliseconds from users, often without an origin round trip." },
+  { "label": "Edge KV / eventually-consistent state", "detail": "Read-mostly, staleness-tolerant data (config, feature flags, sessions) replicated to hundreds of PoPs. Fast reads everywhere; writes propagate asynchronously, so values can be briefly stale." },
+  { "label": "Region", "detail": "Your full app plus databases in a few datacenters, reached when the edge can't handle a request — closer than origin but with real coordination across replicas." },
+  { "label": "Origin / source of truth", "detail": "Strong consistency, ACID transactions, large datasets, and heavy compute live here. Coordination is feasible in one home region but cannot scale to hundreds of edge sites." }
+] }
+```
+
 ## In the wild
 
 - **Edge platforms:** Cloudflare Workers + KV/Durable Objects, AWS Lambda@Edge / CloudFront Functions,
@@ -137,6 +148,21 @@ personalization, API caching) **next to users**. Edge state is **eventually cons
   "answer": 1,
   "explanation": "With hundreds of locations, synchronous coordination is infeasible, so edge state is eventually consistent/read-optimized — keep strong-consistency work at the origin."
 }
+```
+
+## Recap — key terms
+
+Flip each card to check yourself, then move through the deck:
+
+```flashcards
+{ "title": "Edge computing & caching — key terms", "cards": [
+  { "front": "Edge computing", "back": "Pushing computation and small state (not just cached files) to network edge PoPs, so requests are handled as close to users as possible, often without reaching the origin region." },
+  { "front": "Point of presence (PoP)", "back": "An edge location, one of hundreds worldwide, where a CDN caches content and edge platforms run functions and hold small state milliseconds from users." },
+  { "front": "Edge functions", "back": "Lightweight code run at the PoP (Cloudflare Workers, Lambda@Edge, Fastly Compute) for auth/token checks, redirects, request rewriting, A/B routing, personalization, and bot/WAF filtering." },
+  { "front": "Edge key-value / state", "back": "Small, mostly-read, eventually-consistent data (config, flags, sessions) replicated to the edge, e.g. Workers KV. Read-optimized; writes propagate asynchronously." },
+  { "front": "Why edge state is eventually consistent", "back": "It spans hundreds of PoPs, so synchronous coordination is infeasible (speed-of-light limits). Use for read-mostly, staleness-tolerant data; route strong-consistency work to the region." },
+  { "front": "Proximity spectrum", "back": "Edge (closest, lowest latency) -> region (your full app + databases) -> origin (farthest, source of truth / heavy compute). Push latency-sensitive work outward, keep consistency-heavy work inward." }
+] }
 ```
 
 ## Key takeaways

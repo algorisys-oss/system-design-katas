@@ -115,6 +115,21 @@ might lose.
 }
 ```
 
+## Recap — key terms
+
+Flip each card to check yourself, then move through the deck:
+
+```flashcards
+{ "title": "Memory vs disk — key terms", "cards": [
+  { "front": "Volatile (RAM)", "back": "Memory loses all its contents when power is cut or the machine restarts. Fast to read/write (~100 ns) but cannot be trusted to keep data across restarts." },
+  { "front": "Persistent (disk)", "back": "Disk (SSD/HDD) keeps data even after power loss or restart. Slower than RAM (~100 µs–10 ms) and cheaper per GB, so it holds durable storage / the system of record." },
+  { "front": "fsync / flush", "back": "Forcing buffered data to actually reach stable storage. A successful write() may only land in an OS or disk buffer; durable systems fsync before acknowledging a commit." },
+  { "front": "Write-ahead log (WAL)", "back": "An on-disk append-only log a database flushes on commit, so an acknowledged write survives a crash even though the hot data lives in an in-memory buffer pool." },
+  { "front": "Buffer pool", "back": "A database's in-memory cache of hot data, kept for speed; paired with an on-disk WAL so the system gets both fast access and durability deliberately." },
+  { "front": "Durability is a spectrum", "back": "Ranges from single-disk → replicated across machines → replicated across regions. More copies survive more failures." }
+] }
+```
+
 ## Key takeaways
 
 - **Memory = fast + volatile; disk = slower + durable.** Speed vs persistence is the central trade-off.

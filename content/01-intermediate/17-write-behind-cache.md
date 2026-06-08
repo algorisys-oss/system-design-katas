@@ -75,6 +75,12 @@ To use write-behind for less-disposable data, you reduce the loss window and pro
 }
 ```
 
+Tuning the flush interval slides write-behind between maximum throughput and maximum durability:
+
+```tradeoff
+{ "title": "How aggressively should write-behind flush?", "axis": { "left": "Long interval (throughput)", "right": "Short interval (durability)" }, "steps": [ { "label": "Long flush interval", "detail": "Maximum batching and coalescing — a write storm collapses into a few cheap DB writes. But the loss window is large: a cache crash loses everything buffered since the last flush." }, { "label": "Moderate interval", "detail": "A balance: still benefits from batching repeated writes to hot keys, while bounding how many seconds of acknowledged writes a crash could lose." }, { "label": "Short flush interval", "detail": "Smaller loss window means less potential data loss, but you give up batching efficiency — fewer writes are coalesced, so the DB sees more frequent flushes." }, { "label": "Durable / replicated buffer", "detail": "Back the cache with an append-only log or replica so buffered writes survive a crash. Durability without shrinking the window — but it starts to resemble a queue + consumer." } ] }
+```
+
 ## In the wild
 
 - **High-frequency counters/metrics** (views, likes, rate counters), **analytics/event buffering**,
@@ -128,6 +134,14 @@ coalescing), not as a drop-in faster write-through.
   "answer": 1,
   "explanation": "Acking before durability creates a loss window — unacceptable for critical data; use write-through or direct durable writes."
 }
+```
+
+## Recap — key terms
+
+Flip each card to check yourself, then move through the deck:
+
+```flashcards
+{ "title": "Write-behind cache — key terms", "cards": [ { "front": "Write-behind (write-back)", "back": "A write updates the cache and is acknowledged immediately; the cache flushes the change to the database asynchronously afterward. The fastest write pattern." }, { "front": "Batching", "back": "Flushing many buffered writes in a single DB operation, far cheaper than persisting one write at a time." }, { "front": "Coalescing", "back": "Collapsing repeated writes to the same key into one flush (1,000 increments to a single +1000), hugely cutting DB load for hot counters." }, { "front": "Durability risk / loss window", "back": "Between the ack and the flush, new data lives only in volatile cache memory. If the cache crashes in that window, acknowledged writes are lost." }, { "front": "Making write-behind safer", "back": "Use a durable/replicated buffer (append-only log), shorten flush intervals, and ensure correct final state via last-value-wins coalescing." }, { "front": "When to avoid write-behind", "back": "Financial/critical data — payments, orders, balances — where every write must survive. Use write-through or direct durable writes instead." } ] }
 ```
 
 ## Key takeaways

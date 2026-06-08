@@ -98,6 +98,17 @@ The famous answer is a **hybrid**:
 }
 ```
 
+Slide between the two poles to see how feed work shifts from the read path to the write path:
+
+```tradeoff
+{ "title": "Where does the feed work happen — write time or read time?", "axis": { "left": "Fan-out on write (push)", "right": "Fan-out on read (pull)" }, "steps": [
+  { "label": "Pure push", "detail": "On post, insert the post ID into every follower's feed. Reads are a fast lookup of a precomputed list, but one celebrity post causes tens of millions of feed inserts." },
+  { "label": "Hybrid (push-leaning)", "detail": "Push for normal accounts so typical reads stay fast; skip pushing celebrity posts. The common case is cheap on reads." },
+  { "label": "Hybrid (pull-leaning)", "detail": "At read time, merge in the handful of celebrity posts a user follows from one cached copy, avoiding the 50M-insert storm." },
+  { "label": "Pure pull", "detail": "On read, fetch and merge recent posts from everyone you follow. Writes are trivial (store once), but reads are expensive and slow for a read-heavy product." }
+] }
+```
+
 ## 4 · High-level design
 
 ```flow
@@ -204,6 +215,21 @@ The read path, step by step:
   "answer": 1,
   "explanation": "Caching makes reads cheap; async fan-out keeps posting fast and tolerates the feed appearing a few seconds later."
 }
+```
+
+## Recap — key terms
+
+Flip each card to check yourself, then move through the deck:
+
+```flashcards
+{ "title": "News feed design — key terms", "cards": [
+  { "front": "Fan-out on write (push)", "back": "On post, insert the post ID into every follower's precomputed feed. Reads are fast (read a ready-made list), but write amplification is huge for high-follower accounts." },
+  { "front": "Fan-out on read (pull)", "back": "On read, fetch and merge recent posts from everyone you follow. Writes are cheap (store the post once), but reads are expensive at scale." },
+  { "front": "Hybrid feed design", "back": "Push (precompute) feeds for normal users so reads are fast; pull/merge celebrity posts at read time to avoid fanning one post out to tens of millions of feeds." },
+  { "front": "Celebrity / hot-key problem", "back": "An account with tens of millions of followers; one post under pure push triggers ~50M feed inserts — a bursty hotspot. Solved by pull plus caching the post once." },
+  { "front": "Precomputed feed cache", "back": "Per-user list of recent post IDs kept in Redis (cache-aside) — the hot read path; a feed read mostly hits memory then hydrates post details." },
+  { "front": "Async fan-out", "back": "Posting publishes a 'new post' event; pub/sub workers push to follower feeds off the request path, so the poster gets a fast response and feeds populate eventually." }
+] }
 ```
 
 ## Key takeaways

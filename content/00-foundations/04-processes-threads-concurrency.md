@@ -147,6 +147,21 @@ threads than cores just adds switching overhead. Match the concurrency model to 
 }
 ```
 
+## Recap — key terms
+
+Flip each card to check yourself, then move through the deck:
+
+```flashcards
+{ "title": "Processes, threads & concurrency — key terms", "cards": [
+  { "front": "Process", "back": "A whole isolated execution context with its own memory. Two processes don't share memory, so one crashing doesn't corrupt the other — but isolation makes them heavier." },
+  { "front": "Thread", "back": "A unit of execution running inside a process and sharing that process's memory with sibling threads. Cheaper than a process, but shared memory needs coordination." },
+  { "front": "Concurrency", "back": "Dealing with many tasks by interleaving them — making progress on several during each other's waits. About structure; works even on a single core." },
+  { "front": "Parallelism", "back": "Executing many tasks at the same instant. About execution; requires multiple cores and speeds up CPU-bound work." },
+  { "front": "Blocking", "back": "A worker sitting idle while waiting for I/O (e.g. a DB call) to return. The core does nothing useful, yet no one else is served — the cause of the stall." },
+  { "front": "Context switch", "back": "The OS swapping one thread off a core for another, costing thousands of cycles. Too many threads cause excessive switching and cache thrashing, slowing things down." }
+] }
+```
+
 ## Key takeaways
 
 - **Process** = isolated memory; **thread** = shares its process's memory (cheaper, riskier).

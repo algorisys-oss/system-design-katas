@@ -69,6 +69,21 @@ queries — so data can be recovered, audited, or kept for referential integrity
 }
 ```
 
+Deletion isn't a single choice but a dial between keeping everything and removing everything:
+
+```tradeoff
+{
+  "title": "Soft delete or hard delete?",
+  "axis": { "left": "Soft delete (keep + flag)", "right": "Hard delete (truly remove)" },
+  "steps": [
+    { "label": "Pure soft delete", "detail": "Row stays, marked with deleted_at / is_deleted and filtered from queries. Maximum recoverability and audit trail, but every query must exclude flagged rows and the table keeps growing." },
+    { "label": "Soft delete + retention", "detail": "Keep deleted rows for a window (e.g. trash you can restore), then purge. Balances undo and audit against unbounded table growth." },
+    { "label": "Hard delete", "detail": "Row is gone for good. Simplest queries and smallest tables, but no recovery and you may orphan referencing records or break history." },
+    { "label": "Hard delete for compliance", "detail": "Truly removing data can be required — e.g. 'right to be forgotten' privacy rules — where keeping it at all is the problem." }
+  ]
+}
+```
+
 ## In the wild
 
 - **CRUD is the backbone of admin panels, forms, and most REST resources** — frameworks scaffold it
@@ -117,6 +132,21 @@ authorization, and deletion policy — everything that makes those four verbs co
   "answer": 1,
   "explanation": "Soft delete flags rather than removes — enabling recovery, audit, and integrity, at the cost of query complexity."
 }
+```
+
+## Recap — key terms
+
+Flip each card to check yourself, then move through the deck:
+
+```flashcards
+{ "title": "CRUD operations — key terms", "cards": [
+  { "front": "CRUD", "back": "Create, Read, Update, Delete — the complete lifecycle of a record. Every action an app takes on stored data is one of these or a combination." },
+  { "front": "Create", "back": "Add a new record (SQL INSERT, REST POST). The DB usually assigns a primary key; not idempotent by default — two POSTs make two records." },
+  { "front": "Update: PUT vs PATCH", "back": "Both map to SQL UPDATE … WHERE. PUT replaces the whole record (idempotent); PATCH changes only some fields." },
+  { "front": "Missing WHERE clause", "back": "An UPDATE or DELETE without WHERE applies to every row — DELETE FROM users wipes all users. WHERE scopes the operation to specific rows." },
+  { "front": "Soft delete", "back": "Keep the row but mark it (deleted_at / is_deleted) and filter it from normal queries, so data stays recoverable, auditable, and referentially intact." },
+  { "front": "Hard delete", "back": "Truly remove the row. Simplest and smallest, but unrecoverable; sometimes required for privacy ('right to be forgotten')." }
+] }
 ```
 
 ## Key takeaways

@@ -75,6 +75,20 @@ the message ID to de-duplicate so reprocessing is harmless.
 }
 ```
 
+When you ack relative to processing sets a dial between never losing a message and never duplicating one:
+
+```tradeoff
+{
+  "title": "When does the consumer acknowledge a message?",
+  "axis": { "left": "At-most-once (ack before processing)", "right": "At-least-once (ack after success)" },
+  "steps": [
+    { "label": "Ack on receipt", "detail": "Consumer acks before doing the work. A crash mid-process loses that message — no redelivery, no duplicates. At-most-once: fast but lossy." },
+    { "label": "Ack after success (default)", "detail": "Consumer acks only once processing succeeds. A crash before ack triggers redelivery, so a message can run more than once. At-least-once: nothing lost, but duplicates happen." },
+    { "label": "At-least-once + idempotent consumer", "detail": "Keep at-least-once delivery but de-duplicate by message ID so reprocessing is harmless. This approximates exactly-once end-to-end without losing messages." }
+  ]
+}
+```
+
 ## In the wild
 
 - **RabbitMQ, AWS SQS, ActiveMQ, Redis-backed queues** implement point-to-point work queues with acks and
@@ -126,6 +140,24 @@ exactly-once processing. Embrace eventual processing and make consumers **idempo
   ],
   "answer": 1,
   "explanation": "Crashes before ack cause redelivery/duplicates; idempotent consumers make processing the same message twice safe."
+}
+```
+
+## Recap — key terms
+
+Flip each card to check yourself, then move through the deck:
+
+```flashcards
+{
+  "title": "Message queues — key terms",
+  "cards": [
+    { "front": "Message queue", "back": "A durable buffer between producers (who enqueue) and consumers (who dequeue), decoupling them in time and rate so each side scales independently." },
+    { "front": "Load leveling", "back": "The queue absorbs traffic spikes as a backlog so consumers process at a steady, sustainable rate instead of being overwhelmed and crashing." },
+    { "front": "Backpressure", "back": "A bounded queue, when full, signals the producer to slow down — the complementary, opposite-direction mechanism to load leveling." },
+    { "front": "Competing consumers", "back": "Point-to-point semantics where each message goes to one consumer in a group; adding workers parallelizes and scales throughput." },
+    { "front": "At-least-once delivery", "back": "The queue removes a message only after the consumer acks success; a crash before ack triggers redelivery, so a message may be processed more than once." },
+    { "front": "Idempotent consumer", "back": "A consumer that de-duplicates by message ID so reprocessing a redelivered message has no extra effect — required given at-least-once delivery." }
+  ]
 }
 ```
 

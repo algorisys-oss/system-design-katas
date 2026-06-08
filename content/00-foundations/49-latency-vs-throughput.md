@@ -78,6 +78,12 @@ Optimizing one can hurt the other, so know which you're targeting:
 }
 ```
 
+Drag the dial to see how tuning a system toward raw throughput trades against per-request latency:
+
+```tradeoff
+{ "title": "Tune for throughput or for latency?", "axis": { "left": "Latency-optimized", "right": "Throughput-optimized" }, "steps": [ { "label": "Cache / fewer hops", "detail": "Caching, closer data, and fewer hops lower a single request's latency directly. Best for interactive, user-facing requests where the tail (p95/p99) is what users feel." }, { "label": "Add servers / parallelism", "detail": "More servers and parallelism raise capacity, but one request's latency is unchanged (or worse under contention). Throughput climbs without making any single trip faster." }, { "label": "Batch work", "detail": "Batching raises throughput by waiting to fill a batch, which adds latency. Great for background/batch jobs, bad for interactive requests." }, { "label": "Push to ~100% utilization", "detail": "Maximizing throughput near saturation makes queues form: by Little's Law more in-flight requests means each waits longer, so tail latency explodes. Run with headroom (~60-70%) instead." } ] }
+```
+
 ## In the wild
 
 - **Always report percentiles (p50/p95/p99), not just averages** — dashboards and SLOs are defined on
@@ -131,6 +137,14 @@ keep **latency vs throughput** distinct — they're different goals improved by 
   "answer": 1,
   "explanation": "Averages mask outliers; tail percentiles (p95/p99) capture the slow requests users feel — especially with fan-out at scale."
 }
+```
+
+## Recap — key terms
+
+Flip each card to check yourself, then move through the deck:
+
+```flashcards
+{ "title": "Latency vs throughput — key terms", "cards": [ { "front": "Latency", "back": "How long one request takes (e.g. 50 ms). The user's experience of 'fast' — per-request time, measured in ms." }, { "front": "Throughput", "back": "How many requests you handle per unit time (e.g. 10,000 req/s). The system's capacity, measured in req/s or QPS." }, { "front": "p50 (median)", "back": "The latency half of requests are faster than — the 'typical' experience. Hides the slow tail that users actually notice." }, { "front": "Tail latency (p95/p99)", "back": "The latency the slow 5% / 1% of requests exceed. What users feel; at scale 1% is huge and it compounds with fan-out." }, { "front": "Little's Law (intuition)", "back": "At capacity, more in-flight requests means each waits longer. Pushing throughput toward 100% utilization forms queues and makes tail latency explode." }, { "front": "Batching trade-off", "back": "Waiting to fill a batch raises throughput but adds latency. Great for background jobs, bad for interactive requests." } ] }
 ```
 
 ## Key takeaways

@@ -138,6 +138,14 @@ storms.
 }
 ```
 
+## Recap — key terms
+
+Flip each card to check yourself, then move through the deck:
+
+```flashcards
+{ "title": "Webhooks — key terms", "cards": [ { "front": "Webhook", "back": "A reversed HTTP call: the provider POSTs an event to a URL you registered the moment the event happens, replacing wasteful polling. 'Don't call us, we'll call you.'" }, { "front": "Webhook vs polling", "back": "Webhooks are efficient and near-real-time but push reliability onto the receiver; polling is simple and receiver-controlled but wasteful and laggy." }, { "front": "Signature verification", "back": "Your webhook URL is public, so anyone could POST forged events. Providers sign each payload (HMAC with a shared secret); you recompute and compare before acting." }, { "front": "At-least-once delivery", "back": "Providers retry on non-2xx or timeout, so the same event can arrive multiple times. Duplicates are expected by design, not an error." }, { "front": "Idempotency key (webhooks)", "back": "Use the event's unique ID to de-duplicate so processing the same event twice is harmless. Record processed IDs and ignore repeats." }, { "front": "Acknowledge fast, process async", "back": "Return 200 quickly and do the real work in the background. Slow inline processing risks provider timeouts, which trigger retries and duplicates." } ] }
+```
+
 ## Key takeaways
 
 - A **webhook** is a reversed API call: the provider **pushes** an event to your registered URL —

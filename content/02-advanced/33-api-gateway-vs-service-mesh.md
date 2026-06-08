@@ -133,6 +133,14 @@ mesh is **overkill for a few services**.
 }
 ```
 
+## Recap — key terms
+
+Flip each card to check yourself, then move through the deck:
+
+```flashcards
+{ "title": "API gateway vs service mesh — key terms", "cards": [ { "front": "North-south traffic", "back": "Requests entering or leaving the system (client ↔ services). Managed by an API gateway at the edge: auth, rate limiting, routing, aggregation, TLS termination." }, { "front": "East-west traffic", "back": "Requests between services inside the system (service ↔ service). Managed by a service mesh: retries, timeouts, circuit breaking, load balancing, mTLS, and observability." }, { "front": "Sidecar proxy", "back": "A proxy (e.g. Envoy) deployed alongside every service instance that transparently intercepts its traffic, adding resilience, mTLS, and tracing without changing the service's code." }, { "front": "Control plane", "back": "The central component of a service mesh that configures all sidecars — pushing policies, routing rules, and rotating certificates across the mesh." }, { "front": "Why a mesh over per-service code?", "back": "It lifts cross-cutting communication concerns into infrastructure: uniform, polyglot-friendly, centrally managed — instead of each service re-implementing retries, timeouts, mTLS, and tracing." }, { "front": "When is a service mesh overkill?", "back": "For a few services: the sidecar overhead and operational complexity aren't worth it. Libraries or the gateway suffice. Scale (many polyglot services) justifies it." } ] }
+```
+
 ## Key takeaways
 
 - **API gateway** = **north-south** traffic (client ↔ services) at the **edge**: auth, rate limiting,

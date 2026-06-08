@@ -85,6 +85,21 @@ never the reverse — **dependency inversion**).
 }
 ```
 
+How much ports/adapters indirection to adopt is itself a dial, set by how much business logic and integration churn you have:
+
+```tradeoff
+{
+  "title": "How much hexagonal indirection should you adopt?",
+  "axis": { "left": "Direct (minimal indirection)", "right": "Full ports & adapters (max isolation)" },
+  "steps": [
+    { "label": "Simple CRUD, thin logic", "detail": "Mostly moving data between DB and API. Ports/adapters and domain-to-infra mapping are needless ceremony; a straightforward layered approach is simpler and adequate." },
+    { "label": "Some real rules, one DB", "detail": "Enough logic to test directly, but infrastructure is stable. Light separation may help, yet full ports/adapters can still be more overhead than payoff." },
+    { "label": "Rich domain, changing integrations", "detail": "Substantial business rules plus multiple/changing integrations (polyglot persistence, REST/gRPC, brokers). Stable ports with swappable adapters earn their keep." },
+    { "label": "Critical, long-lived, evolving", "detail": "High-value rules to protect from infrastructure churn, plus strangler-fig extraction. Full isolation gives fast domain tests and confines change to adapters." }
+  ]
+}
+```
+
 ## In the wild
 
 - **Hexagonal / Clean / Onion architecture** and **DDD** are widely used for services with significant
@@ -143,6 +158,21 @@ CRUD**.
   "answer": 1,
   "explanation": "A pure, infrastructure-agnostic domain can be unit-tested without real infra, and technologies swap by replacing adapters — the business logic stays untouched."
 }
+```
+
+## Recap — key terms
+
+Flip each card to check yourself, then move through the deck:
+
+```flashcards
+{ "title": "Hexagonal architecture — key terms", "cards": [
+  { "front": "Hexagonal architecture (ports & adapters)", "back": "Pattern that isolates a pure domain core from all external technology, which lives at the edges as adapters; the core interacts with the outside only through abstract interfaces (ports)." },
+  { "front": "Port", "back": "An abstract interface owned by the domain, expressed in business terms (e.g. OrderRepository, PaymentGateway), describing what the domain needs or offers — not technology." },
+  { "front": "Adapter", "back": "A technology-specific implementation at the edge. Driving adapters call the domain (HTTP, CLI, tests); driven adapters are called by it (DB, broker, external APIs)." },
+  { "front": "Dependency inversion (here)", "back": "Dependencies point inward: infrastructure adapters depend on the domain via ports, and the domain depends on no infrastructure — so concrete tech conforms to interfaces the domain defines." },
+  { "front": "Main payoff", "back": "Testability (test the domain with in-memory/mock adapters, no DB or web server), swappable infrastructure (new adapter, untouched domain), and protected, stable business logic." },
+  { "front": "When it's over-engineering", "back": "Simple CRUD apps with thin logic, where ports/adapters and model mapping add ceremony abstracting a database you'll never swap. Apply where domain complexity and changing integrations justify it." }
+] }
 ```
 
 ## Key takeaways

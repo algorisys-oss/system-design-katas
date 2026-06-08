@@ -127,6 +127,21 @@ all of them.
 }
 ```
 
+## Recap — key terms
+
+Flip each card to check yourself, then move through the deck:
+
+```flashcards
+{ "title": "Browser cache vs server cache — key terms", "cards": [
+  { "front": "Browser (client) cache", "back": "A cache on the user's own device, private to that user. A hit means no network request at all — the fastest possible response." },
+  { "front": "Server-side cache", "back": "CDN edge plus app cache (e.g. Redis), shared across many users. Offloads the origin and database; you can invalidate it centrally." },
+  { "front": "Cache-Control: private", "back": "Only the end user's own browser may cache the response. Shared caches (CDN/proxies) must not store it. Used for personalized data." },
+  { "front": "Cache-Control: public", "back": "Any cache, including shared CDN/proxy caches, may store it. Used for content that is the same for everyone, like a logo or public article." },
+  { "front": "The private/public security bug", "back": "Marking per-user data public lets a shared cache serve user A's response to user B — a data leak. The private/public split is a security boundary, not just performance." },
+  { "front": "ETag / 304 Not Modified", "back": "A revalidation mechanism: a cache checks whether its copy is still fresh and receives a cheap 304 Not Modified instead of re-downloading the body." }
+] }
+```
+
 ## Key takeaways
 
 - The same data can be cached at **many layers**: browser (private, on-device, zero-network) → CDN

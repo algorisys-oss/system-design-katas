@@ -108,6 +108,14 @@ scalable, correct default. Either way, the non-negotiable rule is: **never retur
 }
 ```
 
+## Recap — key terms
+
+Flip each card to check yourself, then move through the deck:
+
+```flashcards
+{ "title": "API pagination — key terms", "cards": [ { "front": "Pagination", "back": "Returning results in bounded chunks (pages) instead of one unbounded list, so an endpoint never tries to load and serialize an entire huge table at once." }, { "front": "Offset pagination", "back": "Says 'skip the first N rows' (e.g. limit=20&offset=200 or page=11). Simple and lets you jump to any page, but slow on deep pages and unstable when data changes." }, { "front": "Cursor / keyset pagination", "back": "Says 'give me items after this value' (WHERE id > last_seen_id ORDER BY id LIMIT 20). Index-driven, fast at any depth, and stable under inserts/deletes." }, { "front": "Why deep offset is slow", "back": "OFFSET N makes the database locate and discard all N preceding rows before returning the page, so cost grows with depth (O(offset)) — even with an index." }, { "front": "Shifting results", "back": "With offset, inserts/deletes between requests slide positions, so you can see duplicate items or skip items across pages. Cursor avoids this by anchoring to a real item." }, { "front": "Pagination metadata", "back": "What the response returns to continue: a next cursor/link, and sometimes a total count — though counts are expensive on huge tables and are often omitted or approximate." } ] }
+```
+
 ## Key takeaways
 
 - **Never return unbounded lists** — paginate into bounded pages and cap `limit` server-side.

@@ -119,6 +119,14 @@ cost and the need to keep it highly available.
 }
 ```
 
+## Recap — key terms
+
+Flip each card to check yourself, then move through the deck:
+
+```flashcards
+{ "title": "API Gateway — key terms", "cards": [ { "front": "API gateway", "back": "A single front door (specialized reverse proxy) for many services that centralizes cross-cutting concerns and routes each request to the right backend." }, { "front": "Cross-cutting concerns", "back": "Policies needed by every service — auth, rate limiting, logging/metrics, CORS, TLS termination — handled once at the gateway instead of re-implemented per service." }, { "front": "Routing", "back": "Mapping paths or hosts to backend services, e.g. /orders/* goes to the orders service, so clients see one API." }, { "front": "TLS termination", "back": "Decrypting HTTPS at the gateway edge, then talking to internal services over the trusted network." }, { "front": "Gateway vs load balancer", "back": "A load balancer spreads traffic across identical instances; a gateway is app-aware, routing by path to different services and applying policy. It adds a hop, not speed." }, { "front": "Gateway as SPOF", "back": "Because the gateway is on every request, it can become a single point of failure or bottleneck, so it must be highly available and scalable (run redundantly behind a load balancer)." } ] }
+```
+
 ## Key takeaways
 
 - An API gateway is a **single front door** (specialized reverse proxy) that centralizes

@@ -69,6 +69,17 @@ more than the placement:
 }
 ```
 
+How freely you cut new versions is itself a dial — between fast iteration and stable, low-maintenance contracts:
+
+```tradeoff
+{ "title": "How aggressively should you cut new API versions?", "axis": { "left": "Version freely (aggressive)", "right": "Version rarely (conservative)" }, "steps": [
+  { "label": "Internal services", "detail": "You control both ends, so you can version aggressively and migrate callers yourself — breaking changes are cheaper to coordinate." },
+  { "label": "Batch breaking changes", "detail": "Reserve a new version for genuinely breaking changes and group them, instead of bumping per tiny change — this avoids version sprawl." },
+  { "label": "Additive-first design", "detail": "Prefer optional fields and tolerant readers so most evolution needs no new version at all — versioning is a cost you minimize." },
+  { "label": "Public/partner APIs", "detail": "You can't force clients to update, so change conservatively: keep old versions alive for long, announced deprecation windows." }
+] }
+```
+
 ## In the wild
 
 - **Most public APIs** use URL versioning (`/v1/`) and keep old versions alive for long, announced
@@ -121,6 +132,21 @@ old version stable. It's not license to change a live version; each version is a
   "answer": 1,
   "explanation": "Run both, communicate deprecation with a window, watch usage fall, then retire — never break clients abruptly."
 }
+```
+
+## Recap — key terms
+
+Flip each card to check yourself, then move through the deck:
+
+```flashcards
+{ "title": "API versioning — key terms", "cards": [
+  { "front": "Non-breaking (additive) change", "back": "Adding an optional field, endpoint, or param. Old clients ignore what they don't recognize, so no new version is needed — safe by default." },
+  { "front": "Breaking change", "back": "Rename/remove a field, change a type, make inputs required, or change response/status meaning. Old clients break, so it needs a new version." },
+  { "front": "API as a contract", "back": "Once a client depends on your API's shape, that shape is a promise. Clients you don't control (old apps, partners) can't be updated on your schedule." },
+  { "front": "URL path versioning", "back": "Version in the path (/v1/users, /v2/users). Explicit, easy to route and cache, visible in every request — the most common approach." },
+  { "front": "Header versioning", "back": "Version in a header (Accept: application/vnd.api.v2+json). Keeps URLs clean but is less visible and harder to test/debug by hand." },
+  { "front": "Deprecation process", "back": "Run the new version alongside the old, announce a sunset timeline (e.g. Deprecation/Sunset header), monitor usage drop, then retire — never break clients abruptly." }
+] }
 ```
 
 ## Key takeaways

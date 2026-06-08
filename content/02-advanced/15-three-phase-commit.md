@@ -129,6 +129,21 @@ crash — but it can become **inconsistent under network partitions**, costs an 
 }
 ```
 
+## Recap — key terms
+
+Flip each card to check yourself, then move through the deck:
+
+```flashcards
+{ "title": "Three-phase commit — key terms", "cards": [
+  { "front": "Three-phase commit (3PC)", "back": "An atomic-commit protocol that splits 2PC's commit phase by adding a pre-commit step plus timeouts, so participants can decide unilaterally if the coordinator crashes — making it non-blocking on a clean crash." },
+  { "front": "Pre-commit phase", "back": "The extra middle step: after all vote YES, the coordinator says 'prepare to commit' and everyone acknowledges readiness without committing. It signals that everyone agreed, enabling safe timeout decisions." },
+  { "front": "Why pre-commit makes 3PC non-blocking", "back": "A participant that reached pre-commit can safely commit on timeout (it knows all voted YES); one still voting can safely abort. No indefinite in-doubt waiting on the coordinator." },
+  { "front": "3PC's partition flaw", "back": "Its safety assumes a silent node has failed. Under a partition, isolated-but-alive sides can time out and reach conflicting decisions (one commits, one aborts) → inconsistency / split-brain." },
+  { "front": "Why 3PC is rarely used", "back": "It trades 2PC's blocking for possible inconsistency under partition (usually worse), adds a round trip, and is coordinator-centric. Consensus supersedes it." },
+  { "front": "The real fix (consensus)", "back": "Paxos/Raft make the commit decision a majority-quorum value on a replicated log — no single coordinator to block on, and majorities prevent split-brain even under partition. Used by Spanner, CockroachDB." }
+] }
+```
+
 ## Key takeaways
 
 - **3PC** inserts a **pre-commit** phase + **timeouts** between vote and commit so participants can

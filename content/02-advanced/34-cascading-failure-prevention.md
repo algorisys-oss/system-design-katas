@@ -147,6 +147,21 @@ prevent cascades** (retries can cause them).
 }
 ```
 
+## Recap — key terms
+
+Flip each card to check yourself, then move through the deck:
+
+```flashcards
+{ "title": "Cascading failure prevention — key terms", "cards": [
+  { "front": "Cascading failure", "back": "A failure in one component propagating through dependencies until much of the system is down — usually via resource exhaustion as callers block waiting on a slow/failed dependency and fail in turn." },
+  { "front": "Retry storm", "back": "Failing calls getting retried, multiplying load on an already-struggling dependency — amplifying the overload and accelerating the cascade." },
+  { "front": "Timeout", "back": "Never waiting indefinitely on a dependency; a bounded wait frees the thread/connection so it can't pile up. The first and most fundamental defense — a missing timeout is the classic cause of cascades." },
+  { "front": "Circuit breaker", "back": "Tracks failures to a dependency; once they cross a threshold it 'opens' and fails fast for a cool-down, then tests with a trial request before closing. Stops hammering and frees callers immediately." },
+  { "front": "Bulkhead", "back": "Isolating resources (e.g. separate thread/connection pools per dependency) so one dependency's problem can't consume all of a service's capacity — like a ship's watertight compartments." },
+  { "front": "Load shedding / graceful degradation", "back": "Rejecting excess work early (503, drop low-priority requests) and returning fallbacks so the system serves some users instead of collapsing and serving none." }
+] }
+```
+
 ## Key takeaways
 
 - A **cascading failure** spreads when a slow/failed dependency makes callers **exhaust resources

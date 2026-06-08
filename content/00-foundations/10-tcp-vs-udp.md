@@ -124,6 +124,14 @@ real-time freshness, its very guarantees are a liability.
 }
 ```
 
+## Recap — key terms
+
+Flip each card to check yourself, then move through the deck:
+
+```flashcards
+{ "title": "TCP vs UDP — key terms", "cards": [ { "front": "TCP", "back": "Connection-oriented transport with a handshake: reliable, ordered delivery via retransmits, plus flow and congestion control. Best when correctness and completeness matter." }, { "front": "UDP", "back": "Connectionless, best-effort transport: minimal overhead and low latency, but packets may drop or reorder. Best when freshness and speed beat completeness." }, { "front": "The core decision rule", "back": "Choose by completeness vs freshness: TCP when every byte must arrive in order; UDP when low, predictable latency beats re-delivering stale data." }, { "front": "Head-of-line blocking", "back": "TCP's in-order guarantee means one lost packet blocks all newer packets until it's retransmitted, adding latency spikes on lossy networks." }, { "front": "QUIC / HTTP/3", "back": "Builds reliability per-stream over UDP, avoiding TCP's head-of-line blocking and cutting handshake round trips. The answer when you need both speed and reliability." }, { "front": "L4 vs L7 routing", "back": "Load balancers distinguish L4 (TCP/UDP) from L7 (HTTP) routing; the transport choice shapes what infrastructure can inspect." } ] }
+```
+
 ## Key takeaways
 
 - Choose by **completeness vs freshness**: TCP when every byte must arrive in order; UDP when low,

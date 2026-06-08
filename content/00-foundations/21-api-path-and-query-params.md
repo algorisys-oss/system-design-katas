@@ -114,6 +114,14 @@ API consistency — not just whether the server can read the value.
 }
 ```
 
+## Recap — key terms
+
+Flip each card to check yourself, then move through the deck:
+
+```flashcards
+{ "title": "API path & query parameters — key terms", "cards": [ { "front": "Path parameter", "back": "Part of a resource's address — identifies which thing. /users/42/orders/7. Change it and you point at a different resource. Hierarchical and required." }, { "front": "Query parameter", "back": "Instructions about the request — filtering, sorting, paginating, searching over a collection. Same resource, different view. Optional and order-independent." }, { "front": "Rule of thumb: path vs query", "back": "Path = identity (which resource); query = modifiers (how to filter/sort/paginate/shape the result returned)." }, { "front": "Where do page and limit go?", "back": "Query parameters: /orders?page=2&limit=20. They shape how the same collection is returned, not which resource it is — so they aren't part of identity." }, { "front": "URL encoding of query values", "back": "Query values must be URL-encoded (spaces become %20; &, =, + have special meaning). Raw special characters break parsing; let libraries build the query." }, { "front": "Why secrets don't belong in URLs", "back": "Query strings land in server logs, browser history, proxies, and caches. A token there leaks everywhere and may be reused. Put credentials in headers instead." } ] }
+```
+
 ## Key takeaways
 
 - **Path = identity** (which resource); **query = modifiers** (filter/sort/paginate/search the same

@@ -123,6 +123,21 @@ correctly.
 }
 ```
 
+## Recap — key terms
+
+Flip each card to check yourself, then move through the deck:
+
+```flashcards
+{ "title": "HTTP status codes — key terms", "cards": [
+  { "front": "What does the first digit of a status code tell you?", "back": "The category: 1xx informational, 2xx success, 3xx redirection, 4xx client error, 5xx server error. Learn the five families to interpret any code." },
+  { "front": "4xx vs 5xx", "back": "4xx = the client's fault (don't blindly retry — fix the request). 5xx = the server's fault (often safe to retry, ideally with backoff)." },
+  { "front": "401 vs 403", "back": "401 Unauthorized = not authenticated (no/invalid credentials — log in). 403 Forbidden = authenticated but not allowed to access the resource." },
+  { "front": "400 vs 422", "back": "400 Bad Request = malformed request. 422 = well-formed but semantically invalid (validation failed). Many APIs just use 400 for both." },
+  { "front": "Why not return 200 OK with an error in the body?", "back": "The whole ecosystem keys off the status code: clients skip retries, caches store errors, dashboards show 0% errors during an outage, and health checks stay green." },
+  { "front": "429 Too Many Requests + Retry-After", "back": "Rate-limited; slow down. Retry-After tells the client exactly how long to wait. Typically retryable, pairing with rate limiting." }
+] }
+```
+
 ## Key takeaways
 
 - The **first digit** classifies the response: 2xx success, 3xx redirect, **4xx client error**, **5xx

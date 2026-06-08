@@ -64,6 +64,12 @@ available but admit surprising behaviors your app must handle.
 }
 ```
 
+Slide from the strongest model to the weakest to see what you gain and what you give up:
+
+```tradeoff
+{ "title": "How strong should the consistency contract be?", "axis": { "left": "Strong (linearizable)", "right": "Weak (eventual)" }, "steps": [ { "label": "Linearizability", "detail": "Single-copy + real-time recency: a read always sees the latest completed write. Easiest to reason about, but needs coordination (consensus/quorums) → higher latency, reduced availability under partition (CP)." }, { "label": "Sequential consistency", "detail": "One global order respecting each client's program order, but not real-time. An operation can appear to take effect later than it really did. Weaker than linearizability, no real-time guarantee." }, { "label": "Causal consistency", "detail": "Causally-related operations seen in order everywhere; concurrent ones may differ. Preserves cause→effect while staying highly available — the strongest model achievable under partitions." }, { "label": "Eventual consistency", "detail": "Only promise: if writes stop, replicas converge. Reads may be stale, reordered, or non-monotonic meanwhile. Fastest and most available (AP)." } ] }
+```
+
 ## Build it up — client-centric guarantees (the practical middle)
 
 Beyond the global models, **session/client-centric guarantees** describe what *one user* experiences —
@@ -139,6 +145,14 @@ guarantees (read-your-writes, monotonic reads). Stronger = easier reasoning but 
   "answer": 1,
   "explanation": "Read-your-writes guarantees you always see your own writes; the fix is routing your reads to a replica that has them (or the primary)."
 }
+```
+
+## Recap — key terms
+
+Flip each card to check yourself, then move through the deck:
+
+```flashcards
+{ "title": "Consistency models — key terms", "cards": [ { "front": "Consistency model", "back": "The precise contract for what a read is allowed to return given concurrent writes across replicas — the guarantees about order and visibility of operations a system promises clients." }, { "front": "Linearizability", "back": "Strongest model: behaves as a single copy where each op takes effect atomically at one instant; a read always returns the latest completed write in real-time order. Needs coordination (CP)." }, { "front": "Sequential consistency", "back": "All nodes agree on one global order respecting each client's program order, but not necessarily real-time. Weaker than linearizability because it drops the real-time recency guarantee." }, { "front": "Causal consistency", "back": "Causally-related operations are seen in the same order everywhere; concurrent ones may differ. Preserves cause→effect while staying available — the strongest model achievable under partitions." }, { "front": "Eventual consistency", "back": "Weakest model: the only promise is that if writes stop, replicas converge. Meanwhile reads can be stale, reordered, or non-monotonic. Fastest and most available (AP)." }, { "front": "Read-your-writes / monotonic reads", "back": "Client-centric guarantees: read-your-writes means you always see your own writes; monotonic reads means you never read an older value after a newer one. Cheaply fix UX anomalies atop eventual stores." } ] }
 ```
 
 ## Key takeaways

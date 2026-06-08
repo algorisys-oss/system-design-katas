@@ -145,6 +145,14 @@ consensus-backed coordinator) at microservice scale.
 }
 ```
 
+## Recap — key terms
+
+Flip each card to check yourself, then move through the deck:
+
+```flashcards
+{ "title": "Two-phase commit — key terms", "cards": [ { "front": "Two-phase commit (2PC)", "back": "A protocol for atomic commit across multiple separate participants: a coordinator runs a prepare/vote phase then a commit/abort decision phase, so all participants commit or all abort." }, { "front": "Coordinator", "back": "The driver of 2PC that asks every participant to prepare, collects votes, then broadcasts COMMIT (all YES) or ABORT. It's a single point of failure whose crash can block prepared participants." }, { "front": "Prepare (voting) phase", "back": "The coordinator asks each participant 'can you commit?' Each does the work tentatively, durably logs its readiness, and replies YES (a binding promise it can still commit) or NO." }, { "front": "Commit (decision) phase", "back": "If all voted YES the coordinator tells everyone COMMIT; if any voted NO or timed out it tells everyone ABORT. Participants apply the uniform decision." }, { "front": "In-doubt / blocking", "back": "After voting YES a participant must hold its locks awaiting the decision. If the coordinator crashes first, prepared participants stall indefinitely — 2PC is a blocking, non-fault-tolerant protocol." }, { "front": "Alternatives to 2PC", "back": "Sagas (local transactions + compensating actions, eventually consistent, non-blocking), transactional outbox + events, or a consensus-backed coordinator (Raft/Paxos) to remove the SPOF." } ] }
+```
+
 ## Key takeaways
 
 - **2PC** achieves **atomic commit across participants** via a coordinator: **prepare/vote** (durably

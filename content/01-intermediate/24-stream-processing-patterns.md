@@ -71,6 +71,16 @@ Two realities make stateful streaming hard:
 }
 ```
 
+How aggressively you advance the watermark is a tunable dial between emitting fast and catching stragglers:
+
+```tradeoff
+{ "title": "How long should a window wait before the watermark closes it?", "axis": { "left": "Emit early (low latency)", "right": "Wait long (more complete)" }, "steps": [
+  { "label": "Close immediately at window end", "detail": "Lowest latency, freshest dashboard results, but out-of-order and late events miss their window — aggregates are wrong for delayed data like the 10:00:59 reading arriving at 10:01:30." },
+  { "label": "Allow a small lateness grace", "detail": "Hold the watermark slightly behind real time so common stragglers still land in the right event-time window, trading a little freshness for noticeably more correct aggregates." },
+  { "label": "Wait long with late-data handling", "detail": "Watermark lags well behind so few events are ever late; remaining stragglers can update emitted results. Highest correctness but slower, with state held open longer." }
+] }
+```
+
 ## In the wild
 
 - **Stream processors:** Kafka Streams, Apache Flink, Spark Structured Streaming, ksqlDB — they
@@ -125,6 +135,21 @@ jobs.
   "answer": 1,
   "explanation": "Event-time windowing buckets events by their real timestamp; watermarks decide when a window is complete and handle late data."
 }
+```
+
+## Recap — key terms
+
+Flip each card to check yourself, then move through the deck:
+
+```flashcards
+{ "title": "Stream processing — key terms", "cards": [
+  { "front": "Stream processing", "back": "Continuous (standing) queries over an unbounded stream, emitting updated results as events arrive — unlike batch, which runs once over a finite, stored dataset and finishes." },
+  { "front": "Stateless vs stateful processing", "back": "Stateless transforms each event independently (map/filter/enrich), trivial to scale. Stateful maintains state across events (counts, sums, joins), needs windows and fault-tolerant state management." },
+  { "front": "Windowing (tumbling / sliding / session)", "back": "Bounds an infinite stream into finite chunks to aggregate over. Tumbling: fixed non-overlapping intervals. Sliding: fixed size that slides (overlaps). Session: grouped by activity with a gap timeout." },
+  { "front": "Event time vs processing time", "back": "Event time is when an event happened (its carried timestamp); processing time is when it reaches the processor, later and out of order. Correct windows bucket by event time." },
+  { "front": "Watermark", "back": "A signal that the system believes all events up to time T have arrived, used to decide when to close/emit an event-time window, with a policy for handling late events that arrive after." },
+  { "front": "Exactly-once processing", "back": "Stateful processors checkpoint state to recover after a crash without double-counting. Exactly-once is engineered via checkpoints plus offset coordination — not free." }
+] }
 ```
 
 ## Key takeaways

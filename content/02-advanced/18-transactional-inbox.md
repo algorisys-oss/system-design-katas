@@ -140,6 +140,14 @@ idempotency even with "exactly-once" brokers.
 }
 ```
 
+## Recap — key terms
+
+Flip each card to check yourself, then move through the deck:
+
+```flashcards
+{ "title": "Transactional inbox — key terms", "cards": [ { "front": "Transactional inbox", "back": "An inbox table of already-processed message IDs; in one local transaction the consumer checks the ID, does the business work, and records the ID atomically — making consumers idempotent." }, { "front": "Why atomicity of dedup-record + work?", "back": "Separating them reopens a crash window: 'process then mark' can double-process on redelivery; 'mark then process' can lose work. One local transaction makes them inseparable." }, { "front": "Effectively-once processing", "back": "At-least-once delivery plus consumer idempotency. True exactly-once delivery is impossible, so you combine at-least-once + dedup to process each message once in effect." }, { "front": "Outbox vs inbox", "back": "Outbox = produce reliably (no lost events) on the producer side; inbox = consume idempotently (no double-processing) on the consumer side. They are mirror patterns." }, { "front": "When can you skip the inbox?", "back": "When the operation is naturally idempotent (set/upsert keyed by event), repeating it is harmless. The inbox is essential for cumulative/side-effecting work (increment, append, send, charge)." }, { "front": "Misconception: brokers give exactly-once", "back": "Broker 'exactly-once' is narrow (often broker-internal/transactional config) and excludes external side effects. Consumers still own idempotency; assume duplicates can arrive." } ] }
+```
+
 ## Key takeaways
 
 - The **transactional inbox** makes consumers **idempotent**: record **processed message IDs** in an

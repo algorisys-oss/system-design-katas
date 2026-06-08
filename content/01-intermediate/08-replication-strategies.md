@@ -73,6 +73,12 @@ the cost of client/coordinator logic and techniques like read-repair to reconcil
 }
 ```
 
+Slide across the strategies to see the trade between write availability/locality and consistency simplicity:
+
+```tradeoff
+{ "title": "Where should writes be allowed?", "axis": { "left": "Consistency simplicity (no conflicts)", "right": "Write availability / locality" }, "steps": [ { "label": "Single-leader", "detail": "One primary orders all writes, so there are no conflicts and one source of truth — the default. But all writes funnel to one leader: a bottleneck, cross-region latency, and availability tied to that leader." }, { "label": "Multi-leader", "detail": "Several leaders (often one per region) accept local, fast writes and survive region loss. The price: concurrent edits to the same data create write conflicts you must resolve (LWW, merges, CRDTs)." }, { "label": "Leaderless", "detail": "Any replica accepts reads/writes; quorums (R + W > N) tune consistency per operation. Highly available with a consistency/latency dial, at the cost of client/coordinator logic and read-repair." } ] }
+```
+
 ## In the wild
 
 - **Single-leader** is the default for relational databases (PostgreSQL/MySQL) and most apps —
@@ -122,6 +128,14 @@ to handle conflicts and tune consistency.
   "answer": 1,
   "explanation": "R + W > N (here 2+2 > 3) forces read and write quorums to overlap on a node holding the newest value."
 }
+```
+
+## Recap — key terms
+
+Flip each card to check yourself, then move through the deck:
+
+```flashcards
+{ "title": "Replication strategies — key terms", "cards": [ { "front": "Single-leader replication", "back": "One primary accepts all writes and orders them; replicas follow. No write conflicts and a single source of truth — the simple, consistent default for most relational systems." }, { "front": "Multi-leader replication", "back": "Several nodes (often one leader per region) accept writes, giving fast local writes and regional independence — but concurrent edits to the same data create write conflicts that must be resolved." }, { "front": "Leaderless replication", "back": "Dynamo-style (Cassandra, DynamoDB): any replica accepts reads and writes; consistency is tuned with quorums. Highly available with a per-operation consistency/latency dial." }, { "front": "Quorum rule (R + W > N)", "back": "With N total replicas, a write hits W and a read queries R nodes. If R + W > N, read and write sets overlap on a node holding the newest value, so reads see the latest completed write." }, { "front": "Conflict resolution (multi-leader)", "back": "Concurrent writes are inherently ambiguous, so you pick a policy: Last-Write-Wins (drops a change, clock-skew sensitive), app-defined merge, or CRDTs that merge mathematically." }, { "front": "CAP-shaped choice per dataset", "back": "Default to single-leader; for globally-written or always-available data, use multi-leader or leaderless with explicit conflict handling. The strategy is chosen per dataset, not globally." } ] }
 ```
 
 ## Key takeaways

@@ -127,6 +127,21 @@ from that decentralization: hops can fail and packets just route around them.
 }
 ```
 
+## Recap — key terms
+
+Flip each card to check yourself, then move through the deck:
+
+```flashcards
+{ "title": "How the internet works — key terms", "cards": [
+  { "front": "Encapsulation", "back": "Each layer wraps the data from the layer above in its own headers (envelope) and hands it down; headers are stripped on the way back up." },
+  { "front": "Packet", "back": "A small chunk of your data stamped with source and destination IP addresses, routed independently and reassembled at the destination." },
+  { "front": "Hop-by-hop routing", "back": "Routers forward each packet one step at a time toward its destination; no router knows the whole path, only its neighbors and the rough direction." },
+  { "front": "TCP/IP vs OSI", "back": "TCP/IP is the practical 4-layer model; OSI is the classic 7-layer teaching reference. Both stack app, transport, network, and link concerns." },
+  { "front": "Layer 4 vs Layer 7", "back": "L4 (transport, TCP/IP) routes by IP and ports; L7 (application) routes by HTTP details like path, host, headers, and cookies." },
+  { "front": "Network of networks", "back": "The internet has no central computer; independent networks cooperate via shared protocols, so failed hops just route around." }
+] }
+```
+
 ## Key takeaways
 
 - The internet is a **network of networks** with no center; reliability comes from decentralized,

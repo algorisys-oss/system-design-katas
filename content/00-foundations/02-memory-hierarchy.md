@@ -123,6 +123,14 @@ something is mysteriously slow, ask *where the data lives*, not just *how much w
 }
 ```
 
+## Recap — key terms
+
+Flip each card to check yourself, then move through the deck:
+
+```flashcards
+{ "title": "Memory hierarchy — key terms", "cards": [ { "front": "Memory hierarchy", "back": "A pyramid of storage tiers (registers, cache, RAM, disk) where faster tiers are smaller and costlier; the CPU keeps soon-needed data as high up as possible." }, { "front": "Temporal locality", "back": "If you used something, you'll likely use it again soon — like a loop counter or config value reused across iterations." }, { "front": "Spatial locality", "back": "If you used something, you'll likely use what's next to it — the next array element or struct field — which is why caches fetch neighbors too." }, { "front": "Cache line", "back": "The fixed-size block (typically 64 bytes) hardware fetches from RAM at once, betting on spatial locality; sequential access uses it fully, random access wastes it." }, { "front": "Latency ladder", "back": "Register < L1 (~1 ns) < RAM (~100 ns) < SSD (~100 µs) < network (~1–100 ms); each step down is roughly an order of magnitude or more slower." }, { "front": "Buffer pool", "back": "An in-memory cache of hot database pages so common queries are served from RAM and never pay disk latency." } ] }
+```
+
 ## Key takeaways
 
 - Memory is a **pyramid**: faster tiers are smaller and pricier (registers → cache → RAM → disk).

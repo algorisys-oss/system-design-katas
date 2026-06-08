@@ -118,6 +118,14 @@ consistency, cacheability, and tooling — not merely the use of JSON.
 }
 ```
 
+## Recap — key terms
+
+Flip each card to check yourself, then move through the deck:
+
+```flashcards
+{ "title": "REST API fundamentals — key terms", "cards": [ { "front": "Resource", "back": "The noun a REST API exposes (users, orders, products), each with a URL that names the thing. You act on it with standard HTTP verbs rather than custom action endpoints." }, { "front": "CRUD-to-method mapping", "back": "Create = POST /orders, Read = GET /orders/7, Update = PUT or PATCH /orders/7, Delete = DELETE /orders/7. The URL names the resource; the method says what you're doing to it." }, { "front": "Statelessness (in REST)", "back": "Each request is self-contained, carrying everything needed; no server-side session memory required. Inherited from HTTP, it lets any server handle any request, enabling load balancing and scaling." }, { "front": "Collection vs item URLs", "back": "A collection (GET /users, POST /users) uses a plural noun and operates on the set; an item (GET/PUT/PATCH/DELETE /users/42) operates on one resource." }, { "front": "Why JSON-over-HTTP is not REST", "back": "Returning JSON doesn't make an API RESTful. REST is the conventions: resource URLs, correct verbs, status codes, and statelessness — which buy predictability, cacheability, and tooling." }, { "front": "REST vs GraphQL vs gRPC", "back": "Alternatives to REST: GraphQL uses client-specified queries; gRPC is binary RPC over Protobuf. REST wins on simplicity, ubiquity, and cacheability." } ] }
+```
+
 ## Key takeaways
 
 - REST models the system as **resources (nouns)** acted on by **standard HTTP verbs** — not custom

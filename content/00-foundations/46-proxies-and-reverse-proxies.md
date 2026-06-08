@@ -115,6 +115,14 @@ proxies are the server-side workhorses behind load balancers, gateways, and CDNs
 }
 ```
 
+## Recap — key terms
+
+Flip each card to check yourself, then move through the deck:
+
+```flashcards
+{ "title": "Proxies & reverse proxies — key terms", "cards": [ { "front": "Proxy", "back": "An intermediary that sits between a client and a server and relays requests. Whose side it represents determines its purpose." }, { "front": "Forward proxy", "back": "Sits in front of clients and represents them to the outside world. The server sees the proxy, not the real client. Used for filtering, caching, anonymity." }, { "front": "Reverse proxy", "back": "Sits in front of servers and represents them to the world. The client sees the proxy, not the real backend. Used for load balancing, TLS, gateway, hiding internals." }, { "front": "How are a load balancer, API gateway, and CDN edge related?", "back": "They are all reverse proxies — same relay mechanism, different emphasis: distribution + health checks, auth/rate-limiting/routing, and caching near users respectively." }, { "front": "TLS termination", "back": "A reverse proxy decrypts HTTPS at the edge, then talks plain HTTP to internal services on a trusted network — decrypt once, keep internal traffic simpler and faster." }, { "front": "Why does forward vs reverse matter?", "back": "Whose agent it is changes its entire role. Forward proxies serve/protect clients; reverse proxies serve/protect servers — defining who sees whom and where to put security and caching." } ] }
+```
+
 ## Key takeaways
 
 - A **proxy** is an intermediary relaying requests; **forward proxy = client-side** (represents

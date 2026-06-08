@@ -127,6 +127,21 @@ Effective logging = **structured, leveled, centralized, correlated** records of 
 }
 ```
 
+## Recap — key terms
+
+Flip each card to check yourself, then move through the deck:
+
+```flashcards
+{ "title": "Logging — key terms", "cards": [
+  { "front": "Structured log", "back": "A machine-parseable key/value (usually JSON) event record you can filter, aggregate, and correlate — unlike free-text prose you can only grep imprecisely." },
+  { "front": "Log levels", "back": "Severity tiers controlling volume: DEBUG < INFO < WARN < ERROR < FATAL. Run production around INFO/WARN; crank to DEBUG temporarily when investigating." },
+  { "front": "Centralized aggregation", "back": "Shipping logs off the boxes into a searchable store (ELK/OpenSearch, Loki, Splunk) so you query across all services and instances in one place." },
+  { "front": "Correlation / trace ID", "back": "A request ID included in every log line, so you can pull all logs for one request across services and reconstruct its full story end-to-end." },
+  { "front": "Sampling", "back": "Keeping only a fraction of high-volume logs to control cost and noise, since logging everything is expensive to store/index and buries important lines." },
+  { "front": "PII redaction", "back": "Scrubbing secrets and personal data (passwords, tokens, card numbers) from logs, which are widely accessible and retained — leaking them is a security/compliance incident." }
+] }
+```
+
 ## Key takeaways
 
 - Prefer **structured logs** (queryable key/values) over prose; include **log levels** and a

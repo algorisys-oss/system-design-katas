@@ -140,6 +140,14 @@ when isolated" failover **causes** split-brain.
 }
 ```
 
+## Recap — key terms
+
+Flip each card to check yourself, then move through the deck:
+
+```flashcards
+{ "title": "Split-brain — key terms", "cards": [ { "front": "Split-brain", "back": "When a network partition divides a cluster and more than one group acts as leader/primary simultaneously, accepting conflicting writes and producing divergent, unmergeable state." }, { "front": "Why can't a 2-node cluster auto-failover safely?", "back": "A partition splits it 1–1, so neither node can reach a majority. A correct quorum rule makes both step down (unavailable); naive failover makes both promote themselves (split-brain)." }, { "front": "Majority quorum", "back": "A node may act as leader / accept writes only if it can reach more than half the cluster. Two majorities can't coexist, so at most one partition side stays active; the minority steps down." }, { "front": "Witness / arbiter", "back": "A lightweight third voter added to an otherwise even cluster, giving an odd vote count so one side wins the quorum and breaks ties during a partition." }, { "front": "Fencing tokens", "back": "Each leadership term gets a monotonically increasing token; the shared resource rejects any operation carrying a stale (lower) token, so a demoted leader's late writes are refused." }, { "front": "STONITH", "back": "\"Shoot The Other Node In The Head\" — forcibly power off or isolate the old node in HA clusters so it physically can't write; a blunt but effective fence." } ] }
+```
+
 ## Key takeaways
 
 - **Split-brain** = a **network partition** lets **multiple groups act as leader**, accepting

@@ -141,6 +141,14 @@ interchangeable and scalable.
 }
 ```
 
+## Recap — key terms
+
+Flip each card to check yourself, then move through the deck:
+
+```flashcards
+{ "title": "Stateful vs stateless services — key terms", "cards": [ { "front": "Stateless service", "back": "A service that keeps no client-specific state in its own memory between requests; each request is self-contained, so any instance can serve any request." }, { "front": "Stateful service", "back": "A service that keeps client/session state in memory, tying a client to a specific instance; hard to scale or replace, and instance loss means data loss." }, { "front": "Externalized state", "back": "Moving state out of the instance into a shared store (DB/cache) or a client-carried token, so all instances see it and stay interchangeable." }, { "front": "Sticky sessions (session affinity)", "back": "The load balancer pins each user to the instance holding their state. A workaround: it unbalances load, breaks failover, and complicates deploys and autoscaling." }, { "front": "Why stateless enables horizontal scaling", "back": "Interchangeable instances let you add/remove instances and fail over freely behind a load balancer — the precondition for load balancing and autoscaling." }, { "front": "\"Stateless\" misconception", "back": "It does not mean the system has no state. State still exists — it lives outside the instance, in shared stores or carried by the client. It's a property of the instance." } ] }
+```
+
 ## Key takeaways
 
 - **Stateless** = no per-client state in the instance's memory between requests; **stateful** = it

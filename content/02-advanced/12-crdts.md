@@ -130,6 +130,21 @@ consensus) and it carries **metadata/GC overhead**.
 }
 ```
 
+## Recap — key terms
+
+Flip each card to check yourself, then move through the deck:
+
+```flashcards
+{ "title": "CRDTs — key terms", "cards": [
+  { "front": "CRDT", "back": "A replicated data type designed so replicas update independently with no coordination, and merging always converges to the same correct result regardless of order or number of merges." },
+  { "front": "Strong eventual consistency", "back": "Once replicas have seen the same updates they become identical — guaranteed by the math (commutative/associative/idempotent merge), not by careful merge code." },
+  { "front": "Why merges always converge", "back": "The merge operation is commutative, associative, and idempotent, so applying updates in any order, even twice, yields the same answer." },
+  { "front": "G-Counter", "back": "A grow-only counter where each replica keeps a per-replica count; the value is the sum of all slots and merging takes the element-wise max, so no increment is lost." },
+  { "front": "State-based vs op-based", "back": "State-based (CvRDT) replicas exchange full state and merge via a least-upper-bound join; op-based (CmRDT) broadcast commutative operations needing reliable, usually causal, delivery." },
+  { "front": "OR-Set", "back": "An Observed-Remove Set that tags each add with a unique id; a remove deletes only observed tags, so concurrent add/remove resolve add-wins and re-adds work." }
+] }
+```
+
 ## Key takeaways
 
 - A **CRDT** is a replicated data type whose **merge is commutative/associative/idempotent**, so

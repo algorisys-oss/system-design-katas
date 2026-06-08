@@ -75,6 +75,16 @@ realistic tests at the top.
 }
 ```
 
+Moving up the pyramid trades cheap, fast, precise feedback for higher realism at higher cost and flakiness — drag to see the trade at each level:
+
+```tradeoff
+{ "title": "Where should a test live on the pyramid?", "axis": { "left": "Fast & cheap (unit)", "right": "Realistic & costly (E2E)" }, "steps": [
+  { "label": "Unit", "detail": "One function/class in isolation, no DB/network. Milliseconds, deterministic, cheap — pinpoints failures precisely. Misses bugs in how pieces connect. Have many." },
+  { "label": "Integration", "detail": "Components together (service + real DB, two services). Catches wrong queries, serialization mismatches, wiring. Slower and less precise than unit. Have a solid layer." },
+  { "label": "E2E", "detail": "Whole system through the real UI/API like a user. Highest confidence but slow, expensive, and flaky; pinpoints failures poorly. Keep few, on critical journeys." }
+] }
+```
+
 ## In the wild
 
 - **Pyramid in practice:** many unit (per PR, milliseconds), a solid integration layer (services + real
@@ -129,6 +139,21 @@ confidence-per-cost at the right level is the goal.
   "answer": 1,
   "explanation": "Units pass in isolation but services break when they connect; integration (and contract) tests catch interface/wiring bugs."
 }
+```
+
+## Recap — key terms
+
+Flip each card to check yourself, then move through the deck:
+
+```flashcards
+{ "title": "Testing fundamentals — key terms", "cards": [
+  { "front": "Test pyramid", "back": "Guidance to balance test types: many fast cheap unit tests at the bottom, some integration tests in the middle, few slow realistic E2E tests at the top." },
+  { "front": "Unit test", "back": "Verifies one function or class in isolation (no DB/network). Runs in milliseconds, deterministic, cheap — your fast feedback loop, but misses how pieces connect." },
+  { "front": "Integration test", "back": "Verifies components working together (a service with a real DB, two services over the network). Catches wrong queries, serialization mismatches, and wiring bugs units can't." },
+  { "front": "End-to-end (E2E) test", "back": "Exercises the whole system like a user through the UI/public API. Highest confidence but slow, expensive, and flaky — keep few, on critical journeys." },
+  { "front": "Flaky test", "back": "A test that passes/fails non-deterministically (timing, shared state, network). Worse than no test: it trains the team to ignore red, hiding real failures. Fix or quarantine." },
+  { "front": "Contract test", "back": "Verifies that two services agree on the API between them (e.g. Pact). Catches interface drift between independently-deployed services in distributed systems." }
+] }
 ```
 
 ## Key takeaways

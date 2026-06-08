@@ -124,6 +124,14 @@ them **few and stable** on **critical journeys**, complemented by **smoke tests*
 }
 ```
 
+## Recap — key terms
+
+Flip each card to check yourself, then move through the deck:
+
+```flashcards
+{ "title": "End-to-end testing — key terms", "cards": [ { "front": "End-to-end (E2E) test", "back": "Drives the entire system the way a real user would — through the real UI or public API, across every service and integration — to verify a complete user journey works." }, { "front": "User journey", "back": "A complete real-world flow a user cares about, e.g. sign up to add to cart to pay to see confirmation; E2E tests verify these as a whole." }, { "front": "Why use E2E sparingly?", "back": "They are slow, expensive to maintain, flaky, and hard to debug. Cover only critical journeys; push edge cases down to unit/integration." }, { "front": "Inverted pyramid (anti-pattern)", "back": "Making E2E the bulk of your suite yields a slow, frequently-red, ignored test set. Keep E2E at the tip; rely on fast unit/integration for breadth." }, { "front": "Smoke test", "back": "A tiny subset of E2E run right after a deploy to confirm the system is breathing (homepage loads, login works) — a fast go/no-go gate." }, { "front": "Synthetic monitoring", "back": "E2E-style scripted journeys run continuously against production from outside, detecting a broken critical flow and paging on-call before users report it." } ] }
+```
+
 ## Key takeaways
 
 - **E2E tests** drive the **whole system as a user** to verify complete **journeys** — highest

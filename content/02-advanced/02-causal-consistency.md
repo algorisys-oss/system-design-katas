@@ -83,6 +83,12 @@ the system fast and available.
 }
 ```
 
+Slide along the consistency spectrum to see what each point buys and costs:
+
+```tradeoff
+{ "title": "Where does causal consistency sit on the consistency spectrum?", "axis": { "left": "Eventual (most available)", "right": "Linearizable (most consistent)" }, "steps": [ { "label": "Eventual", "detail": "Highly available and fast, but allows causally-out-of-order anomalies like a reply appearing before its post. Concurrent writes diverge and must be resolved." }, { "label": "Causal", "detail": "The strongest model achievable while staying available under partitions. Preserves cause→effect ordering and subsumes session guarantees; concurrent conflicts still need resolution." }, { "label": "Linearizable", "detail": "Total order plus real-time recency: every read reflects the latest completed write. Requires cross-replica coordination, so under a partition it must sacrifice availability (CP)." } ] }
+```
+
 ## In the wild
 
 - **Causally-consistent stores / sessions:** MongoDB causal-consistency sessions, COPS, and
@@ -137,6 +143,14 @@ conflict resolution for **concurrent** writes (those need LWW/merge/CRDTs).
   "answer": 1,
   "explanation": "Unlike linearizability (CP), causal consistency can be kept while staying available — it's the strongest available model; concurrent conflicts still need resolution."
 }
+```
+
+## Recap — key terms
+
+Flip each card to check yourself, then move through the deck:
+
+```flashcards
+{ "title": "Causal consistency — key terms", "cards": [ { "front": "Causal consistency", "back": "Operations with a happens-before (causal) relationship are seen in that order by everyone; concurrent operations may be ordered differently on different replicas." }, { "front": "Happens-before relation", "back": "The causal link between operations (e.g. a reply depends on the post it answers). Causal consistency preserves this order; vector clocks track it." }, { "front": "Concurrent operations", "back": "Writes made independently with no causal link between them. Causal consistency does not order them, so they may diverge and require conflict resolution." }, { "front": "Causal dependencies", "back": "Metadata (vector clock / set of versions read) shipped with each write. A replica delays showing the write until all its dependencies are present locally." }, { "front": "Strongest available model", "back": "Causal consistency is the strongest consistency achievable while staying available under partitions — stronger than eventual, weaker than linearizable." }, { "front": "What causal does NOT give", "back": "No total order, no real-time recency, and no resolution of concurrent conflicts — those still need LWW, application merge, or CRDTs." } ] }
 ```
 
 ## Key takeaways

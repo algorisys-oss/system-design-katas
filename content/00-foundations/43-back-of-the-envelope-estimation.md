@@ -132,6 +132,21 @@ spuriously exact figure.
 }
 ```
 
+## Recap — key terms
+
+Flip each card to check yourself, then move through the deck:
+
+```flashcards
+{ "title": "Back-of-the-envelope estimation — key terms", "cards": [
+  { "front": "Order of magnitude", "back": "The goal of estimation: getting whether an answer is thousands, millions, or billions right. Being off by 2x is fine; being off by 1000x changes the design." },
+  { "front": "QPS", "back": "Queries (or actions) per second — the load. Estimated as daily actions divided by seconds/day, then multiplied by a peak factor for headroom." },
+  { "front": "Seconds per day anchor", "back": "86,400 s/day, rounded aggressively to ~100,000 (10^5) so the arithmetic stays mental. The ~16% error is negligible against rough inputs." },
+  { "front": "Storage estimate", "back": "items x size-per-item, then multiplied by retention/growth. E.g. 50M records/day x 1 KB x 365 ~= 18 TB/year." },
+  { "front": "Bandwidth estimate", "back": "QPS x bytes-per-response. E.g. 3,000 QPS x 50 KB ~= 150 MB/s out, informing CDN and egress-cost decisions." },
+  { "front": "Peak vs average", "back": "Peak load is much greater than average, so multiply the average by a peak factor (often 2-10x) to size systems with headroom." }
+] }
+```
+
 ## Key takeaways
 
 - Estimate to get the **order of magnitude**, not precision — round to powers of ten (use **~10⁵

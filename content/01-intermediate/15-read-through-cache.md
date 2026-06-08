@@ -134,6 +134,14 @@ Read-through and cache-aside populate identically but differ in **who owns the l
 }
 ```
 
+## Recap — key terms
+
+Flip each card to check yourself, then move through the deck:
+
+```flashcards
+{ "title": "Read-through cache — key terms", "cards": [ { "front": "Read-through cache", "back": "The app treats the cache as its data source: it always reads from the cache, and on a miss the cache itself loads from the DB, stores it, and returns it." }, { "front": "Who owns the loading logic?", "back": "In read-through, the load-on-miss logic lives once inside the cache layer (library or caching product), not scattered across app read sites as in cache-aside." }, { "front": "Cache-aside vs read-through population", "back": "Both populate the cache on a read miss. The difference is ownership: cache-aside puts the load logic in the app; read-through centralizes it in the cache layer." }, { "front": "Critical path trade-off", "back": "Read-through puts the cache on the critical read path: if the cache is unavailable the read fails. Cache-aside falls back to the DB, degrading gracefully." }, { "front": "Read-through governs which operations?", "back": "Reads only. It must be paired with a write strategy (write-through, write-behind, or write-around); a common combo is read-through + write-through." }, { "front": "When to choose read-through", "back": "When you want uniform, centralized, consistent caching with simpler app code and have a robust cache that supports it. Choose cache-aside for control and graceful degradation." } ] }
+```
+
 ## Key takeaways
 
 - **Read-through** = the app treats the **cache as its data source**; the **cache loads the DB on a

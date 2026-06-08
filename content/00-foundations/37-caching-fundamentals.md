@@ -61,6 +61,21 @@ and is far cheaper to serve from memory than from disk/DB/network (recall the la
 }
 ```
 
+Picture TTL as a dial between always-fresh and maximally-fast — drag it and watch the trade flip:
+
+```tradeoff
+{
+  "title": "How long should a cached entry live (TTL)?",
+  "axis": { "left": "Short TTL (freshness)", "right": "Long TTL (load reduction)" },
+  "steps": [
+    { "label": "Very short TTL", "detail": "Entries expire fast, so customers almost never see stale data — but the hit rate drops and the database absorbs more traffic." },
+    { "label": "Moderate TTL", "detail": "A balance: most reads hit the cache while the staleness window stays bounded to a tolerable few minutes." },
+    { "label": "Long TTL", "detail": "High hit rate and microsecond serves shield the database, but the cached copy can stay out of date for a long time." },
+    { "label": "Long TTL + active invalidation", "detail": "Keep the long TTL's load wins, but wire the write path to invalidate/update on change so freshness no longer waits for expiry." }
+  ]
+}
+```
+
 ## Build it up — caches are everywhere
 
 Caching isn't one box; it's a principle applied at every layer (each its own chapter ahead):

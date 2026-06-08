@@ -81,6 +81,20 @@ propagates probabilistically, converging in ~log N rounds).
 }
 ```
 
+Fan-out and gossip interval are the dial that trades propagation speed against network load:
+
+```tradeoff
+{
+  "title": "Tuning gossip fan-out / interval: speed vs network load",
+  "axis": { "left": "Low fan-out / slow interval", "right": "High fan-out / fast interval" },
+  "steps": [
+    { "label": "Low fan-out, long interval", "detail": "Each node contacts very few peers per round and gossips rarely. Minimal network load and redundant traffic, but information takes more rounds to reach everyone." },
+    { "label": "Moderate", "detail": "A small constant fan-out with a steady interval keeps per-node work O(1) and reaches all N nodes in ~O(log N) rounds — the usual balanced choice." },
+    { "label": "High fan-out, short interval", "detail": "Contacting more peers more often converges faster, but raises network load and redundant overhead — the same fact arrives at a node multiple times." }
+  ]
+}
+```
+
 ## In the wild
 
 - **Cassandra, DynamoDB's lineage, Riak, Consul (Serf/SWIM), Redis Cluster** use gossip for
@@ -135,6 +149,21 @@ for **membership/failure detection/metadata**, but **not** for strong agreement 
   "answer": 1,
   "explanation": "Gossip gives scalable eventual dissemination (membership/failure/metadata); strong agreement-now (leader, commit) needs consensus."
 }
+```
+
+## Recap — key terms
+
+Flip each card to check yourself, then move through the deck:
+
+```flashcards
+{ "title": "Gossip protocols — key terms", "cards": [
+  { "front": "Gossip (epidemic) protocol", "back": "Each node periodically exchanges state with a few random peers, so information spreads exponentially, reaching all N nodes in ~O(log N) rounds with no central coordinator." },
+  { "front": "Why does gossip scale?", "back": "Each node contacts a constant few peers regardless of N, so per-node work is O(1) and total messages O(N) — avoiding a coordinator bottleneck/SPOF and an O(N²) all-to-all mesh." },
+  { "front": "Membership & failure detection", "back": "Nodes gossip 'who's alive' via heartbeat counters / suspicion levels; if a node stops being mentioned as alive, peers eventually mark it failed — decentralized, no single monitor." },
+  { "front": "SWIM", "back": "A popular gossip-based membership and failure-detection protocol, used by Serf/Consul and HashiCorp tooling." },
+  { "front": "Gossip vs consensus", "back": "Gossip = 'everyone eventually knows' (scalable, eventually consistent, probabilistic, delayed). Consensus (Paxos/Raft) = 'everyone agrees exactly, now' for leader election or committing a value." },
+  { "front": "Fan-out and interval", "back": "Tunable knobs: how many peers per round and how often to gossip. They trade propagation speed against network load and redundant message overhead." }
+] }
 ```
 
 ## Key takeaways

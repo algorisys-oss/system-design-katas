@@ -84,6 +84,21 @@ But polyglot persistence has a steep **operational and consistency cost**:
 }
 ```
 
+Adopting polyglot persistence is really a dial on how many stores you run — slide from consolidation to specialization:
+
+```tradeoff
+{
+  "title": "How many data stores should one system run?",
+  "axis": { "left": "Consolidate (fewest stores)", "right": "Specialize (optimal store per workload)" },
+  "steps": [
+    { "label": "One capable primary", "detail": "Use a single store like Postgres for relational, JSON documents, full-text search, geo, and time-series via extensions. Lowest operational and consistency burden; query performance is 'good enough', not optimal." },
+    { "label": "Add a store when one workload truly suffers", "detail": "Keep the primary, but split off a workload it serves poorly (e.g. heavy search to Elasticsearch). Each addition multiplies ops cost and needs cross-store sync via outbox/CDC." },
+    { "label": "Several purpose-fit stores", "detail": "Relational + Redis + Elasticsearch + S3 + TSDB, each optimized for its workload. Strong per-workload performance, but five sets of failure modes and self-managed eventual consistency." },
+    { "label": "Optimal store for every workload", "detail": "Maximal specialization. Best theoretical per-query performance, but datastore sprawl: most systems to operate, most on-call knowledge, most cross-store sync to maintain — often net worse." }
+  ]
+}
+```
+
 ## In the wild
 
 - **Virtually every large system is polyglot:** e.g. PostgreSQL (orders) + Redis (sessions/cache) +
@@ -139,6 +154,21 @@ stores that suffice** (consolidate where one is good enough), not the most speci
   "answer": 1,
   "explanation": "Each store adds ops/expertise burden, and duplicated data across stores must be kept eventually consistent (outbox/CDC), with no cross-store ACID."
 }
+```
+
+## Recap — key terms
+
+Flip each card to check yourself, then move through the deck:
+
+```flashcards
+{ "title": "Polyglot persistence — key terms", "cards": [
+  { "front": "Polyglot persistence", "back": "Using multiple, purpose-fit data stores within one system, each chosen by data shape and access pattern rather than forcing one database to do everything." },
+  { "front": "Main benefit", "back": "Each store is optimized for its workload, so you avoid the compromises of a single general-purpose database (e.g. a relational DB doing full-text search badly)." },
+  { "front": "Main cost", "back": "Operational complexity (each store is another system to deploy, monitor, back up, secure, scale, patch, and gain expertise in) plus cross-store consistency burden." },
+  { "front": "Cross-store consistency problem", "back": "The same entity lives in multiple stores with no transaction across them, so keeping them in sync is eventual and your responsibility." },
+  { "front": "How to sync derived stores", "back": "Designate a source of truth per entity and propagate changes asynchronously via events/CDC or the transactional outbox with idempotent consumers — not ad-hoc dual writes." },
+  { "front": "Right number of stores", "back": "The fewest that adequately serve your distinct workloads — consolidate where one store is good enough — not the most specialized per workload." }
+] }
 ```
 
 ## Key takeaways

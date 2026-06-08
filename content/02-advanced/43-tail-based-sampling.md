@@ -63,6 +63,16 @@ outliers (the ones you debug with) while storing only a fraction of the boring t
 }
 ```
 
+Tuning the decision timeout is itself a dial between completeness and cost:
+
+```tradeoff
+{ "title": "How long should tail sampling wait before deciding?", "axis": { "left": "Short timeout", "right": "Long timeout" }, "steps": [
+  { "label": "Very short", "detail": "Decide quickly to free buffer memory and export fast, but you risk deciding on incomplete traces — possibly missing a late error span or under-counting latency." },
+  { "label": "Moderate", "detail": "Wait long enough for most traces to finish before deciding, balancing buffer memory and decision latency against the chance of an incomplete trace." },
+  { "label": "Long", "detail": "Wait until traces are almost certainly complete, so decisions see the whole trace — but you buffer more spans in memory and add delay before export." }
+] }
+```
+
 ## Build it up — using both, and policies
 
 In practice you often **combine** strategies and define **policies**:
@@ -140,6 +150,21 @@ coverage, a small normal baseline) and back it with fully-retained **metrics/log
   "answer": 1,
   "explanation": "You must hold spans until the trace finishes and assemble them together (consistent routing by trace ID), which adds memory, coordination, and latency."
 }
+```
+
+## Recap — key terms
+
+Flip each card to check yourself, then move through the deck:
+
+```flashcards
+{ "title": "Tail-based sampling — key terms", "cards": [
+  { "front": "Head-based sampling", "back": "Decide whether to keep a trace at its START (e.g. random 1%), before anything is known about it. Cheap and stateless, but blind — can't preferentially keep errors or slow traces." },
+  { "front": "Tail-based sampling", "back": "Buffer a trace's spans, wait until it completes, then decide based on the whole trace — keeping errored, slow, or critical traces and sampling boring fast-successes down." },
+  { "front": "Why is tail-based harder?", "back": "The decision needs the completed trace, so you must buffer in-flight spans, assemble them in one place, and wait for completion — adding memory, coordination, and latency that head-based avoids." },
+  { "front": "Routing spans by trace ID", "back": "The standard scaling technique: route all of a trace's spans to a consistent collector (e.g. hash trace ID) so the whole trace is assembled and decided together." },
+  { "front": "Decision timeout", "back": "How long tail sampling waits for a trace to finish before deciding. Too short risks deciding on incomplete traces; too long buffers more and delays export." },
+  { "front": "Tail policies", "back": "Retention rules: keep 100% of errors, 100% above a latency threshold, a % of each endpoint, more from critical services, and a small random baseline of normal successes." }
+] }
 ```
 
 ## Key takeaways

@@ -80,6 +80,16 @@ How the primary streams to replicas is itself a CAP-flavored trade (recall CAP, 
 }
 ```
 
+Slide from fast-but-lossy to durable-but-slow to feel how the replication mode trades availability against durability:
+
+```tradeoff
+{ "title": "How should the primary replicate writes?", "axis": { "left": "Asynchronous (fast, available)", "right": "Synchronous (durable, current)" }, "steps": [
+  { "label": "Asynchronous", "detail": "Primary acks before replicas confirm. Lowest write latency, stays available even if replicas lag, but a primary crash can lose recent un-replicated writes on failover." },
+  { "label": "Semi-synchronous", "detail": "Wait for one replica to confirm, others async. Balances the poles: bounded loss window and decent latency without stalling on every replica." },
+  { "label": "Synchronous", "detail": "Primary waits for (at least one) replica to confirm before acking. No data loss on failover and replicas stay current, but higher write latency and writes stall if a sync replica is down." }
+] }
+```
+
 ## In the wild
 
 - **Read-heavy systems** (most apps) put reads on replicas + caching; **managed databases** (RDS,
@@ -134,6 +144,21 @@ absolute durability. Pair it with sharding for writes and backups for loss prote
   "answer": 1,
   "explanation": "Async acks before replicas confirm, so a crash can lose the un-replicated window — synchronous replication avoids this at a latency cost."
 }
+```
+
+## Recap — key terms
+
+Flip each card to check yourself, then move through the deck:
+
+```flashcards
+{ "title": "Database replication — key terms", "cards": [
+  { "front": "Replication", "back": "Keeping multiple synchronized copies of the same data on different machines, for availability (failover) and read scaling." },
+  { "front": "Primary–replica", "back": "Leader–follower shape: one primary accepts all writes and streams changes to replicas that apply them and serve reads." },
+  { "front": "Replication lag", "back": "A replica is always slightly behind the primary because it applies the change stream after the fact, so replica reads can be stale." },
+  { "front": "Failover / promotion", "back": "If the primary dies, a replica is promoted to primary; spreading replicas across availability zones survives a datacenter loss." },
+  { "front": "Asynchronous replication", "back": "Primary acknowledges a write before replicas confirm: fast and available, but recent un-replicated writes can be lost on a primary crash." },
+  { "front": "Synchronous replication", "back": "Primary waits for a replica to confirm before acknowledging: no data loss on failover and current replicas, but higher write latency." }
+] }
 ```
 
 ## Key takeaways

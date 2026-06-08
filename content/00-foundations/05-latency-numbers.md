@@ -117,6 +117,21 @@ system.
 }
 ```
 
+## Recap — key terms
+
+Flip each card to check yourself, then move through the deck:
+
+```flashcards
+{ "title": "Latency numbers — key terms", "cards": [
+  { "front": "RAM (main memory) read latency", "back": "About 100 ns — effectively free compared to anything below it on the ladder, and the baseline you compare other tiers against." },
+  { "front": "SSD read latency", "back": "Roughly 100 µs to 1 ms — about 1,000× slower than RAM, which is why databases cache hot pages in memory." },
+  { "front": "Network round trip latency", "back": "About 0.5 ms within a datacenter up to ~150 ms cross-continent — the slowest common operation and the one most under your architectural control." },
+  { "front": "Orders-of-magnitude ladder", "back": "Memorize the shape, not exact digits: each tier is roughly 10× slower than the one above. The biggest cliffs are RAM → SSD → network." },
+  { "front": "Why sequential round trips matter", "back": "They add up linearly: 50 calls at 1 ms each is ~50 ms of pure waiting. Chatty designs and N+1 queries are death by a thousand hops." },
+  { "front": "Local call vs remote call", "back": "They look identical in source code but differ by ~6 orders of magnitude; one cross-continent trip (~150 ms) equals roughly a million RAM accesses." }
+] }
+```
+
 ## Key takeaways
 
 - Memorize the **shape**, not exact digits: each tier is ~10× the one above; the big cliffs are

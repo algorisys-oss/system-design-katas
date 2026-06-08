@@ -129,6 +129,14 @@ whole dataset). Comparing roots and **recursing only into mismatched subtrees** 
 }
 ```
 
+## Recap — key terms
+
+Flip each card to check yourself, then move through the deck:
+
+```flashcards
+{ "title": "Merkle trees — key terms", "cards": [ { "front": "Merkle tree (hash tree)", "back": "A tree that summarizes a dataset: leaves are hashes of items, each internal node hashes its children's hashes, and the root is a single hash of the entire dataset." }, { "front": "Root hash property", "back": "The root depends on every item, so any change propagates up to the root. Two datasets are identical iff their root hashes match." }, { "front": "Why comparison is ~O(log n)", "back": "Equal subtree hashes prune whole branches in one comparison; you recurse only into mismatched subtrees, so cost scales with divergence plus tree height, not dataset size." }, { "front": "Anti-entropy use", "back": "Replicas exchange root hashes, then drill only into differing subtrees to find the few keys that differ, making periodic background repair affordable on huge datasets." }, { "front": "Merkle proof (authentication path)", "back": "X plus the sibling hashes along the path to the root (~O(log n) hashes). Recomputing the root proves X belongs without transferring the whole dataset." }, { "front": "Where Merkle trees appear", "back": "Anti-entropy repair (Cassandra, Riak), blockchains (Bitcoin/Ethereum), Git, BitTorrent, IPFS, Certificate Transparency, ZFS checksums." } ] }
+```
+
 ## Key takeaways
 
 - A **Merkle tree** hashes data into a tree: **leaf = item hash**, **parent = hash of children**,

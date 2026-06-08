@@ -143,6 +143,21 @@ irreversible risk.
 }
 ```
 
+## Recap — key terms
+
+Flip each card to check yourself, then move through the deck:
+
+```flashcards
+{ "title": "Zero-downtime migration — key terms", "cards": [
+  { "front": "Expand/contract (parallel change)", "back": "Migrate live by evolving in small backward-compatible steps where old and new coexist: expand (add new) → dual-write → backfill → switch reads → contract (drop old, last)." },
+  { "front": "Dual-write", "back": "Deploy code that writes every change to BOTH the old and new columns/stores while still reading the old (the source of truth), keeping new data current in both." },
+  { "front": "Backfill", "back": "Copy historical rows' old → new in throttled, idempotent, resumable batches, so pre-existing data populates the new column/store without overloading the database." },
+  { "front": "Contract step", "back": "The final, irreversible step: stop writing the old column and drop it — done last, only after the new path is verified and proven safely in production." },
+  { "front": "Why dual-write AND backfill", "back": "Dual-write covers new/updated rows going forward; backfill covers pre-existing historical rows. Both are needed so the new column is complete before you switch reads." },
+  { "front": "De-risking a cutover", "back": "Feature flags (instant read-path switch), shadow reads (compare old vs new), canary by %, reconciliation, and instant rollback — keeping the blast radius small." }
+] }
+```
+
 ## Key takeaways
 
 - **Zero-downtime migration** = evolve a live system in **small, backward-compatible, reversible steps**

@@ -50,6 +50,12 @@ clients.
 }
 ```
 
+MQTT's QoS is a per-message reliability dial — slide from cheapest/least reliable to costliest/guaranteed:
+
+```tradeoff
+{ "title": "Which MQTT QoS level for this message?", "axis": { "left": "Cheapest / may lose", "right": "Costliest / guaranteed once" }, "steps": [ { "label": "QoS 0", "detail": "At-most-once, fire-and-forget. No ack, no round trips — saves bandwidth, power, latency. Message may be lost. Good for frequent, redundant telemetry like temperature readings." }, { "label": "QoS 1", "detail": "At-least-once. Acked so it won't be lost, but may duplicate, so consumers must be idempotent. Use for important data and commands worth the extra round trip." }, { "label": "QoS 2", "detail": "Exactly-once. The strongest guarantee, via more handshaking and higher cost in bandwidth, power, and latency. Reserve for critical alarms or commands that must arrive once." } ] }
+```
+
 ## Build it up — MQTT vs HTTP/AMQP for IoT
 
 ```compare
@@ -120,6 +126,14 @@ for backend processing.
   "answer": 1,
   "explanation": "QoS 0/1/2 pick at-most-once, at-least-once, or exactly-once per message — balancing reliability against bandwidth/power."
 }
+```
+
+## Recap — key terms
+
+Flip each card to check yourself, then move through the deck:
+
+```flashcards
+{ "title": "MQTT — key terms", "cards": [ { "front": "MQTT", "back": "Message Queuing Telemetry Transport: a lightweight publish/subscribe protocol over TCP, designed for low-bandwidth, low-power, unreliable networks. The de-facto IoT messaging standard." }, { "front": "Broker and topics", "back": "Devices connect to a broker and publish/subscribe to hierarchical topics (e.g. home/livingroom/temp), giving pub/sub fan-out with a minimal binary wire format." }, { "front": "QoS 0 / 1 / 2", "back": "Per-message delivery guarantee: QoS 0 at-most-once (fire-and-forget, may lose), QoS 1 at-least-once (acked, may duplicate), QoS 2 exactly-once (more handshaking, higher cost)." }, { "front": "Last Will & Testament (LWT)", "back": "A message a device pre-registers that the broker publishes automatically if the device disconnects unexpectedly, signaling the sensor went offline without polling." }, { "front": "Retained messages", "back": "The broker keeps the last message per topic so a new subscriber immediately receives the current value instead of waiting for the next publish." }, { "front": "Keepalive connection", "back": "A device holds one long-lived TCP connection alive with heartbeat pings, avoiding repeated TCP/TLS handshakes and saving battery and bandwidth." } ] }
 ```
 
 ## Key takeaways

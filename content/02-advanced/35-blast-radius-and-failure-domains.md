@@ -58,6 +58,16 @@ is **contained to one cell**, so it affects only that cell's fraction of users.
 }
 ```
 
+Choosing how finely to partition into cells is a dial — drag from few large cells to many small ones:
+
+```tradeoff
+{ "title": "How finely should you partition into cells?", "axis": { "left": "Few large cells", "right": "Many small cells" }, "steps": [
+  { "label": "One stack (no cells)", "detail": "Simplest to run and most efficient (full resource pooling), but a single failure — bad deploy, poison request, overload — affects 100% of users. No fault isolation." },
+  { "label": "A few large cells", "detail": "One cell failing impacts a larger 1/N slice, but you run, deploy, and monitor only a handful of stacks. Modest isolation with limited operational overhead." },
+  { "label": "Many small cells", "detail": "Each failure is contained to a tiny ~1/N of users and deploys go cell-by-cell, but you pay heavy operational/architectural complexity, deterministic routing, and less pooling across cells." }
+] }
+```
+
 ## Build it up — AZs, regions, and shuffle sharding
 
 Failure domains exist at **multiple levels**, and you use them together:
@@ -136,6 +146,21 @@ about **limiting the impact of inevitable failures**, not preventing them.
   "answer": 1,
   "explanation": "Isolated, share-nothing cells confine any failure (bad deploy, overload, corruption) to one cell's user subset, and enable cell-by-cell canary deploys."
 }
+```
+
+## Recap — key terms
+
+Flip each card to check yourself, then move through the deck:
+
+```flashcards
+{ "title": "Blast radius & failure domains — key terms", "cards": [
+  { "front": "Blast radius", "back": "How much of the system — users, data, or functionality — a single failure affects. Resilience design aims to bound it to a small fraction (~1/N), not 100%." },
+  { "front": "Failure domain (fault domain)", "back": "A boundary you design so that a failure inside it cannot spread outside it. Partitioning into many isolated domains keeps any one failure contained to a small domain." },
+  { "front": "Cell-based architecture", "back": "Partitioning the system into many independent cells, each a complete isolated full stack (compute + data) serving a subset of users and sharing no state, so a failure hits only ~1/N of users." },
+  { "front": "Canary cell", "back": "Rolling out a deploy to one cell first; if it breaks, only that cell's users are affected, then the rollout proceeds — enabling cell-by-cell progressive delivery." },
+  { "front": "Shuffle sharding", "back": "Assigning each tenant a random small subset of nodes instead of one fixed shard, so a bad/noisy tenant only fully affects the rare tenants sharing its exact node combination." },
+  { "front": "Nested failure domains", "back": "Failure boundaries at multiple levels used together — region (broadest), availability zone, cell/shard, instance/process (narrowest)." }
+] }
 ```
 
 ## Key takeaways

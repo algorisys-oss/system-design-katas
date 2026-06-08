@@ -103,6 +103,21 @@ needs (and nothing more). That's why cutting-edge transports build on it.
 }
 ```
 
+## Recap — key terms
+
+Flip each card to check yourself, then move through the deck:
+
+```flashcards
+{ "title": "UDP — key terms", "cards": [
+  { "front": "UDP", "back": "User Datagram Protocol: a connectionless, best-effort transport that sends self-contained datagrams with no handshake, ordering, or retransmission — fast and low-latency." },
+  { "front": "Datagram", "back": "A self-contained UDP message that is just sent — no connection setup, no confirmation, and no guarantee it was received." },
+  { "front": "What UDP keeps vs drops", "back": "Keeps only addressing (ports) and a checksum. Drops the handshake, ordering, retransmission, and congestion/flow control that make TCP heavy." },
+  { "front": "Best-effort", "back": "The transport imposes no delivery guarantees — lost datagrams stay lost. It means no built-in guarantees, not low-value data." },
+  { "front": "Freshness vs completeness", "back": "For real-time media a re-sent stale frame is useless; UDP drops loss and shows the next fresh frame instead of waiting, keeping latency low." },
+  { "front": "QUIC / HTTP/3", "back": "Runs over UDP and rebuilds reliability, ordering, and congestion control per-stream in user space, avoiding TCP's head-of-line blocking and cutting handshake round trips." }
+] }
+```
+
 ## Key takeaways
 
 - UDP is **connectionless, best-effort**: no handshake, ordering, or retransmission — just fast,

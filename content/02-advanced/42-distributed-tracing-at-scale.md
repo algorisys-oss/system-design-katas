@@ -79,6 +79,16 @@ successes), so you **sample** (recall):
 }
 ```
 
+Sampling is a dial between cost and signal — slide from cheapest to richest:
+
+```tradeoff
+{ "title": "How should you sample traces at scale?", "axis": { "left": "Cheapest / coarsest", "right": "Richest signal / most machinery" }, "steps": [
+  { "label": "Head-based, low rate", "detail": "Decide at the trace's start to keep a small fraction (e.g. 1%). Cheapest and simplest, but likely misses the rare errors and slow traces you most want to debug." },
+  { "label": "Head-based, higher rate", "detail": "Keep a larger fraction up front. More likely to catch rare traces, but storage and indexing cost scales up and most kept traces are still boring successes." },
+  { "label": "Tail-based sampling", "detail": "Buffer spans and decide after the trace completes: keep all errored/slow traces, sample the boring ones. Far better signal per stored trace, at the cost of buffering machinery." }
+] }
+```
+
 ## In the wild
 
 - **OpenTelemetry** is the de-facto standard (SDKs, auto-instrumentation, the **OTel Collector** for
@@ -135,6 +145,21 @@ span is too costly, and **store/query affordably** (tiering, attribute indexing,
   "answer": 1,
   "explanation": "OTel standardizes instrumentation across languages/services and decouples it from any one vendor's backend — instrument once, export anywhere."
 }
+```
+
+## Recap — key terms
+
+Flip each card to check yourself, then move through the deck:
+
+```flashcards
+{ "title": "Distributed tracing at scale — key terms", "cards": [
+  { "front": "OpenTelemetry (OTel)", "back": "The vendor-neutral standard for instrumentation (traces, metrics, logs): one set of SDKs/auto-instrumentation and wire format, so you instrument once and export to any backend." },
+  { "front": "Context propagation", "back": "Passing trace context across every boundary so spans join into one trace — HTTP/gRPC via W3C traceparent and async hops (queues, events, jobs) via message metadata, or the trace breaks." },
+  { "front": "Head-based sampling", "back": "Deciding whether to keep a trace at its start (e.g. keep 1%). Cheap, but likely misses rare errors and slow traces." },
+  { "front": "Tail-based sampling", "back": "Buffering spans and deciding after the trace completes — keep all errored/slow traces, sample the boring ones. Better signal per stored trace, at the cost of buffering machinery." },
+  { "front": "OTel Collector", "back": "An agent/collector that receives, batches, processes, and samples spans before exporting them to a backend." },
+  { "front": "Why traces 'break'", "back": "Failing to propagate trace context across an async boundary: producer and consumer spans form separate, disconnected traces with no shared linkage." }
+] }
 ```
 
 ## Key takeaways

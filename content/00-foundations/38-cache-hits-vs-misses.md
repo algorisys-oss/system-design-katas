@@ -130,6 +130,14 @@ source. Cache design must account for miss *patterns*, not just average hit rate
 }
 ```
 
+## Recap — key terms
+
+Flip each card to check yourself, then move through the deck:
+
+```flashcards
+{ "title": "Cache hits vs misses — key terms", "cards": [ { "front": "Cache hit", "back": "The requested data is already in the cache, so it is returned immediately — the fast, cheap path." }, { "front": "Cache miss", "back": "The data isn't in the cache, so the app fetches it from the slow source, stores it in the cache, then returns it — slow this time, fast next." }, { "front": "Hit rate / miss penalty", "back": "Average latency ≈ hit_rate×hit_time + miss_rate×miss_time. Because miss_time ≫ hit_time, misses dominate the average and small hit-rate gains pay off a lot." }, { "front": "Cold miss vs capacity miss vs expiration miss", "back": "Cold: never cached yet (first request or after restart). Capacity: evicted to make room. Expiration: its TTL elapsed." }, { "front": "Cold cache (stampede on startup)", "back": "After a restart/deploy the cache is empty, so a flood of requests all miss and hit the database at once. Mitigate by warming hot keys or ramping traffic." }, { "front": "Thundering herd", "back": "One very popular key expires and thousands of concurrent requests all miss it at the same instant, stampeding the DB to recompute the same value." }, { "front": "Single-flight / TTL jitter", "back": "Single-flight (a lock) lets only one request recompute while others wait or serve stale; TTL jitter randomizes expiry so keys don't all expire together." } ] }
+```
+
 ## Key takeaways
 
 - **Hit** = served from cache (fast); **miss** = fetch from source, populate cache, return (slow once).

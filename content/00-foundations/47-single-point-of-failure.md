@@ -74,6 +74,21 @@ highest-impact components redundant first; some low-impact ones you may consciou
 }
 ```
 
+Redundancy isn't all-or-nothing — slide from leaving a component single to making every hop redundant, weighing cost against blast radius:
+
+```tradeoff
+{
+  "title": "How much redundancy should this component get?",
+  "axis": { "left": "Leave it single (accept the SPOF)", "right": "Full redundancy + failover" },
+  "steps": [
+    { "label": "Accept the SPOF", "detail": "Low-impact, low-likelihood component (e.g. an internal tool used by two people): single instance is fine. Cheapest, simplest — you consciously accept the risk." },
+    { "label": "Add a backup", "detail": "Run a second instance (active-passive) so one death isn't fatal. More infrastructure and some failover wiring, but the component is no longer a SPOF." },
+    { "label": "Automatic failover", "detail": "Backup is promoted automatically when the primary dies (e.g. promote a replica). Adds promotion/replication complexity, but survives a node loss with only a brief failover window." },
+    { "label": "Multi-AZ redundancy", "detail": "Spread redundant instances across availability zones so a whole datacenter outage isn't fatal. Highest cost and complexity; reserved for high-blast-radius, critical-path components." }
+  ]
+}
+```
+
 ## In the wild
 
 - **Multi-AZ deployments** are the baseline cloud pattern: redundant instances + databases across
@@ -128,6 +143,21 @@ must cover *every* critical hop — finding the lone one is the whole exercise.
   "answer": 1,
   "explanation": "Redundancy + failover means no single component's failure is fatal — a backup takes over automatically."
 }
+```
+
+## Recap — key terms
+
+Flip each card to check yourself, then move through the deck:
+
+```flashcards
+{ "title": "Single point of failure — key terms", "cards": [
+  { "front": "Single point of failure (SPOF)", "back": "Any component whose failure takes down the system because nothing else can take over — a lone, un-backed component on the critical path." },
+  { "front": "Redundancy", "back": "Running more than one of each critical component so a single instance's death isn't fatal — the cure (with failover) for a SPOF." },
+  { "front": "Failover", "back": "Automatically switching to a healthy backup when a component dies — e.g. promoting a database replica to primary, with a brief failover window." },
+  { "front": "Critical path", "back": "The chain of components a request must pass through; trace it and ask at each hop whether a single failure downs the system to find SPOFs." },
+  { "front": "Blast radius", "back": "How much breaks when a component fails. Used (with likelihood) to prioritize which SPOFs are worth the cost of removing." },
+  { "front": "Least-redundant component rule", "back": "A system is only as available as its least-redundant component on the critical path — redundancy in one tier alone isn't enough." }
+] }
 ```
 
 ## Key takeaways

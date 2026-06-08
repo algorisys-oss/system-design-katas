@@ -86,6 +86,12 @@ maintainability benefit without the distributed cost — and makes later extract
 }
 ```
 
+Architecture is a dial from simplicity to independence — slide it as your team and scaling pains grow:
+
+```tradeoff
+{ "title": "How far toward microservices should you go?", "axis": { "left": "Simplicity (monolith)", "right": "Independence (microservices)" }, "steps": [ { "label": "Monolith", "detail": "One codebase, one deploy, in-process calls, one DB. Simplest to build, test, and run — best early, with a small team or an unclear domain." }, { "label": "Modular monolith", "detail": "Still one deploy, but clear internal module boundaries. Keeps maintainability without distributed cost and makes later extraction easier." }, { "label": "Extract a few services", "detail": "Split along bounded contexts only when a concrete pain appears — a module that must scale alone, or a team needing independent deploys." }, { "label": "Microservices", "detail": "Many independently-deployed services: full deploy/scale/tech autonomy, paid for with network calls, many databases, and heavy ops tooling. Best at scale with clear contexts." } ] }
+```
+
 ## In the wild
 
 - **Most successful systems started as monoliths** and extracted services as they scaled (Amazon,
@@ -154,6 +160,14 @@ better, simpler choice.
   "answer": 1,
   "explanation": "'Monolith first': start simple, split along bounded contexts when a concrete scaling/team/deploy pain justifies the distributed cost."
 }
+```
+
+## Recap — key terms
+
+Flip each card to check yourself, then move through the deck:
+
+```flashcards
+{ "title": "Monoliths vs microservices — key terms", "cards": [ { "front": "Monolith", "back": "One codebase, one deploy: in-process calls, one database, easy local dev. Scales as one unit and one bug can affect all. Best early, for small teams or unclear domains." }, { "front": "Microservices", "back": "Many independently-deployed services with independent scaling, tech, and team ownership — bought with network calls, distributed failures, and operational overhead." }, { "front": "Distributed-systems complexity", "back": "The cost of independence: in-process calls become network calls (slow, can fail), one DB becomes many (no cross-service ACID), plus discovery, gateways, tracing, and monitoring." }, { "front": "Bounded context", "back": "A cohesive business capability whose data and logic change together (e.g. payments, catalog). The right place to draw a service boundary so each service owns its data and a clear API." }, { "front": "Modular monolith", "back": "One deploy with clear internal module boundaries. Gives much of the maintainability benefit without distributed cost, and makes later extraction into services easier." }, { "front": "Distributed monolith", "back": "Anti-pattern: services that must be changed and deployed together — all the cost of microservices with none of the independence; the worst of both worlds." }, { "front": "Conway's Law", "back": "Systems mirror the organization that builds them. Independent teams want independently-deployable services; one team with one product is often better served by a monolith." } ] }
 ```
 
 ## Key takeaways

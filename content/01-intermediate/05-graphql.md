@@ -133,6 +133,14 @@ cacheable, public CRUD.
 }
 ```
 
+## Recap — key terms
+
+Flip each card to check yourself, then move through the deck:
+
+```flashcards
+{ "title": "GraphQL — key terms", "cards": [ { "front": "GraphQL", "back": "A query language for APIs: a single endpoint plus a typed schema where clients send queries describing exactly the fields and relationships they want and get back that exact shape." }, { "front": "Schema", "back": "The typed contract of a GraphQL API — the types and fields available. It is self-documenting via introspection and powers tooling." }, { "front": "Resolvers", "back": "Server functions that fetch each field in a query. They run per field, which is why a server-side N+1 problem can arise." }, { "front": "Over-fetching / under-fetching", "back": "GraphQL eliminates both: you get only the fields you ask for (no over-fetch), and one query can traverse relationships in a single request (no N+1 round trips)." }, { "front": "Server-side N+1", "back": "A query over a list where each item resolves a relationship can fire one DB query per item. Fixed with batching/dataloaders that collect lookups into one batched query." }, { "front": "Schema evolution via deprecation", "back": "Instead of versioning with /v2, GraphQL deprecates individual fields, letting one evolving schema serve many clients without new endpoints." } ] }
+```
+
 ## Key takeaways
 
 - **GraphQL** = a typed schema + client-written **queries**: ask for exactly the fields/relationships

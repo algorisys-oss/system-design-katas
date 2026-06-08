@@ -133,6 +133,21 @@ and tune thresholds. They're about the *right reaction*, not just a 200.
 }
 ```
 
+## Recap — key terms
+
+Flip each card to check yourself, then move through the deck:
+
+```flashcards
+{ "title": "Health checks & heartbeats — key terms", "cards": [
+  { "front": "Health check", "back": "An endpoint (e.g. /healthz) that infrastructure probes to decide whether to use an instance. Pull-based: the LB/orchestrator periodically calls it." },
+  { "front": "Liveness check", "back": "Asks 'is this process functional (not deadlocked/wedged)?' Fail action: RESTART the instance. Should be cheap and self-contained, not dependent on other systems." },
+  { "front": "Readiness check", "back": "Asks 'are dependencies/warmup done (DB connected, cache warm)?' Fail action: REMOVE from load-balancer rotation until ready — do not restart." },
+  { "front": "Heartbeat", "back": "Push-based: an instance periodically sends an 'I'm alive' signal to a coordinator. If heartbeats stop, the coordinator declares it dead and acts (failover, reassign work)." },
+  { "front": "Restart storm", "back": "Coupling liveness to an external dependency: a brief DB outage fails liveness on all instances, so the orchestrator restarts them all at once — turning a transient blip into an outage." },
+  { "front": "Threshold tuning", "back": "Requiring N consecutive failures plus timeouts before acting, so a single blip doesn't flap instances in and out of rotation." }
+] }
+```
+
 ## Key takeaways
 
 - **Health checks** (pull, by LB/orchestrator) and **heartbeats** (push, to a coordinator) enable

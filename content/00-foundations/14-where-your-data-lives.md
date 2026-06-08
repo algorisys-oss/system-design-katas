@@ -116,6 +116,21 @@ pattern.
 }
 ```
 
+## Recap — key terms
+
+Flip each card to check yourself, then move through the deck:
+
+```flashcards
+{ "title": "Where your data lives — key terms", "cards": [
+  { "front": "Volatile storage", "back": "Data kept only in RAM/cache: fastest access but lost on restart or crash. Good for sessions, caches, and hot computations you can rebuild." },
+  { "front": "Object/blob storage", "back": "Cheap, near-infinite, durable storage (S3/GCS/Azure Blob) for files, images, backups, and data lakes. Not for low-latency queries; often served via CDN." },
+  { "front": "System of record", "back": "The durable, authoritative store for structured, queried, transactional data — the database. Caches and copies are not the source of truth." },
+  { "front": "Storing blobs the right way", "back": "Put large files in object storage and keep only a small URL/key in the database, instead of stuffing image/video bytes into a DB column." },
+  { "front": "Storage tiers", "back": "Hot → infrequent-access → archive (e.g. Glacier) trade retrieval speed for lower cost, matching how often data is read and how long it must live." },
+  { "front": "Ephemeral vs persistent disk", "back": "Local instance storage vanishes when the VM stops; attached/network volumes persist. A frequent cloud footgun." }
+] }
+```
+
 ## Key takeaways
 
 - Every byte lives somewhere on a **speed ↔ durability ↔ cost** spectrum: memory → local disk →

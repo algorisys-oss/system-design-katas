@@ -53,6 +53,16 @@ Each request takes a token; if the bucket is empty, the request is limited. This
 }
 ```
 
+Sizing the token bucket is itself a dial — bucket size *B* trades strict steady-rate enforcement against tolerance for the bursts real traffic produces:
+
+```tradeoff
+{ "title": "How big should the token bucket be?", "axis": { "left": "Small B (strict rate)", "right": "Large B (burst-tolerant)" }, "steps": [
+  { "label": "B = 1", "detail": "Effectively no burst allowance: requests are paced to the refill rate R. Strictest protection, but bursty real traffic gets limited even when average usage is fine." },
+  { "label": "Small B", "detail": "A little headroom for short spikes while still pinning the average to R. Backends stay well protected; occasional legitimate bursts may still hit the limit." },
+  { "label": "Large B", "detail": "Generous bursts up to B tokens are allowed before limiting kicks in. Matches bursty traffic better, but a full bucket can briefly send a large spike at the backend." }
+] }
+```
+
 ## Build it up — limits, keys, and distribution
 
 - **What you key on** matters: per **API key/user** (fair quotas), per **IP** (block abusive
@@ -118,6 +128,21 @@ is far more common than malicious attacks, and the limiter guards against both.
   "answer": 1,
   "explanation": "429 signals rate limiting; Retry-After tells the client when to try again so it can back off correctly."
 }
+```
+
+## Recap — key terms
+
+Flip each card to check yourself, then move through the deck:
+
+```flashcards
+{ "title": "Rate limiting — key terms", "cards": [
+  { "front": "Rate limiting", "back": "Capping how many requests a caller can make to protect the system and share capacity fairly, guarding against accidental overload as much as attacks." },
+  { "front": "Token bucket", "back": "A bucket holds up to B tokens and refills at R tokens/sec; each request spends one. Allows bursts up to B while enforcing a steady average rate R." },
+  { "front": "Fixed window", "back": "Counts N requests per clock window with a hard reset at each boundary. Simple but allows ~2N requests across a window edge." },
+  { "front": "Sliding window", "back": "Counts requests over a rolling time range instead of a fixed clock window, smoothing the edge-burst problem at the cost of a bit more state." },
+  { "front": "429 + Retry-After", "back": "The response when a caller exceeds the limit: 429 Too Many Requests, ideally with Retry-After telling the client when to try again." },
+  { "front": "Distributed limiting", "back": "With many gateway instances, the count must be shared (e.g. in Redis) so the limit is enforced across all of them, not per-instance." }
+] }
 ```
 
 ## Key takeaways

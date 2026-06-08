@@ -66,6 +66,12 @@ line between "SQL" and "distributed" is blurring.
 }
 ```
 
+Slide along the consistency dial to see what each setting buys and costs:
+
+```tradeoff
+{ "title": "Where on the consistency spectrum should this query sit?", "axis": { "left": "Strong consistency (CP)", "right": "Eventual consistency (AP)" }, "steps": [ { "label": "Strong consistency", "detail": "Reads always see the latest write and the system acts single-node, but you pay higher latency and lose availability under a network partition. Used by Spanner, etcd, CockroachDB." }, { "label": "Tunable quorums", "detail": "Choose per operation via R+W>N: raise quorums toward strong reads, lower them toward fast/available reads. Cassandra and DynamoDB expose this dial." }, { "label": "Eventual consistency", "detail": "Replicas converge over time, giving high availability and low latency (AP), but reads may be stale and your app must tolerate staleness and conflicts." } ] }
+```
+
 ## Build it up — what the database handles for you
 
 A good distributed database hides a lot of the machinery from earlier chapters:
@@ -131,6 +137,14 @@ now configuration you own.
   "answer": 1,
   "explanation": "NewSQL targets relational/strong-consistency guarantees while scaling out horizontally, using consensus protocols."
 }
+```
+
+## Recap — key terms
+
+Flip each card to check yourself, then move through the deck:
+
+```flashcards
+{ "title": "Distributed databases — key terms", "cards": [ { "front": "Distributed database", "back": "Data spread across many nodes coordinated to behave like one logical database, combining partitioning, replication, fault tolerance, and a chosen consistency model behind one interface." }, { "front": "Strong consistency", "back": "Reads always see the latest committed write; easier to reason about (acts single-node) but higher latency and less available under partition (CP). Used by Spanner, etcd, CockroachDB." }, { "front": "Eventual consistency", "back": "Replicas converge over time, so reads may be stale; high availability and low latency (AP), but the app must tolerate staleness and conflicts. Used by Cassandra, DynamoDB, Riak." }, { "front": "Tunable consistency", "back": "Per-operation choice of consistency via quorums (recall R+W>N), letting you pick strong or eventual behavior per query." }, { "front": "NewSQL", "back": "Family (Spanner, CockroachDB, YugabyteDB) offering SQL plus strong consistency and ACID at horizontal scale, using consensus protocols — blurring the SQL-vs-distributed line." }, { "front": "What the DB automates vs hands you", "back": "It automates the mechanism (routing, replication, failover, rebalancing) but hands you the trade-offs: you still pick the consistency level and shard/partition key." } ] }
 ```
 
 ## Key takeaways

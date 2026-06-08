@@ -121,6 +121,21 @@ site's honesty. Encryption ≠ trustworthiness.
 }
 ```
 
+## Recap — key terms
+
+Flip each card to check yourself, then move through the deck:
+
+```flashcards
+{ "title": "TLS & HTTPS — key terms", "cards": [
+  { "front": "TLS", "back": "A protocol layered on TCP that gives a connection privacy (encryption), identity (authentication), and integrity (tamper detection). HTTPS is HTTP over TLS." },
+  { "front": "Asymmetric (public-key) crypto", "back": "A public key (shareable) encrypts and only the matching private key (secret) decrypts. Used during setup to securely agree on a shared secret, but computationally slow." },
+  { "front": "Symmetric crypto in TLS", "back": "Fast encryption using the shared secret agreed during the handshake. Used for the bulk of the session data because asymmetric crypto is too slow for it." },
+  { "front": "Certificate", "back": "A Certificate Authority (CA) the browser trusts digitally signs that a public key belongs to a domain. The browser checks the signature to authenticate the server." },
+  { "front": "TLS termination", "back": "Decrypting TLS at a load balancer or CDN edge, then talking plain HTTP to internal services over a trusted network — a common architecture decision." },
+  { "front": "Padlock meaning", "back": "A private, encrypted connection to a verified domain — not proof the site is honest. Anyone, including scammers, can get a valid cert for a domain they control." }
+] }
+```
+
 ## Key takeaways
 
 - **TLS** gives a connection three properties: **privacy** (encryption), **identity**

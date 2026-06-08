@@ -140,6 +140,21 @@ for **critical state/coordination**, not all data, and remember it pauses under 
 }
 ```
 
+## Recap — key terms
+
+Flip each card to check yourself, then move through the deck:
+
+```flashcards
+{ "title": "Distributed consensus — key terms", "cards": [
+  { "front": "Consensus", "back": "Getting a group of nodes to agree on a single value (or one ordered sequence) despite crashes and delayed/lost messages." },
+  { "front": "Replicated state machine", "back": "N machines agreeing on the same ordered log of commands and applying them in the same order, behaving like one reliable machine." },
+  { "front": "Safety vs liveness", "back": "Safety = never decide two values for a slot (no split-brain), non-negotiable. Liveness = eventually make progress; consensus pauses it to keep safety (CP)." },
+  { "front": "Majority quorum", "back": "A decision needs votes from more than half the nodes. Any two majorities overlap in at least one node, so conflicting decisions can't both win — guaranteeing safety." },
+  { "front": "Failure tolerance", "back": "N nodes tolerate ⌊(N−1)/2⌋ failures; a 5-node cluster needs 3 and tolerates 2. Without a majority it halts progress. Use odd sizes." },
+  { "front": "Paxos vs Raft", "back": "Both give the same guarantees. Paxos (Lamport) is original but hard to understand; Raft is designed for understandability via leader election, log replication, and safety rules." }
+] }
+```
+
 ## Key takeaways
 
 - **Consensus** makes crash-prone nodes **agree on one ordered log** → a **replicated state machine**

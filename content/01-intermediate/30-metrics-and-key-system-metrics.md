@@ -126,6 +126,14 @@ Effective metrics = a **small set of golden signals** (latency/traffic/errors/sa
 }
 ```
 
+## Recap — key terms
+
+Flip each card to check yourself, then move through the deck:
+
+```flashcards
+{ "title": "Metrics & golden signals — key terms", "cards": [ { "front": "Metric", "back": "A numeric measurement sampled over time (e.g. requests/sec, error %, p99 latency). Cheap, aggregated, and trend-friendly — ideal for dashboards and alerts, unlike per-event logs." }, { "front": "The four golden signals", "back": "Latency, traffic, errors, and saturation. Google SRE's set covering most of what matters for a request-serving service's health and impending failure." }, { "front": "Saturation", "back": "How 'full' the system is — CPU/memory/queue depth versus capacity. The golden signal that warns of impending failure as resources run out." }, { "front": "Why p95/p99 over averages?", "back": "Averages hide the tail: a 50 ms average can mask a p99 of 3 s that many users feel. Percentiles expose slow experiences driving complaints and SLO breaches." }, { "front": "Alert on symptoms, not causes", "back": "Page on user-facing signals (error rate, latency, availability vs SLO), not internal causes (one box's CPU). Cause-based alerts cause fatigue and miss real outages." }, { "front": "Cardinality cost", "back": "Every unique label combination is a separate time series. High-cardinality labels (user_id, request_id) explode storage/cost — keep labels low-cardinality; use logs/traces for per-request detail." }, { "front": "Counters / gauges / histograms", "back": "Counters: monotonic totals (requests, errors). Gauges: point-in-time levels (memory, queue depth). Histograms: distributions yielding percentiles like p99." } ] }
+```
+
 ## Key takeaways
 
 - **Metrics** are cheap, aggregated **numbers over time** — for **trends, dashboards, and alerts** (vs

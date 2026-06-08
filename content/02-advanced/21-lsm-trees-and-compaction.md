@@ -83,6 +83,21 @@ to disk exceed the logical bytes you wrote). Different **compaction strategies**
 }
 ```
 
+Compaction strategy is a tunable dial — slide from write-cheap toward read/space-cheap:
+
+```tradeoff
+{
+  "title": "Which compaction strategy should an LSM store use?",
+  "axis": { "left": "Size-tiered (write-optimized)", "right": "Leveled (read/space-optimized)" },
+  "steps": [
+    { "label": "Size-tiered", "detail": "Merge similarly-sized SSTables. Write-efficient with low write amplification, but more overlapping files means higher read amplification and more space used." },
+    { "label": "Lean size-tiered", "detail": "Compact a bit more aggressively to cut overlapping files; trims read/space amplification slightly while keeping writes cheap." },
+    { "label": "Lean leveled", "detail": "Begin organizing SSTables into non-overlapping levels; reads consult fewer files and space tightens, at the cost of more merging work." },
+    { "label": "Leveled", "detail": "Non-overlapping levels make reads and space efficient (fewer files per lookup), but merging rewrites data more often — the highest write amplification." }
+  ]
+}
+```
+
 ## In the wild
 
 - **LSM-based engines:** RocksDB, LevelDB, Cassandra, ScyllaDB, HBase, and many time-series/NoSQL
@@ -139,6 +154,21 @@ universal upgrade over **B-trees** (which win for reads/ranges/OLTP).
   "answer": 1,
   "explanation": "Without compaction, SSTables and old/deleted versions pile up, hurting reads/space; compaction merges them, paying background I/O (write amplification)."
 }
+```
+
+## Recap — key terms
+
+Flip each card to check yourself, then move through the deck:
+
+```flashcards
+{ "title": "LSM trees & compaction — key terms", "cards": [
+  { "front": "LSM tree", "back": "A write-optimized structure that never updates in place: writes append to an in-memory memtable, flush to immutable sorted SSTables, and are merged later by background compaction." },
+  { "front": "Memtable", "back": "An in-memory sorted structure that buffers incoming writes (backed by a WAL for durability); when full it flushes to disk as an immutable SSTable via a fast sequential write." },
+  { "front": "SSTable", "back": "Sorted String Table: an immutable, sorted, indexed on-disk file produced by flushing a memtable. A key may live in several SSTables, with the newest version winning." },
+  { "front": "Compaction", "back": "Background merging of accumulated SSTables that dedups, drops superseded values and tombstoned deletes, and keeps reads/space in check — at the cost of write amplification and I/O." },
+  { "front": "Write amplification", "back": "The bytes physically written to disk exceeding the logical bytes written, because compaction rewrites/merges data multiple times over its life." },
+  { "front": "Tombstone", "back": "A delete marker written instead of removing data in place (old data sits in immutable SSTables); compaction later physically drops the key and its tombstone." }
+] }
 ```
 
 ## Key takeaways

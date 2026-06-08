@@ -64,6 +64,20 @@ item** — vastly less than storing the items themselves. Key properties:
 }
 ```
 
+Slide the bit-array size (bits per item) to feel the memory-vs-accuracy dial:
+
+```tradeoff
+{
+  "title": "How many bits per item should the filter use?",
+  "axis": { "left": "Fewer bits (less memory)", "right": "More bits (fewer false positives)" },
+  "steps": [
+    { "label": "Very few bits", "detail": "Smallest possible footprint, but the bit array saturates fast, so the false-positive rate climbs high — many 'maybe' answers fall through to the expensive real lookup." },
+    { "label": "Moderate bits", "detail": "A balanced point: a few bits per item already buys low false-positive rates (e.g. around 1%) while staying vastly smaller than storing the items themselves." },
+    { "label": "Many bits", "detail": "Very low false-positive rate, so almost every 'maybe' is a true hit, but you spend more memory per item for diminishing accuracy gains." }
+  ]
+}
+```
+
 ## Build it up — where they save the day
 
 - **LSM-tree / SSTable reads** (previous chapter): each SSTable has a Bloom filter; a read checks it
@@ -139,6 +153,21 @@ penetration, dedup at scale). Standard ones **can't delete** (use counting/cucko
   "answer": 1,
   "explanation": "The guaranteed-correct 'no' lets you skip the costly check; only the rare false-positive 'maybe' falls through to the real lookup."
 }
+```
+
+## Recap — key terms
+
+Flip each card to check yourself, then move through the deck:
+
+```flashcards
+{ "title": "Bloom filters — key terms", "cards": [
+  { "front": "Bloom filter", "back": "A space-efficient probabilistic set membership structure: a bit array plus k hash functions, answering 'definitely not' or 'maybe' in O(k) time and constant memory." },
+  { "front": "No false negatives", "back": "A Bloom filter never wrongly says 'not present' — if any of the k bits is 0, the item was definitely never added. This makes a 'no' safe to act on." },
+  { "front": "False positive", "back": "An 'all bits 1' result for an item never added, because those bits were set by other items. It is the only error a Bloom filter can make, and it is tunable." },
+  { "front": "Tuning m and k", "back": "Size the bit array (m) and pick hash-function count (k) for expected items (n). More bits per item lowers the false-positive rate — trading memory for accuracy." },
+  { "front": "Cache penetration defense", "back": "A Bloom filter of existing keys answers 'this key doesn't exist' in memory, so requests for nonexistent keys never hammer the database." },
+  { "front": "Counting / cuckoo filters", "back": "Variants that support deletion (standard Bloom filters can't delete); cuckoo filters also offer better space and locality." }
+] }
 ```
 
 ## Key takeaways

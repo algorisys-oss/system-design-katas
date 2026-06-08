@@ -128,6 +128,14 @@ simple choice in many cases — especially as a first step and for hard-to-distr
 }
 ```
 
+## Recap — key terms
+
+Flip each card to check yourself, then move through the deck:
+
+```flashcards
+{ "title": "Vertical vs horizontal scaling — key terms", "cards": [ { "front": "Vertical scaling (scale up)", "back": "Make one machine more powerful — more CPU, RAM, faster disk. Simple, often no code changes, but has a hard ceiling and remains a single point of failure." }, { "front": "Horizontal scaling (scale out)", "back": "Add more machines and spread load across them with a load balancer. Near-unlimited growth and fault tolerance, but requires a stateless, distributable design." }, { "front": "Why does horizontal scaling require statelessness?", "back": "Any instance must handle any request. If a server keeps session state in local memory, the load balancer may route the next request elsewhere and it won't find that state." }, { "front": "Elasticity / auto-scaling", "back": "Adding or removing stateless instances based on load, so you pay for what you use and handle spikes automatically." }, { "front": "Typical scaling progression", "back": "Start vertical, then scale stateless app tiers out behind a load balancer, then scale the stateful database up first and out (replicas/sharding) only when necessary." }, { "front": "Why are databases harder to scale horizontally?", "back": "They hold authoritative state. Scaling reads via replicas is doable, but scaling writes needs coordinating consistency across machines (sharding, distributed transactions, rebalancing)." } ] }
+```
+
 ## Key takeaways
 
 - **Vertical = bigger machine** (simple, no code change, but a ceiling + single point of failure);

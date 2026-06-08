@@ -132,6 +132,14 @@ scale writes.
 }
 ```
 
+## Recap — key terms
+
+Flip each card to check yourself, then move through the deck:
+
+```flashcards
+{ "title": "Database reads vs writes — key terms", "cards": [ { "front": "Read/write ratio", "back": "How many reads occur per write. Most apps are read-heavy (10:1, 100:1+). Measuring it tells you which dimension to scale before spending effort." }, { "front": "Why reads scale easily", "back": "Reads can be duplicated freely — copies and caches answer many readers in parallel. Scale out by copying the data to more places." }, { "front": "Why writes are hard to scale", "back": "Writes must be coordinated for consistency: ultimately one authoritative place decides the order of changes, so you can't freely duplicate write acceptance." }, { "front": "Read replicas", "back": "The primary handles writes and streams changes to replica copies that serve reads. Add replicas to serve more reads; they don't add write capacity." }, { "front": "Replication lag", "back": "A replica trails the primary by a slight delay, so a read right after a write may return stale data (read-your-writes inconsistency)." }, { "front": "Scaling writes", "back": "Use a bigger primary (vertical, has a ceiling), shard/partition the write load across primaries, or reduce/batch/debounce writes. Replicas don't help." } ] }
+```
+
 ## Key takeaways
 
 - **Reads scale by copying** (replicas, caches); **writes must be coordinated**, so they're harder to

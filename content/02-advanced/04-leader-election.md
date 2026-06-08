@@ -136,6 +136,14 @@ tokens** (leases bound the reign but need fencing because clocks lie).
 }
 ```
 
+## Recap — key terms
+
+Flip each card to check yourself, then move through the deck:
+
+```flashcards
+{ "title": "Leader election — key terms", "cards": [ { "front": "Leader election", "back": "The process by which nodes agree on a single leader (via consensus) and re-elect a new one when the leader fails." }, { "front": "Term (epoch)", "back": "An ever-increasing number identifying a leader's reign. Majority consensus guarantees one leader per term; nodes reject actions tagged with an outdated term." }, { "front": "Split-brain", "back": "Two nodes both believe they lead and issue conflicting commands, corrupting state — typically caused by a demoted-but-unaware old leader." }, { "front": "Fencing token", "back": "A monotonically increasing token the leader carries; downstream resources record the highest seen and reject any operation with a lower token, fencing out stale writes." }, { "front": "Lease", "back": "A time-bounded lock (TTL) a leader must renew before expiry. Bounds a dead leader's reign but relies on bounded clock drift, so it needs fencing tokens as backup." }, { "front": "Demoted-but-unaware leader", "back": "A slow, GC-paused, or partitioned leader that was replaced but still thinks it's in charge and keeps acting — the dangerous core problem of leader election." } ] }
+```
+
 ## Key takeaways
 
 - **Leader election** uses **consensus** to agree on one leader per **term**, and **fails over** (new

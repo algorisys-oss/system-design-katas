@@ -130,6 +130,21 @@ just equal splitting. The health-routing half is what makes a fleet of servers a
 }
 ```
 
+## Recap — key terms
+
+Flip each card to check yourself, then move through the deck:
+
+```flashcards
+{ "title": "Load balancing — key terms", "cards": [
+  { "front": "Load balancer", "back": "The single front door that spreads requests across many servers and routes around dead ones, turning many servers into one always-available address." },
+  { "front": "Round robin", "back": "Rotate through servers in order. Simple and the common default, but ignores actual server load." },
+  { "front": "Least connections", "back": "Send the next request to the server with the fewest active requests. Adapts to uneven or long-running requests at the cost of tracking more state." },
+  { "front": "Health checks", "back": "The LB periodically probes each server (e.g. a /healthz endpoint) and stops routing to any that fail, resuming when they recover — the source of high availability." },
+  { "front": "L4 vs L7 load balancing", "back": "L4 routes by IP/port: fast, protocol-agnostic, no request insight. L7 routes by HTTP details (path, host, headers), e.g. /api/* to one pool." },
+  { "front": "Sticky sessions", "back": "Pinning a user to the same server via hashing or cookies — a crutch for apps with local state. Prefer stateless plus shared state instead." }
+] }
+```
+
 ## Key takeaways
 
 - A **load balancer** is the single front door that **distributes requests** across many servers and

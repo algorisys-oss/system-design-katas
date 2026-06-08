@@ -82,6 +82,16 @@ locally and replicated **asynchronously**, which means conflicts *will* happen. 
 }
 ```
 
+Where you land on the active-passive ↔ active-active dial is a trade between consistency simplicity and write latency/availability:
+
+```tradeoff
+{ "title": "Active-passive or active-active across regions?", "axis": { "left": "Active-passive (single writer)", "right": "Active-active (all regions write)" }, "steps": [
+  { "label": "Active-passive", "detail": "One primary region writes; others standby. No write conflicts, simple consistency to reason about — but standby capacity is idle and failover has a gap (promotion + replication catch-up)." },
+  { "label": "Active-active + write partitioning", "detail": "All regions write, but each record has a home region that owns its writes. Gives active-active utilization/failover while sidestepping concurrent conflicts — trades some locality." },
+  { "label": "Active-active + conflict resolution", "detail": "All regions write locally with async replication and eventual consistency, reconciling concurrent writes via CRDTs (lossless), LWW (lossy), or semantic merge. Lowest latency, full utilization, instant failover." }
+] }
+```
+
 ## In the wild
 
 - **Active-active stores:** DynamoDB Global Tables, Cassandra/ScyllaDB multi-DC, Cosmos DB multi-region
@@ -139,6 +149,21 @@ failover gap. Choose by whether your data tolerates **concurrent conflicting wri
   "answer": 1,
   "explanation": "A single writing region eliminates write conflicts (and the need for conflict resolution); the trade-off is idle standby capacity and a failover gap."
 }
+```
+
+## Recap — key terms
+
+Flip each card to check yourself, then move through the deck:
+
+```flashcards
+{ "title": "Multi-region active-active — key terms", "cards": [
+  { "front": "Active-passive (active-standby)", "back": "One primary region serves all writes; other regions are standby replicas, promoted on failure. No write conflicts (single writer), but standby capacity is idle and failover has a gap." },
+  { "front": "Active-active", "back": "All regions actively serve traffic including writes. Lowest latency, full utilization, near-instant failover — but must reconcile concurrent conflicting writes across regions." },
+  { "front": "Why active-active needs async replication", "back": "Synchronously coordinating every write across far-apart regions adds cross-region latency to each request, defeating the point. So writes are accepted locally and replicated asynchronously — meaning conflicts will happen." },
+  { "front": "Last-Write-Wins (LWW)", "back": "Simplest conflict resolution: keep the write with the latest timestamp. But it loses data under clock skew, since wall-clock ordering across regions is unreliable." },
+  { "front": "CRDTs (in active-active)", "back": "Conflict-free replicated data types merge concurrent updates automatically and losslessly for supported types — the strong choice for active-active conflict resolution." },
+  { "front": "Write partitioning by home region", "back": "Avoid conflicts by design: give each record/entity a single home region that owns its writes (or pin each user to one region), so concurrent conflicting writes can't occur." }
+] }
 ```
 
 ## Key takeaways

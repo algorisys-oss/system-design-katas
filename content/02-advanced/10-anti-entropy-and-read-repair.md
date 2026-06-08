@@ -73,6 +73,16 @@ delivers eventual consistency:
 - Anti-entropy is the reason these AP stores can promise **convergence** despite favoring availability
   (recall CAP/quorums).
 
+Read repair itself is a tuning knob — how aggressively you repair on the read path trades read latency against the freshness a client sees:
+
+```tradeoff
+{ "title": "How should read repair run?", "axis": { "left": "Synchronous (consistency)", "right": "Asynchronous (latency)" }, "steps": [
+  { "label": "Synchronous repair", "detail": "Block the read until stale replicas are repaired, so the client's read reflects the reconciled newest value. Strongest freshness, but adds latency to the read path." },
+  { "label": "Asynchronous repair", "detail": "Return the newest value to the client first, then repair the stale replicas in the background. Lower read latency, but repair completes after the response." },
+  { "label": "Background anti-entropy only", "detail": "Lean on periodic full-dataset comparison via Merkle trees instead of repairing on reads. No read-path cost, but divergence persists longer until the next scheduled reconcile." }
+] }
+```
+
 ## Common misconception — "eventual consistency means replicas converge automatically/for free"
 
 Convergence is *engineered* by active repair processes, not magic.
@@ -116,6 +126,21 @@ replicas. "Eventual consistency" is **engineered by these processes**, not autom
   "answer": 1,
   "explanation": "Cold data never triggers read repair, so it stays diverged; periodic full comparison (Merkle-tree anti-entropy) converges everything."
 }
+```
+
+## Recap — key terms
+
+Flip each card to check yourself, then move through the deck:
+
+```flashcards
+{ "title": "Anti-entropy & read repair — key terms", "cards": [
+  { "front": "Anti-entropy", "back": "Any process that compares replicas and reconciles their differences, pulling diverged data back toward agreement so eventual consistency actually happens." },
+  { "front": "Read repair", "back": "Opportunistic repair on the read path: when a quorum read sees disagreeing replicas, it returns the newest value and writes it back to the stale ones." },
+  { "front": "Background anti-entropy", "back": "Proactive, off-read-path repair: replicas periodically compare their entire datasets (via Merkle trees) to reconcile cold/rarely-read divergence and catch corruption." },
+  { "front": "Why read repair alone is insufficient", "back": "It only ever touches data that's actually read, so cold/rarely-read keys stay diverged and bit rot on unread data is never noticed." },
+  { "front": "Layered repair strategy", "back": "Hinted handoff (transient/recent) + read repair (hot/on-read) + background anti-entropy (comprehensive) together deliver eventual convergence." },
+  { "front": "Engineered convergence", "back": "Eventual consistency converges only because active repair processes (plus conflict resolution) run continuously — it is not an automatic, free side effect of the data model." }
+] }
 ```
 
 ## Key takeaways

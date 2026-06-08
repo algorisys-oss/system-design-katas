@@ -83,6 +83,12 @@ Writes are where staleness and data-loss bugs live:
 }
 ```
 
+Slide the write path from fully synchronous to fully asynchronous to trade durability for speed:
+
+```tradeoff
+{ "title": "How should writes reach the database?", "axis": { "left": "Synchronous (write-through)", "right": "Asynchronous (write-behind)" }, "steps": [ { "label": "Write-through", "detail": "Write to cache and database together synchronously. The cache is never stale and writes are safe, but each write pays two hops and you may cache data that's never read." }, { "label": "Write-around", "detail": "Write straight to the database and skip the cache; it gets cached later on a read. Durable, and avoids caching write-heavy data, but reads right after a write miss." }, { "label": "Write-behind", "detail": "Write to the cache, acknowledge immediately, and flush to the DB asynchronously. Fast and burst-absorbing, but un-flushed writes are lost if the cache dies first." } ] }
+```
+
 ## In the wild
 
 - **Cache-aside is the default** for most app caches (Redis/Memcached in front of a DB), with explicit
@@ -137,6 +143,14 @@ without choosing is how you get stale reads and lost writes.
   "answer": 1,
   "explanation": "Write-behind is fast (ack from cache, async DB flush) but un-flushed writes are lost if the cache dies first."
 }
+```
+
+## Recap — key terms
+
+Flip each card to check yourself, then move through the deck:
+
+```flashcards
+{ "title": "Caching patterns — key terms", "cards": [ { "front": "Cache-aside (lazy loading)", "back": "The app manages the cache: check cache, and on a miss read the DB then fill the cache. Only requested data is cached; you must invalidate on writes." }, { "front": "Read-through", "back": "The app treats the cache as its data source; the cache itself loads from the DB on a miss. Caching logic is centralized in the cache layer, simplifying app code." }, { "front": "Write-through", "back": "Writes go to cache and database together synchronously, so the cache is never stale. Cost: slower writes and caching data that may never be read." }, { "front": "Write-behind (write-back)", "back": "Write to cache and acknowledge immediately, then flush to the DB asynchronously. Fast and burst-absorbing, but un-flushed writes are lost if the cache dies first." }, { "front": "Write-around", "back": "Write straight to the database and don't populate the cache; let it be cached later on a read. Avoids caching write-heavy data that won't be read soon." }, { "front": "Cache-aside's built-in hazard", "back": "Staleness on writes: a write to the DB can leave an old value in the cache until TTL expires. Handle it by deleting the cache key after writing the DB." } ] }
 ```
 
 ## Key takeaways

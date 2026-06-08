@@ -85,6 +85,17 @@ than an optimized batch job for some workloads.
 }
 ```
 
+Slide from a batch-heavy Lambda design toward a stream-first Kappa design and watch the trade shift:
+
+```tradeoff
+{ "title": "How stream-shaped is your workload?", "axis": { "left": "Lambda (batch + speed)", "right": "Kappa (stream-only)" }, "steps": [
+  { "label": "Heavy batch, no replayable log", "detail": "Complex historical computations are far more efficient as a dedicated batch job, or you can't retain a full replayable log — keep Lambda's accurate batch layer plus a speed layer for freshness." },
+  { "label": "Mixed, integrating existing batch", "detail": "Real-time and historical logic differ, or you must integrate existing batch systems and warehouses; Lambda still fits, paying the dual-implementation cost for robustness." },
+  { "label": "Stream-shaped with retained log", "detail": "Data is naturally a stream of events, you can retain and replay the log, and live and historical logic match — lean Kappa for one codebase and replay-based reprocessing." },
+  { "label": "Stream-native, event-sourced", "detail": "Fully event-driven on Kafka + Flink/Kafka Streams: drop the batch layer entirely, reprocess by replaying the durable log through a new pipeline version, then switch over." }
+] }
+```
+
 ## In the wild
 
 - **Lambda** (Nathan Marz) was the original big-data pattern (Hadoop/Spark batch + Storm/Spark Streaming
@@ -142,6 +153,21 @@ blur the line.
   "answer": 1,
   "explanation": "Kappa drops the batch layer and reprocesses by replaying the retained event log through new stream code — so it needs that log."
 }
+```
+
+## Recap — key terms
+
+Flip each card to check yourself, then move through the deck:
+
+```flashcards
+{ "title": "Lambda vs Kappa architecture — key terms", "cards": [
+  { "front": "Lambda architecture", "back": "Two parallel paths: a batch layer (accurate over all history) plus a speed layer (fast, recent); queries merge both views — freshness and accuracy, but two systems." },
+  { "front": "Kappa architecture", "back": "Drop the batch layer and treat everything as a stream: one stream pipeline for live and historical data, reprocessing by replaying the event log through new code." },
+  { "front": "Batch layer", "back": "Lambda's path that processes all historical data accurately and is recomputed periodically; can use heavy batch tools but guarantees correct, complete results." },
+  { "front": "Speed layer", "back": "Lambda's path that processes the live stream for low-latency, approximate recent results, filling the real-time gap until the next batch view." },
+  { "front": "Reprocessing in Kappa", "back": "Replaying the retained, durable event log (Kafka) through a new version of the stream job — often running the new version in parallel, then switching over." },
+  { "front": "When Lambda still fits", "back": "Heavy/complex batch analytics, integrating existing batch systems or warehouses, or when retaining a fully replayable event log is impractical or too costly." }
+] }
 ```
 
 ## Key takeaways

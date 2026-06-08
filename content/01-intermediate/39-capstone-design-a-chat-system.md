@@ -202,6 +202,21 @@ or left in the durable store for the recipient to sync on reconnect if not.
 }
 ```
 
+## Recap — key terms
+
+Flip each card to check yourself, then move through the deck:
+
+```flashcards
+{ "title": "Design a chat system — key terms", "cards": [
+  { "front": "Pub/sub backplane", "back": "Routing layer where a sending connection server publishes a message to a channel; servers holding the recipient(s) subscribe and receive it — avoids an N×N server mesh and fans out for groups." },
+  { "front": "Stateful connection server", "back": "A server holding live WebSocket connections; a user's socket lives on exactly one such server, so reaching that user requires routing to its specific server." },
+  { "front": "Presence/routing registry", "back": "Records which user is currently connected to which server (and who's offline); connection servers update it as sockets open/close, driving the online fan-out vs offline path decision." },
+  { "front": "Persist-first delivery", "back": "Every message is durably stored (sharded by conversation_id) before/independent of live delivery, so nothing is lost even if the recipient is offline or a server crashes mid-delivery." },
+  { "front": "At-least-once + idempotent dedup", "back": "Delivery may retry, so the same message can arrive twice; each carries a unique ID + per-conversation sequence, and the client de-duplicates by ID and orders by sequence for exactly-once appearance." },
+  { "front": "Offline delivery path", "back": "If the recipient has no live socket, the message stays durable and queued, a push notification fires, and the client syncs all messages since its last-seen ID on reconnect." }
+] }
+```
+
 ## Key takeaways
 
 - A chat system composes the module: **WebSockets** (real-time bidirectional), a **pub/sub backplane**

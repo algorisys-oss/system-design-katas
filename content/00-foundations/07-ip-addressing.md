@@ -124,6 +124,22 @@ not a single device. Many devices hide behind it.
 }
 ```
 
+## Recap — key terms
+
+Flip each card to check yourself, then move through the deck:
+
+```flashcards
+{ "title": "IP addressing — key terms", "cards": [
+  { "front": "IP address", "back": "A network address that locates a specific machine (host) so data can be delivered to it — like a building's street address." },
+  { "front": "Port", "back": "A number that selects which program/service on a machine to deliver to — like an apartment number. E.g. 443 reaches the HTTPS server." },
+  { "front": "IPv4", "back": "A 32-bit address written as dotted decimal (192.168.0.1). Only ~4.3 billion addresses, so it is exhausted and stretched with NAT." },
+  { "front": "IPv6", "back": "A 128-bit address in hex, colon-separated (2001:db8::1), giving ~3.4×10^38 addresses. The long-term fix; adoption is gradual." },
+  { "front": "NAT (Network Address Translation)", "back": "Lets many private devices share one public IP. The router rewrites addresses and ports so the world sees one address for the whole network." },
+  { "front": "Public vs private IP", "back": "Public IPs are globally routable; private ranges (192.168.x.x, 10.x.x.x) are reusable inside any LAN and only work behind NAT, not on the public internet." },
+  { "front": "CIDR notation", "back": "Describes address ranges like 10.0.0.0/8; the /n says how many leading bits are the network part. Used to define subnets in cloud VPCs." }
+] }
+```
+
 ## Key takeaways
 
 - An **IP address** locates a machine; a **port** selects the program on it. A connection is

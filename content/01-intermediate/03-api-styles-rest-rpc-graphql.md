@@ -130,6 +130,14 @@ performance**, and **flexible client queries** respectively. Pick per boundary, 
 }
 ```
 
+## Recap — key terms
+
+Flip each card to check yourself, then move through the deck:
+
+```flashcards
+{ "title": "API styles (REST/RPC/GraphQL) — key terms", "cards": [ { "front": "REST", "back": "A resource-oriented API style: talk in nouns over HTTP verbs (GET /users/42). Uniform, cacheable, and universal — the default for public web APIs." }, { "front": "RPC / gRPC", "back": "An action-oriented style: call a remote function as if local (getUser(42)). gRPC adds compact Protobuf over HTTP/2 with streaming and codegen — ideal for internal service-to-service calls." }, { "front": "GraphQL", "back": "A query style where the client specifies exactly the fields it wants across entities in one request, and the server returns precisely that shape." }, { "front": "Over-fetching", "back": "When an endpoint returns more fields than the screen needs, wasting bytes. GraphQL fixes it by letting the client name only the fields it wants." }, { "front": "Under-fetching (N+1 round trips)", "back": "When one screen needs several resources, forcing the client to make many calls. GraphQL collapses these into a single right-sized query." }, { "front": "GraphQL's new costs", "back": "It trades client-side fetching pain for harder caching (no URL-based HTTP caching), query-cost control (depth/complexity limits), and server complexity (resolvers, dataloaders for N+1)." } ] }
+```
+
 ## Key takeaways
 
 - **REST** = resources + HTTP (simple, cacheable, universal); **RPC/gRPC** = call functions (compact,

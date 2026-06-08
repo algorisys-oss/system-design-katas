@@ -127,6 +127,21 @@ Application checks are useful UX but can't guarantee consistency the way a forei
 }
 ```
 
+## Recap — key terms
+
+Flip each card to check yourself, then move through the deck:
+
+```flashcards
+{ "title": "Primary & foreign keys — key terms", "cards": [
+  { "front": "Primary key", "back": "A row's unique, non-null, unchanging ID that pinpoints exactly one row (users.id = 42). One per table, and auto-indexed for fast lookups." },
+  { "front": "Foreign key", "back": "A verified reference from one table to another's primary key (orders.customer_id → users.id). The database enforces that the referenced row exists." },
+  { "front": "Referential integrity", "back": "The guarantee that references can't dangle. The database refuses operations that would leave a foreign key pointing at a non-existent row." },
+  { "front": "ON DELETE behavior", "back": "What happens when a referenced row is removed: RESTRICT blocks it, CASCADE deletes dependents too, SET NULL keeps the row but nulls the reference." },
+  { "front": "Natural vs surrogate key", "back": "A natural key is an existing meaningful value (email, ISBN) that can change; a surrogate key is a synthetic meaningless ID (auto-increment, UUID) that stays stable forever." },
+  { "front": "UUID vs auto-increment", "back": "UUIDs are globally unique (good for distributed systems) but larger and less index-friendly; auto-increment ints are compact and ordered. A real trade-off." }
+] }
+```
+
 ## Key takeaways
 
 - A **primary key** uniquely identifies each row (unique, not null, auto-indexed); a **foreign key**

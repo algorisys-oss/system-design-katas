@@ -57,6 +57,17 @@ Chaos engineering is **scientific and controlled**, not reckless:
 }
 ```
 
+Blast radius is a dial you turn up as confidence grows — trading safety for realistic confidence:
+
+```tradeoff
+{ "title": "How wide should a chaos experiment's blast radius be?", "axis": { "left": "Small / safe", "right": "Wide / realistic" }, "steps": [
+  { "label": "Staging only", "detail": "Inject failure in a non-production environment. Safest possible — no customer impact — but least realistic, since staging may not match prod's scale, traffic, or config." },
+  { "label": "Small prod canary", "detail": "Hit one instance or a fraction of traffic in production with a kill switch ready. More realistic signal while keeping an unexpected result from becoming a real outage." },
+  { "label": "Larger prod scope", "detail": "Expand to more instances or more traffic as confidence grows. Higher-fidelity verification of redundancy and failover, but more risk if a hidden weakness surfaces." },
+  { "label": "Multi-AZ / region", "detail": "Test failover across availability zones or regions. Highest confidence that designed resilience truly works — and the highest stakes, so reserved for mature practice." }
+] }
+```
+
 ## Build it up — game days and graceful degradation
 
 - **Game days** are scheduled exercises where a team injects failures (or simulates an incident) and
@@ -122,6 +133,21 @@ weaknesses before real outages**. It's rigorous experimentation, not randomly br
   "answer": 1,
   "explanation": "Controlled chaos limits blast radius, monitors steady state, and can abort — so an unexpected result doesn't become a real outage."
 }
+```
+
+## Recap — key terms
+
+Flip each card to check yourself, then move through the deck:
+
+```flashcards
+{ "title": "Chaos testing — key terms", "cards": [
+  { "front": "Chaos engineering", "back": "Deliberately injecting failures (kill instances, slow dependencies, partition the network) into a system to verify it handles them as designed and surface weaknesses before real outages." },
+  { "front": "Hypothesis (in a chaos experiment)", "back": "A clear prediction of how the system should respond, e.g. 'if one DB replica dies, reads continue with no user-visible errors' — the experiment tests whether it holds." },
+  { "front": "Steady state", "back": "The normal baseline metrics (error rate, latency) you monitor during a chaos experiment to judge whether the injected failure caused user-visible harm." },
+  { "front": "Blast radius", "back": "The scope of impact of a chaos experiment. You limit it (one instance, a fraction of traffic, staging or canary) so an unexpected result doesn't cause a real outage." },
+  { "front": "Kill switch", "back": "An abort mechanism that instantly stops a chaos experiment if steady state breaks, keeping the failure injection reversible and safe." },
+  { "front": "Game day", "back": "A scheduled exercise where a team injects failures or simulates an incident and practices the response together — testing both the system's resilience and the team's runbooks and on-call readiness." }
+] }
 ```
 
 ## Key takeaways

@@ -139,6 +139,14 @@ contracts**. Use it between your own services; keep REST/GraphQL at the public e
 }
 ```
 
+## Recap — key terms
+
+Flip each card to check yourself, then move through the deck:
+
+```flashcards
+{ "title": "gRPC & Protocol Buffers — key terms", "cards": [ { "front": "gRPC", "back": "A contract-first RPC framework: calling a remote service looks like a local typed function call, sending compact binary messages over HTTP/2." }, { "front": "Protocol Buffers (Protobuf)", "back": "A schema language (IDL) where you define messages and service methods in a .proto file; the compact, schema-driven binary serialization format gRPC uses." }, { "front": "Code generation (stubs)", "back": "From the .proto, gRPC generates typed client and server stubs in each language so both sides share one contract with compile-time type safety." }, { "front": "HTTP/2 multiplexing", "back": "Many calls share one connection without head-of-line blocking at the HTTP layer, reducing connection overhead." }, { "front": "gRPC streaming modes", "back": "Four modes: unary (1 to 1), server-streaming (1 to many), client-streaming (many to 1), and bidirectional — good for feeds, uploads, and live data." }, { "front": "gRPC-Web", "back": "Browsers can't speak raw gRPC, so a gRPC-Web client plus a translating proxy is needed for browser access; gRPC is mainly for internal service-to-service." } ] }
+```
+
 ## Key takeaways
 
 - **gRPC** = typed, contract-first RPC over **HTTP/2** using **Protobuf** binary — compact, fast, with

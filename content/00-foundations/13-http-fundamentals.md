@@ -122,6 +122,14 @@ POST/PUT/PATCH/DELETE. Violating that invites caching and prefetch disasters.
 }
 ```
 
+## Recap — key terms
+
+Flip each card to check yourself, then move through the deck:
+
+```flashcards
+{ "title": "HTTP fundamentals — key terms", "cards": [ { "front": "HTTP request/response structure", "back": "Each message has three parts: a line (verb/status), headers (metadata key-values), and an optional body (the data). Client sends a request, server sends a response." }, { "front": "Statelessness", "back": "Each request is independent; the server keeps no memory of prior requests. Anything that must persist is carried explicitly each time via cookies/tokens or a store keyed by an ID." }, { "front": "Safe method", "back": "A method with no side effects, like GET. The ecosystem assumes safe methods can be prefetched, cached, and retried freely, so they must not change data." }, { "front": "Idempotent method", "back": "Repeating the request has the same effect as doing it once. GET, PUT, and DELETE are idempotent and safe to retry; POST is not idempotent by default." }, { "front": "Headers", "back": "Metadata key-values that control behavior: Content-Type, Authorization, Cache-Control, Accept, Cookie, CORS headers, and more. The home of most everyday HTTP bugs." }, { "front": "HTTP/1.1 to HTTP/2 to HTTP/3", "back": "Same semantics (methods, headers, status), better transport. HTTP/2 multiplexes over one TCP connection; HTTP/3 runs over QUIC/UDP to dodge TCP head-of-line blocking." } ] }
+```
+
 ## Key takeaways
 
 - HTTP is a **stateless request/response** protocol: each message has a line, **headers**, and an

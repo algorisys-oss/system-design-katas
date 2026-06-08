@@ -97,6 +97,21 @@ op (e.g. N=3: W=2/R=2 balanced, W=1 for max write availability).
 }
 ```
 
+The N/R/W knobs are a dial, not a switch — slide it to trade consistency for write availability and latency:
+
+```tradeoff
+{
+  "title": "Tuning N/R/W quorums (N=3): how should you set W and R?",
+  "axis": { "left": "Max write availability", "right": "Stronger consistency" },
+  "steps": [
+    { "label": "W=1, R=1", "detail": "One ack is enough to write and one response to read. Maximum availability and lowest latency, but R+W is not > N, so reads can miss the latest write." },
+    { "label": "W=1, R=3", "detail": "Writes stay maximally available (one ack); reads query all replicas so R+W>N gives overlap, but reads pay more latency and need all N up." },
+    { "label": "W=2, R=2", "detail": "Balanced: R+W>N for read-your-writes-style overlap, tolerates one node down on each path. The common default for N=3." },
+    { "label": "W=3, R=1", "detail": "Every replica must ack each write (slow, fails if any replica is down), but reads are cheap and fresh. Leans toward consistency at the cost of write availability." }
+  ]
+}
+```
+
 ## 4 · Handling failures and conflicts (the hard parts)
 
 This is where the whole module converges:
@@ -188,6 +203,21 @@ This is where the whole module converges:
   "answer": 1,
   "explanation": "When a preference-list node is down, a healthy stand-in accepts the write (hint) so W can be met; the hint is delivered on recovery — keeping writes available."
 }
+```
+
+## Recap — key terms
+
+Flip each card to check yourself, then move through the deck:
+
+```flashcards
+{ "title": "Distributed key-value store — key terms", "cards": [
+  { "front": "Preference list", "back": "The N successor nodes clockwise from a key's position on the consistent-hash ring, where that key is stored and replicated." },
+  { "front": "N / R / W quorums", "back": "Each key is replicated to N nodes; a read needs R responses, a write W acks. R+W>N gives overlap; tunable per operation to trade consistency vs availability." },
+  { "front": "Sloppy quorum + hinted handoff", "back": "If a preference-list node is down, a stand-in healthy node accepts the write with a hint and hands it off when the node recovers — keeping writes available." },
+  { "front": "Vector clocks", "back": "Per-version causality metadata. On read, causally-superseded versions are dropped; concurrent (conflicting) versions are returned as siblings for the app to resolve." },
+  { "front": "Merkle-tree anti-entropy", "back": "Replicas periodically compare datasets via Merkle trees to find differences in ~O(log n) and reconcile them in the background, driving eventual convergence." },
+  { "front": "Gossip membership", "back": "Decentralized protocol where nodes exchange who is alive and the ring state — no central master, so there is no single point of failure." }
+] }
 ```
 
 ## Key takeaways

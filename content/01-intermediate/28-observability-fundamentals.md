@@ -127,6 +127,14 @@ trace/correlation IDs).
 }
 ```
 
+## Recap — key terms
+
+Flip each card to check yourself, then move through the deck:
+
+```flashcards
+{ "title": "Observability fundamentals — key terms", "cards": [ { "front": "Observability", "back": "Understanding a system's internal state from its outputs well enough to debug problems you didn't anticipate — to ask new questions after the fact." }, { "front": "Monitoring vs observability", "back": "Monitoring watches predefined signals to answer known questions via preset dashboards/alerts; observability lets you investigate unanticipated problems by exploring correlated telemetry." }, { "front": "Metrics", "back": "Numeric measurements over time (request rate, error %, p99 latency, CPU). Cheap aggregates that power dashboards and alerts: detect that something is wrong and the trend." }, { "front": "Traces", "back": "The path of one request across services, with per-hop (span) timing. Localizes where in the request path the latency or failure is." }, { "front": "Logs", "back": "Discrete, timestamped event records. Detailed context for a specific moment — explain exactly what happened once metrics/traces point you to the spot." }, { "front": "Correlation / trace IDs", "back": "An ID stamped on each request and propagated across all services, so you can pivot from a metric alert to the trace to the relevant logs for that request." } ] }
+```
+
 ## Key takeaways
 
 - **Observability** = understanding a system's internal state from its outputs well enough to debug

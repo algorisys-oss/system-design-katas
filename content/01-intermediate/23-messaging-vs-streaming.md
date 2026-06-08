@@ -135,6 +135,21 @@ multi-consumer event pipelines, and both where each fits.
 }
 ```
 
+## Recap — key terms
+
+Flip each card to check yourself, then move through the deck:
+
+```flashcards
+{ "title": "Messaging vs streaming — key terms", "cards": [
+  { "front": "Messaging (queue)", "back": "Consume-and-delete: a message is removed once read, one consumer per message, transient with no history. Best for task/work distribution." },
+  { "front": "Streaming (log)", "back": "Retain-and-replay: events are appended and retained; many consumers read independently by offset. Best for durable, replayable event pipelines." },
+  { "front": "Consume-and-delete vs retain-and-replay", "back": "The crux of the choice: what happens to a message after it's read. Queues remove it; streams keep it so it can be reprocessed or read by new consumers." },
+  { "front": "The single deciding question", "back": "After an item is processed, do you still need it — for replay, for other independent consumers, or as history? Yes → streaming; no → queue." },
+  { "front": "Why not 'use Kafka for everything'?", "back": "Streaming's retention, partitions, offsets, and cluster ops add cost that only pays off when you need replay or many consumers. Simple consume-and-forget jobs fit a queue better." },
+  { "front": "Do they coexist?", "back": "Yes — real systems use queues for background jobs and streams for event pipelines/analytics; sometimes a stream even feeds per-consumer queues." }
+] }
+```
+
 ## Key takeaways
 
 - **Messaging (queue)** = **consume-and-delete**, one consumer per message, transient — best for

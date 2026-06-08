@@ -135,6 +135,14 @@ for distinct counts**, **sampling** to bound cost — never stuff high-cardinali
 }
 ```
 
+## Recap — key terms
+
+Flip each card to check yourself, then move through the deck:
+
+```flashcards
+{ "title": "High-cardinality data — key terms", "cards": [ { "front": "Cardinality", "back": "The number of distinct values a field (dimension) can take. status_code and region are low; user_id, request_id, email, and session_id are high — potentially millions or unbounded." }, { "front": "Why cardinality multiplies", "back": "Metrics TSDBs index by the combination of all dimensions, so endpoint × region × user_id is a cross-product. Even one unbounded dimension detonates the total series count." }, { "front": "Cardinality bomb", "back": "Adding a high-cardinality label (like user_id) to a metric explodes series count into millions or billions, blowing up index/memory and often crashing the metrics system." }, { "front": "Where high-cardinality detail belongs", "back": "Logs (search events by request_id), traces (per-request, inherently unique), and wide structured events / columnar analytics — not metric labels, which must stay low-cardinality." }, { "front": "Wide structured events (observability 2.0)", "back": "Emit one rich event per request with many high-cardinality fields, stored columnar, so you can slice by any dimension (including user_id) at query time without pre-defining series. Honeycomb-style." }, { "front": "HyperLogLog (HLL)", "back": "A probabilistic estimator that counts distinct values (e.g. unique visitors) in fixed kilobytes of memory with ~1–2% error. For count-distinct only, not slicing by individual values." } ] }
+```
+
 ## Key takeaways
 
 - **Cardinality** = number of **distinct values**; it **multiplies across dimensions**, so even one

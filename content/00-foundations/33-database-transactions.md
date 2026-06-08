@@ -82,6 +82,16 @@ approaches (deepened in the advanced course):
 }
 ```
 
+Which concurrency control fits depends on how often transactions actually collide — slide from rare conflicts to heavy contention:
+
+```tradeoff
+{ "title": "Optimistic vs pessimistic concurrency: how often do transactions collide?", "axis": { "left": "Optimistic (check + retry)", "right": "Pessimistic (lock first)" }, "steps": [
+  { "label": "Conflicts rare", "detail": "Optimistic shines: no locks taken, an atomic conditional update (WHERE qty > 0 or a version column) succeeds first try; retries almost never fire, so concurrency stays high." },
+  { "label": "Occasional conflicts", "detail": "Optimistic still works but some updates affect 0 rows and must retry; wasted work grows with collision rate, eating into the throughput advantage." },
+  { "label": "Heavy contention", "detail": "Pessimistic wins: lock the row first (SELECT … FOR UPDATE) so the second transaction waits rather than retrying repeatedly. Safe, but serializes access and reduces concurrency." }
+] }
+```
+
 ## In the wild
 
 - **Money, inventory, bookings** — anywhere partial updates or double-spends are unacceptable — use
@@ -135,6 +145,21 @@ right isolation level or locking strategy** — not just opening a transaction.
   "answer": 1,
   "explanation": "Open transactions hold locks/connections; a slow external call lengthens that, blocking others and exhausting resources."
 }
+```
+
+## Recap — key terms
+
+Flip each card to check yourself, then move through the deck:
+
+```flashcards
+{ "title": "Database transactions — key terms", "cards": [
+  { "front": "Transaction", "back": "A group of operations treated as one all-or-nothing unit: BEGIN, do work tentatively, then COMMIT to make it all real or ROLLBACK to discard everything." },
+  { "front": "COMMIT vs ROLLBACK", "back": "COMMIT makes all tentative changes real at once; ROLLBACK discards every change since BEGIN, restoring the pre-transaction state as if it never happened." },
+  { "front": "Why keep transactions short?", "back": "An open transaction holds resources and often locks until commit. Long ones (especially with a slow external call inside) block others and hurt throughput." },
+  { "front": "Pessimistic locking", "back": "Lock the row before reading/updating (SELECT … FOR UPDATE) so the second transaction waits. Safe, but can reduce concurrency." },
+  { "front": "Optimistic concurrency", "back": "Don't lock; on update check a version/condition (e.g. WHERE qty > 0) and retry if it changed. Great when conflicts are rare." },
+  { "front": "Atomicity is not isolation", "back": "A transaction being all-or-nothing doesn't prevent concurrent races. Lost updates need the right isolation level, explicit locking, or an atomic conditional update." }
+] }
 ```
 
 ## Key takeaways

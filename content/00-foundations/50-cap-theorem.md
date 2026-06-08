@@ -155,6 +155,21 @@ both.
 }
 ```
 
+## Recap — key terms
+
+Flip each card to check yourself, then move through the deck:
+
+```flashcards
+{ "title": "CAP theorem — key terms", "cards": [
+  { "front": "CAP theorem", "back": "During a network partition a distributed data store cannot guarantee both Consistency and Availability; you must choose one." },
+  { "front": "Consistency (C)", "back": "Every read sees the latest write — all nodes agree on the current value." },
+  { "front": "Availability (A)", "back": "Every request gets a non-error response, even if the data returned may be stale." },
+  { "front": "Partition tolerance (P)", "back": "The system keeps working despite dropped or delayed messages between nodes. In real distributed systems P is mandatory." },
+  { "front": "CP vs AP", "back": "CP = right-but-down: refuse/block to stay consistent (money, inventory). AP = wrong-but-up: stay available, reconcile later (feeds, carts)." },
+  { "front": "Eventual consistency", "back": "AP behavior: after a partition heals, replicas converge to the same value given no new writes — available now, consistent soon." }
+] }
+```
+
 ## Key takeaways
 
 - **CAP:** under a network **partition** (inevitable, so **P is mandatory**), you must choose between

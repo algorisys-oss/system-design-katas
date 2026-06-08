@@ -133,6 +133,21 @@ on a general DB doesn't replicate these — it's a different engine for a specif
 }
 ```
 
+## Recap — key terms
+
+Flip each card to check yourself, then move through the deck:
+
+```flashcards
+{ "title": "Time-series databases — key terms", "cards": [
+  { "front": "Time-series database (TSDB)", "back": "A database specialized for timestamped, mostly append-only data written in time order and queried by time range — metrics, IoT, logs, financial ticks, events." },
+  { "front": "The data shape a TSDB exploits", "back": "Writes are appends in roughly increasing time order; queries are time-range scans and aggregations; data ages out (recent is hot, old is rarely read and eventually deleted)." },
+  { "front": "Delta / delta-of-delta encoding", "back": "Compression that exploits regular timestamps and slowly-changing values to store each point in a few bits (e.g. Facebook's Gorilla) — far smaller than naive rows." },
+  { "front": "Downsampling (rollups)", "back": "Pre-aggregating older data into coarser resolution (1s to 1m to 1h averages) so long-range queries stay fast and storage shrinks — time-based hot/warm/cold tiering." },
+  { "front": "Retention policy / TTL", "back": "Built-in automatic expiry of old data (e.g. raw after 7 days, rollups after 1 year), bounding storage to match data that is less valuable as it ages." },
+  { "front": "Cardinality (and the cardinality bomb)", "back": "The number of distinct series (metric name + unique tag-value combos). High-cardinality tags like user_id multiply series into the millions, exploding memory and index — the #1 way to blow up a TSDB." }
+] }
+```
+
 ## Key takeaways
 
 - A **TSDB** is purpose-built for **timestamped, append-only, time-ordered, range-queried** data

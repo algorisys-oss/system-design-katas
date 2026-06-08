@@ -72,6 +72,12 @@ re-introduces some duplication to make reads faster — a calculated trade-off.
 }
 ```
 
+Schema design is a dial between write correctness and read speed — slide it per workload:
+
+```tradeoff
+{ "title": "How far should you denormalize a schema?", "axis": { "left": "Fully normalized", "right": "Heavily denormalized" }, "steps": [ { "label": "Fully normalized (~3NF)", "detail": "Each fact stored once, referenced by keys. No update/insert/delete anomalies — change a fact in one place. Reads need joins. The default for transactional, write-heavy data." }, { "label": "Selective denormalization", "detail": "Normalize by default, then precompute or duplicate a few measured hot read paths (e.g. an order_count on the user row). You own keeping those copies in sync on every write." }, { "label": "Read-optimized (star schema)", "detail": "Analytics/OLAP warehouses duplicate widely into star schemas; data is mostly append-only, so read and aggregate speed dominate over update cost." }, { "label": "Heavily denormalized", "detail": "NoSQL document models embed related data to match an access pattern and avoid joins entirely. Fastest reads, but copies of facts scatter and must be synced — anomalies return if you are careless." } ] }
+```
+
 ## In the wild
 
 - **OLTP (transactional) systems** lean normalized — correctness and cheap updates matter most.
@@ -123,6 +129,14 @@ performance** — driven by your actual read/write patterns, not dogma.
   "answer": 1,
   "explanation": "Denormalization duplicates/precomputes data for faster reads, accepting the burden of syncing copies on write."
 }
+```
+
+## Recap — key terms
+
+Flip each card to check yourself, then move through the deck:
+
+```flashcards
+{ "title": "Schema design & normalization — key terms", "cards": [ { "front": "Normalization", "back": "The discipline of storing each fact in exactly one place by splitting data into related tables connected by keys, eliminating duplication and the anomalies it causes." }, { "front": "Update anomaly", "back": "When a fact is duplicated across many rows, changing it means updating all of them; miss some and the data drifts out of sync." }, { "front": "Insertion & deletion anomalies", "back": "Insertion: you cannot record an entity until a related row exists for its details to live in. Deletion: removing the last related row erases the only copy of those details." }, { "front": "1NF / 2NF / 3NF", "back": "1NF: atomic values, one per cell. 2NF: non-key columns depend on the whole key. 3NF: non-key columns depend only on the key, not on each other." }, { "front": "Denormalization", "back": "Deliberately re-introducing duplication or precomputed values to make reads faster (fewer joins), accepting the burden of keeping copies in sync on writes." }, { "front": "Normalized vs denormalized fit", "back": "OLTP/transactional systems lean normalized for correctness; OLAP/analytics, NoSQL document models, caches and materialized views lean denormalized for read speed." } ] }
 ```
 
 ## Key takeaways

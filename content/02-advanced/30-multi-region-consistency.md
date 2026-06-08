@@ -64,6 +64,12 @@ spectrum (recall consistency models) applied across that expensive link:
 }
 ```
 
+Slide from strongest to weakest cross-region guarantee and watch latency and availability trade against correctness:
+
+```tradeoff
+{ "title": "How consistent across regions should you be?", "axis": { "left": "Strong / synchronous global", "right": "Eventual / async" }, "steps": [ { "label": "Strong (synchronous global)", "detail": "Writes coordinate across regions via consensus or synchronous quorum, so all regions agree — but every write pays ~100ms cross-region latency and blocks under partition (CP). Use only for true global invariants." }, { "label": "Bounded staleness", "detail": "Reads are guaranteed no more than X seconds or N versions behind — a tunable knob between strong and eventual, letting you pick your staleness tolerance (e.g. Cosmos DB)." }, { "label": "Causal + session guarantees", "detail": "Read-your-writes and monotonic reads keep each user's view coherent across regions at local latency, without global coordination — often the pragmatic sweet spot." }, { "label": "Eventual", "detail": "Async replication; regions converge later with conflict resolution. Lowest latency and highest availability — the active-active default." } ] }
+```
+
 ## Build it up — cache coherence across regions
 
 Multi-region caching adds another layer: if each region caches data, an update in one region leaves the
@@ -138,6 +144,14 @@ versioning) for the same reason.
   "answer": 1,
   "explanation": "Session/causal guarantees keep each user's view coherent (their writes visible, no regressions) at local latency, without global coordination."
 }
+```
+
+## Recap — key terms
+
+Flip each card to check yourself, then move through the deck:
+
+```flashcards
+{ "title": "Multi-region consistency — key terms", "cards": [ { "front": "Why does strong cross-region consistency cost ~100ms per write?", "back": "Each coordinated write needs a cross-region round trip (consensus/sync quorum), bounded by the speed of light in fiber — ~80–150ms intercontinental. This is PACELC's 'Else Latency'." }, { "front": "Bounded staleness", "back": "Reads are guaranteed to be no more than X seconds or N versions behind the latest — a tunable knob between strong and eventual consistency (e.g. Cosmos DB)." }, { "front": "Causal + session guarantees", "back": "Read-your-writes and monotonic reads keep each user's view coherent across regions without global coordination — the pragmatic sweet spot for many global apps." }, { "front": "PACELC", "back": "Even with no partition, there is an Else Latency cost: strong consistency requires cross-region coordination, so it always pays round-trip latency per coordinated operation." }, { "front": "Cross-region cache coherence", "back": "An update in one region leaves other regions' caches stale; you can't cheaply invalidate synchronously, so use short TTLs, event-based invalidation, or versioned keys — eventual by necessity." }, { "front": "How Spanner achieves strong global consistency", "back": "TrueTime — tightly-bounded clocks plus commit waits — lets it order transactions globally. It manages the cross-region latency cost but does not eliminate it." } ] }
 ```
 
 ## Key takeaways

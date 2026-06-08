@@ -68,6 +68,20 @@ based on how painful loss/downtime is for that data.
 }
 ```
 
+Backup frequency is a dial: how often you back up sets your RPO, and tighter RPO costs more.
+
+```tradeoff
+{
+  "title": "How often should you back up (RPO)?",
+  "axis": { "left": "Infrequent backups", "right": "Continuous backups" },
+  "steps": [
+    { "label": "Weekly/daily full", "detail": "Large, simple full copies taken nightly or weekly. Cheapest and simplest, but RPO is up to ~24h — that much data can be lost between backups." },
+    { "label": "Full + incremental", "detail": "A periodic full plus small frequent incrementals of only the changes. Smaller RPO at lower cost than full backups, with more moving parts to restore." },
+    { "label": "Continuous WAL / PITR", "detail": "Full backup plus the continuous transaction log enables point-in-time recovery to any second — RPO of seconds. Smallest data loss, most infrastructure and cost." }
+  ]
+}
+```
+
 ## In the wild
 
 - **Managed databases** (RDS, Cloud SQL) offer automated daily snapshots + continuous WAL archiving
@@ -121,6 +135,21 @@ exactly when you need them. Test restores regularly, measure RTO, and keep an of
   "answer": 1,
   "explanation": "RPO = acceptable data loss window (backup frequency); RTO = acceptable time to recover."
 }
+```
+
+## Recap — key terms
+
+Flip each card to check yourself, then move through the deck:
+
+```flashcards
+{ "title": "Database backups — key terms", "cards": [
+  { "front": "Replication vs backup", "back": "Replication is live copies for availability and mirrors mistakes instantly; backups are point-in-time copies for recovery from errors, corruption, and disasters. You need both." },
+  { "front": "RPO (Recovery Point Objective)", "back": "How much data you can afford to lose — the gap between backups. Daily backups risk ~24h of loss; continuous backups risk only seconds." },
+  { "front": "RTO (Recovery Time Objective)", "back": "How long recovery is allowed to take — the time to restore and be back online. Your tested, timed restore is your real RTO." },
+  { "front": "Point-in-time recovery (PITR)", "back": "Combines a periodic full backup with the continuous transaction log (WAL) so you can restore to any second, e.g. just before a bad DELETE." },
+  { "front": "3-2-1 rule", "back": "Keep at least 3 copies of the data, on 2 different media/storage types, with 1 copy offsite, guarding against site-wide disasters and ransomware." },
+  { "front": "Restore drill", "back": "Regularly testing and timing an actual restore. An untested backup is a hope, not a backup — recovery is the deliverable, not the backup file." }
+] }
 ```
 
 ## Key takeaways

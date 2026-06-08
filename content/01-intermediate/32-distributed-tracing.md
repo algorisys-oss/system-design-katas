@@ -79,6 +79,12 @@ slow/errored traces — advanced course). You accept seeing a subset, biased tow
 }
 ```
 
+Sampling is a dial between cost and visibility — slide it from cheapest to most informative:
+
+```tradeoff
+{ "title": "How should you sample traces at scale?", "axis": { "left": "Lowest cost / overhead", "right": "Best signal per trace" }, "steps": [ { "label": "Trace 100%", "detail": "Capture every request — complete visibility, but per-span overhead in every service plus huge volumes to ship, store, and index make it prohibitive at millions of req/s." }, { "label": "Head-based 1%", "detail": "Decide at the request's start to keep ~1% at random. Cheap and simple, but you likely miss the rare slow or errored requests you most want to debug." }, { "label": "Tail-based", "detail": "Buffer spans and decide after the request completes, keeping interesting traces (errors, high latency) and dropping boring fast successes — near-complete visibility into problems, at the cost of more machinery." } ] }
+```
+
 ## In the wild
 
 - **OpenTelemetry (OTel)** is the vendor-neutral standard for instrumenting traces (and metrics/logs);
@@ -131,6 +137,14 @@ complementary to) logs, and **sampling** keeps it affordable.
   "answer": 1,
   "explanation": "Each service propagates the trace context so its spans share the trace ID and link under the right parent; without it, spans are disconnected."
 }
+```
+
+## Recap — key terms
+
+Flip each card to check yourself, then move through the deck:
+
+```flashcards
+{ "title": "Distributed tracing — key terms", "cards": [ { "front": "Trace", "back": "The end-to-end path of one request across all services, made of nested spans assembled into a single timeline/tree." }, { "front": "Span", "back": "One timed unit of work (a service handling a request, a DB query, an outbound call) with a start/end time and a parent." }, { "front": "Context propagation", "back": "Passing the trace context (trace ID + parent span ID) from each service to the next — via HTTP headers or message metadata — so spans join into one trace." }, { "front": "W3C Trace Context (traceparent)", "back": "The standard header that carries trace context across services and vendors, making propagation interoperable." }, { "front": "Head-based vs tail-based sampling", "back": "Head-based decides at the request's start (e.g. keep 1% at random); tail-based decides after completion, keeping slow/errored traces while dropping boring ones." }, { "front": "OpenTelemetry (OTel)", "back": "The vendor-neutral standard for instrumenting traces (and metrics/logs); backends include Jaeger, Tempo, Zipkin, and Datadog APM." } ] }
 ```
 
 ## Key takeaways

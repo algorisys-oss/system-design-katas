@@ -56,6 +56,12 @@ The trade vs unit tests: integration tests are **slower** (start a DB, do I/O) a
 }
 ```
 
+How much of the boundary you make real is a dial — from fully mocked to fully real:
+
+```tradeoff
+{ "title": "How much of the dependency should an integration test make real?", "axis": { "left": "Mostly mocked (fast)", "right": "Real dependencies (high fidelity)" }, "steps": [ { "label": "Mocked boundary", "detail": "Stub the DB/broker/service. Fast and easy, but only verifies you call the mock as expected — query, serialization, wiring, and contract bugs slip through." }, { "label": "In-memory / different fake", "detail": "Cheaper than real, but a fake engine (e.g. H2 for Postgres) diverges in dialect, types, constraints, and isolation — tests can pass on the fake yet fail in production." }, { "label": "Real, same engine (Testcontainers)", "detail": "Throwaway containerized instance of the production engine/version exercises real schema, migrations, queries, and constraints — catching the seam bugs, at the cost of slower, setup-heavier tests." } ] }
+```
+
 ## Build it up — contract testing for services
 
 When two **independently-deployed services** integrate, a special problem appears: service A and B can
@@ -117,6 +123,14 @@ Green unit tests prove the pieces, not the whole.
   "answer": 1,
   "explanation": "Contract tests verify the consumer/provider agreement so interface drift between independently-deployed services is caught early."
 }
+```
+
+## Recap — key terms
+
+Flip each card to check yourself, then move through the deck:
+
+```flashcards
+{ "title": "Integration testing — key terms", "cards": [ { "front": "Integration test", "back": "A test that verifies multiple components work together across their boundaries — e.g. a service with its real database, broker, or cache — catching the seam bugs mocks hide." }, { "front": "Seam bugs", "back": "Defects at the boundaries between components: bad queries, serialization/field-name mismatches, wrong wiring or config, and contract drift — exactly what unit tests mock away." }, { "front": "Real vs mocked dependencies", "back": "The defining integration choice: use real internal dependencies (DB, broker, cache) for fidelity, but mock the external/slow/uncontrolled world (third-party APIs)." }, { "front": "Testcontainers", "back": "Tooling that spins up real DBs/brokers in Docker ephemerally per test run and tears them down, giving high-fidelity integration tests against the production engine." }, { "front": "Contract testing (Pact)", "back": "Verifies that a consumer's expectations and the provider's API still agree, catching interface drift between independently-deployed services early in each pipeline." }, { "front": "Why not an in-memory fake?", "back": "A different engine (e.g. H2 for Postgres) diverges in SQL dialect, types, constraints, and isolation, so tests can pass on the fake but fail on the real database." } ] }
 ```
 
 ## Key takeaways

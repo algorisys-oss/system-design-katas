@@ -83,6 +83,12 @@ and **deadlocks** (recall transactions: acquire locks in a consistent order); op
 }
 ```
 
+Slide along the contention axis to see which strategy wins as collisions get more frequent:
+
+```tradeoff
+{ "title": "How should you control concurrency as contention rises?", "axis": { "left": "Optimistic (no locks, detect-and-retry)", "right": "Pessimistic (lock first, others wait)" }, "steps": [ { "label": "Very low contention", "detail": "Transactions almost never collide. Optimistic wins: no locks held during think-time, near-zero overhead, high concurrency, and the rare conflict is cheaply handled by a version-check retry." }, { "label": "Moderate contention", "detail": "Occasional collisions on shared rows. Optimistic still works but retries start appearing; a hybrid (optimistic generally, pessimistic on known hot rows) keeps wasted work in check." }, { "label": "High contention", "detail": "Many transactions fight over hot rows. Optimistic degrades into retry storms — all but one fail the version check, redo work, and likely collide again, hurting throughput." }, { "label": "Very high contention", "detail": "Pessimistic wins: SELECT ... FOR UPDATE serializes contenders once so the second simply waits instead of doing-then-discarding work, at the cost of reduced concurrency and deadlock risk." } ] }
+```
+
 ## In the wild
 
 - **ORMs** (Hibernate, Rails, Django) support **optimistic locking** via a `version`/`lock_version`
@@ -137,6 +143,14 @@ isn't universally better — under high contention its **retries** are worse tha
   "answer": 1,
   "explanation": "High contention makes optimistic retries pile up (wasted work); pessimistic serializes contenders once. Low contention favors optimistic."
 }
+```
+
+## Recap — key terms
+
+Flip each card to check yourself, then move through the deck:
+
+```flashcards
+{ "title": "Optimistic vs pessimistic locking — key terms", "cards": [ { "front": "Pessimistic locking", "back": "Assumes conflicts are likely, so it locks first (SELECT ... FOR UPDATE) before reading/writing; others wait. Conflicts are prevented by exclusion." }, { "front": "Optimistic locking", "back": "Assumes conflicts are rare, so it holds no locks: read freely, then check at write time that the data hasn't changed. Conflicts are detected, not prevented." }, { "front": "Lost update", "back": "Two transactions both read a value, both modify it, and the second save silently overwrites the first's change — the failure both locking strategies prevent." }, { "front": "Version column / atomic conditional update", "back": "Optimistic's mechanism: include the read version in the WHERE clause and bump it on update. If 0 rows are affected, someone else changed the row — a detected conflict." }, { "front": "Retry storm", "back": "Under high contention, optimistic transactions repeatedly fail the version check, redo work, and collide again — lots of wasted effort and poor throughput." }, { "front": "Choosing by conflict rate", "back": "Low contention favors optimistic (high concurrency, cheap retries); high contention favors pessimistic (serialize once, avoid retry storms)." } ] }
 ```
 
 ## Key takeaways

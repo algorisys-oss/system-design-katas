@@ -83,6 +83,17 @@ For the write path you have three common choices:
 }
 ```
 
+Slide along the write-strategy dial to see how you trade durability and freshness against write speed:
+
+```tradeoff
+{ "title": "How should writes hit the cache and DB?", "axis": { "left": "Fresh + durable, slower writes", "right": "Fast writes, deferred durability" }, "steps": [
+  { "label": "Write-through", "detail": "Write cache + DB synchronously before acking. Cache always fresh, write as durable as a normal DB write — but two hops make writes slower, and it caches data that may never be read." },
+  { "label": "Write-around", "detail": "Write only to the DB and skip the cache; it fills later on read. Avoids caching write-only data, keeping writes cheaper for write-heavy, rarely-reread data." },
+  { "label": "Cache-aside invalidate", "detail": "Write DB then delete the cache key. Cheap writes; the next read reloads fresh, at the cost of a brief miss after each write. The common default." },
+  { "label": "Write-behind", "detail": "Write the cache and ack immediately, flushing to the DB asynchronously. Fastest writes, but un-flushed writes are lost if the cache dies — durability is deferred and at risk." }
+] }
+```
+
 ## In the wild
 
 - **Write-through is often paired with read-through** as a packaged "inline cache" — the cache layer
@@ -137,6 +148,21 @@ guaranteed freshness or maximum write speed.
   "answer": 1,
   "explanation": "Write-through is fresh and durable but adds write latency and can pollute the cache with unread, write-only data."
 }
+```
+
+## Recap — key terms
+
+Flip each card to check yourself, then move through the deck:
+
+```flashcards
+{ "title": "Write-through cache — key terms", "cards": [
+  { "front": "Write-through cache", "back": "A write is applied to the cache and the database synchronously before it's acknowledged, so the cache always matches the DB for cached keys." },
+  { "front": "Why is write-through fresh?", "back": "Every write updates the cache at the same time as the DB, so reads after a write always see the new value — no invalidation to remember." },
+  { "front": "Main cost of write-through", "back": "Slower writes (two synchronous hops, cache + DB) and cache pollution: it caches data on write that may never be read." },
+  { "front": "Write-around", "back": "Write only to the DB and skip the cache; the cache fills later on read. Good for write-heavy, rarely-reread data like logs and events." },
+  { "front": "Write-through vs write-behind", "back": "Write-through writes to DB synchronously (fresh + durable but slower); write-behind acks immediately and flushes later (fast but can lose un-flushed writes)." },
+  { "front": "Why pair write-through with read-through?", "back": "As an inline cache the layer stays consistent on reads and writes; read-through limits caching to keys actually read, easing write-through's cache pollution." }
+] }
 ```
 
 ## Key takeaways

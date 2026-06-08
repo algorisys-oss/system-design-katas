@@ -120,6 +120,14 @@ systems add their own acknowledgements, retries, and idempotency (later chapters
 }
 ```
 
+## Recap — key terms
+
+Flip each card to check yourself, then move through the deck:
+
+```flashcards
+{ "title": "TCP — key terms", "cards": [ { "front": "Three-way handshake", "back": "SYN → SYN-ACK → ACK exchange that synchronizes both sides and their starting sequence numbers before any data flows, costing one round trip of setup." }, { "front": "Reliable, ordered byte stream", "back": "TCP's core guarantee: bytes arrive in order with no loss while the connection is healthy, built over best-effort IP." }, { "front": "ACK and retransmission", "back": "The receiver acknowledges what it got; any unACKed data is retransmitted, recovering from packet loss while the connection lives." }, { "front": "Flow control", "back": "The receiver advertises how much it can accept so a fast sender doesn't swamp a slow receiver." }, { "front": "Congestion control (slow start)", "back": "TCP begins conservatively and ramps the send rate until it sees loss, then backs off — sharing bandwidth fairly and causing throughput 'warm-up'." }, { "front": "Head-of-line blocking", "back": "Because TCP enforces order, one lost packet stalls everything queued behind it — a key motivation for HTTP/3's UDP-based QUIC." } ] }
+```
+
 ## Key takeaways
 
 - TCP turns unreliable packets into a **reliable, ordered byte stream** via sequence numbers, ACKs,

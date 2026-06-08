@@ -66,6 +66,16 @@ uses both — expire stale data *and* evict under memory pressure.
 }
 ```
 
+What signal should "least likely needed next" lean on? Slide from pure recency to pure frequency:
+
+```tradeoff
+{ "title": "What should eviction bet on: recency or frequency?", "axis": { "left": "Pure recency (LRU)", "right": "Pure frequency (LFU)" }, "steps": [
+  { "label": "LRU", "detail": "Evict least recently used. Exploits temporal locality and adapts fast to shifting hot sets, but a burst of one-off requests can push out a perennially-popular item." },
+  { "label": "LRU with frequency hints", "detail": "Mostly recency-ordered but biased to keep items with higher access counts — a hybrid aiming to get the best of both poles." },
+  { "label": "LFU", "detail": "Evict least frequently used. Keeps long-term popular items amid churn, but past popularity goes stale: a once-hot item lingers and new items start at count 1." }
+] }
+```
+
 ## In the wild
 
 - **Redis** offers multiple policies (`allkeys-lru`, `allkeys-lfu`, `volatile-ttl`, `noeviction`,
@@ -118,6 +128,21 @@ working set**; then LRU is a strong default, with LFU/hybrids for specific popul
   "answer": 1,
   "explanation": "TTL is about freshness (age); eviction is about capacity (room). Real caches use both together."
 }
+```
+
+## Recap — key terms
+
+Flip each card to check yourself, then move through the deck:
+
+```flashcards
+{ "title": "Cache eviction policies — key terms", "cards": [
+  { "front": "Eviction policy", "back": "The rule deciding which entry to remove when a full cache must make room for a new value — a guess at what's least likely to be needed next." },
+  { "front": "LRU", "back": "Least Recently Used: evicts the entry with the longest time since last access. Exploits temporal locality; the strong general default, used by Redis and OS/CPU caches." },
+  { "front": "LFU", "back": "Least Frequently Used: evicts the entry with the lowest access count. Keeps long-term popular items; weak when past popularity goes stale." },
+  { "front": "FIFO", "back": "First In First Out: evicts the oldest inserted entry regardless of use. Simple but usually gives a poorer hit rate." },
+  { "front": "TTL vs eviction", "back": "TTL removes entries for being too old/stale (freshness); eviction removes entries because the cache is full (capacity). Real caches use both together." },
+  { "front": "Working set", "back": "The hot keys accessed repeatedly. If the cache is far smaller than the working set it thrashes (constant eviction + misses) regardless of policy." }
+] }
 ```
 
 ## Key takeaways

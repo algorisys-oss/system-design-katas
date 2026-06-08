@@ -65,6 +65,20 @@ Two main mechanisms route users globally:
 }
 ```
 
+Choosing the routing mechanism is a dial between operational simplicity and failover speed:
+
+```tradeoff
+{
+  "title": "GeoDNS or Anycast for global routing?",
+  "axis": { "left": "GeoDNS (simple, laggy failover)", "right": "Anycast (fast failover, complex)" },
+  "steps": [
+    { "label": "GeoDNS, normal TTL", "detail": "Return a region-specific IP per location. Simplest to run, but cached IPs mean a failed region keeps getting hit until the TTL expires." },
+    { "label": "GeoDNS, low TTL + health checks", "detail": "Shorten TTLs so cached records expire faster, cutting failover lag — at the cost of more DNS query load, and you still can't control downstream resolver caching." },
+    { "label": "Anycast", "detail": "Announce the SAME IP from many locations via BGP; the network routes each user to the nearest one. Failover is fast and cache-independent, but needs BGP/network control." }
+  ]
+}
+```
+
 ## Build it up — what it gives you (and pairing with CDNs)
 
 - **Low latency:** users hit the **nearest** region (recall: latency is dominated by distance/round
@@ -141,6 +155,21 @@ instant**.
   "answer": 1,
   "explanation": "Anycast failover is network-level (BGP reconverges) using one IP, avoiding the TTL/caching lag that slows DNS-based failover."
 }
+```
+
+## Recap — key terms
+
+Flip each card to check yourself, then move through the deck:
+
+```flashcards
+{ "title": "Global load balancing — key terms", "cards": [
+  { "front": "Global server load balancing (GSLB)", "back": "The inter-region tier that decides which region/datacenter a request reaches, based on geography/latency, health, and capacity/policy — above the regional LBs that pick a server." },
+  { "front": "GeoDNS / DNS-based GSLB", "back": "DNS returns a different region IP per user location/latency. Simple and common, but inherits DNS caching/TTL lag, slowing failover; mitigated with low TTLs plus health checks." },
+  { "front": "Anycast", "back": "The same IP is announced from many locations; BGP routes each user to the topologically nearest one. Fast, cache-independent failover, but needs network/BGP control." },
+  { "front": "Whole-region failover", "back": "Shifting traffic away from an entire failed region to others — the region-level version of LB health checks and failover, enabling multi-region availability and disaster recovery." },
+  { "front": "GSLB vs CDN", "back": "Both route users to the nearest healthy location by the proximity principle. A CDN serves static/cacheable content at the edge; GSLB steers dynamic app requests to the nearest healthy region." },
+  { "front": "Why DNS failover isn't instant", "back": "Clients and resolvers cache the region IP for its TTL (often imperfectly), so they keep hitting a dead region until the record expires — seconds to minutes of lag even with low TTLs." }
+] }
 ```
 
 ## Key takeaways

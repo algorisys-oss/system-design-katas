@@ -66,6 +66,16 @@ messaging) — duplicates are expected, de-dup by event ID.
 }
 ```
 
+How you implement the relay is a dial between operational simplicity and delivery latency/load:
+
+```tradeoff
+{ "title": "How should the relay read the outbox?", "axis": { "left": "Polling publisher", "right": "CDC (log tailing)" }, "steps": [
+  { "label": "Pure polling", "detail": "A process periodically queries the outbox for unpublished rows, publishes them, and marks them done. Simplest to build, no extra infrastructure — but adds DB query load and a little latency." },
+  { "label": "Tuned polling", "detail": "Poll more frequently or in larger batches to cut latency, at the cost of more DB load. You're trading freshness against the query overhead of constant polling." },
+  { "label": "CDC (Debezium → Kafka)", "detail": "Tail the DB transaction log (WAL/binlog) and publish new outbox rows as they commit. Lower latency and no polling load — the modern approach — but adds CDC pipeline infrastructure." }
+] }
+```
+
 ## Build it up — why not just 2PC or publish-then-commit?
 
 - **2PC** across DB + broker would give atomicity but **blocks** and couples them (recall 2PC) —
@@ -139,6 +149,21 @@ atomic part **local**.
   "answer": 1,
   "explanation": "The relay can publish then crash before marking done, republishing on restart; idempotent consumers make duplicates harmless."
 }
+```
+
+## Recap — key terms
+
+Flip each card to check yourself, then move through the deck:
+
+```flashcards
+{ "title": "Transactional outbox — key terms", "cards": [
+  { "front": "Dual-write problem", "back": "You can't atomically write to two separate systems (a DB and a broker) with no shared transaction — any ordering leaves a failure window producing lost or phantom events." },
+  { "front": "Transactional outbox", "back": "Instead of publishing directly, write the event into an outbox table in the same database, within the same local transaction as the business data — so data and event commit atomically." },
+  { "front": "Relay (message relay / publisher)", "back": "A separate process that reads new rows from the outbox and publishes them to the broker, decoupling delivery from the original local commit." },
+  { "front": "Polling publisher", "back": "A relay that periodically queries the outbox for unpublished rows, publishes them, and marks them done. Simple, but adds DB load and a little latency." },
+  { "front": "Change Data Capture (CDC)", "back": "A relay that tails the DB transaction log (e.g. Debezium reading the WAL/binlog) and publishes new outbox rows as they commit. Lower latency, no polling load — the modern approach." },
+  { "front": "At-least-once delivery", "back": "The relay may publish an event then crash before marking it done, republishing on restart. Duplicates are expected, so consumers must be idempotent (de-dup by event ID)." }
+] }
 ```
 
 ## Key takeaways

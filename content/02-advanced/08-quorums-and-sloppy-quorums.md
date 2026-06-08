@@ -60,6 +60,12 @@ W = safer against node loss, like sync replication).
 }
 ```
 
+Slide R and W along the dial to see how each setting (on N=3) trades consistency for availability and latency:
+
+```tradeoff
+{ "title": "How should you set R and W on N=3?", "axis": { "left": "Availability / low latency", "right": "Consistency" }, "steps": [ { "label": "W=1, R=1 (R+W=2≤3)", "detail": "Fastest and most available — fewest nodes to wait for, tolerant of more being down. But no overlap, so reads can be stale." }, { "label": "W=1, R=3", "detail": "Fast, always-available writes; reads check all replicas (R+W=4>3, overlap holds) but may still need conflict resolution. Good for write-heavy data." }, { "label": "W=2, R=2 (R+W=4>3)", "detail": "Balanced default — read and write sets overlap, so reads see the latest completed write while neither side waits on all replicas." }, { "label": "W=3, R=1", "detail": "Writes hit all replicas (slow, less write-available); reads are fast and always current. Good for read-heavy, write-rare data." } ] }
+```
+
 ## Build it up — sloppy quorums and hinted handoff
 
 A strict quorum requires W of the **N designated "home" nodes** for a key. But under a partition,
@@ -130,6 +136,14 @@ them on stand-in nodes (+ hinted handoff), trading some consistency.
   "answer": 1,
   "explanation": "When home nodes are unreachable, the write goes to stand-in nodes (sloppy) and is later handed off — keeping writes available at some consistency cost."
 }
+```
+
+## Recap — key terms
+
+Flip each card to check yourself, then move through the deck:
+
+```flashcards
+{ "title": "Quorums & sloppy quorums — key terms", "cards": [ { "front": "N, R, W", "back": "N = replicas per key; W = nodes that must ack a write; R = nodes a read queries. Choosing R and W tunes consistency vs availability/latency per operation." }, { "front": "R + W > N", "back": "Guarantees the read set and write set overlap on at least one node, so a read contacts a replica holding the latest completed write (newest version wins)." }, { "front": "Strict quorum", "back": "A write needs W of the key's N designated home nodes. Under partition, if fewer than W home nodes are reachable the write is rejected — losing availability." }, { "front": "Sloppy quorum", "back": "When home nodes are unreachable, the write is accepted by other reachable stand-in nodes that hold it as a temporary hint — keeping writes available at some consistency cost." }, { "front": "Hinted handoff", "back": "Stand-in nodes that took a sloppy-quorum write store it as a hint and forward it to the proper home node once that node recovers." }, { "front": "Why R+W>N ≠ linearizability", "back": "It only guarantees overlap. Concurrent writes, partial/failed writes, and sloppy quorums still cause stale or conflicting reads needing conflict resolution and repair." } ] }
 ```
 
 ## Key takeaways

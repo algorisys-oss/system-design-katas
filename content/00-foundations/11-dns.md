@@ -62,6 +62,21 @@ authoritative).
 }
 ```
 
+The TTL you set is a dial: short values make changes propagate fast but push more traffic to resolvers; long values keep lookups cheap but make changes slow to spread.
+
+```tradeoff
+{
+  "title": "What TTL should you set on a DNS record?",
+  "axis": { "left": "Short TTL (e.g. 60s)", "right": "Long TTL (e.g. 24h)" },
+  "steps": [
+    { "label": "60s", "detail": "Caches expire fast, so record changes propagate within a minute — ideal right before a migration cutover. The cost: more lookups reach resolvers and lookups are less likely to be cached." },
+    { "label": "5 min", "detail": "A middle ground: reasonably quick propagation while still serving most requests from cache, keeping lookup latency low for typical traffic." },
+    { "label": "1 hour", "detail": "Lookups are usually instant from cache and resolver load is low, but a record change can take up to an hour to be seen everywhere." },
+    { "label": "24h", "detail": "Maximum cache efficiency and minimal query load, but caches keep serving the old answer for up to a day — propagation after a change is slow." }
+  ]
+}
+```
+
 ## In the wild
 
 - **DNS propagation delay** is really just **caches expiring on TTL** — there's no global push. Plan
@@ -114,6 +129,21 @@ determines how fast the new value propagates.
   "answer": 1,
   "explanation": "Caches hold the old answer for its TTL; propagation is just caches expiring independently."
 }
+```
+
+## Recap — key terms
+
+Flip each card to check yourself, then move through the deck:
+
+```flashcards
+{ "title": "DNS — key terms", "cards": [
+  { "front": "DNS", "back": "The distributed phone book that translates human-readable names (algoroq.io) into IP addresses, with answers cached at every level from browser to ISP resolver." },
+  { "front": "Recursive resolver", "back": "The server that walks the DNS hierarchy on your behalf — querying root, then TLD, then authoritative servers — and returns the final answer, caching it for its TTL." },
+  { "front": "TTL (time-to-live)", "back": "How long a resolver may cache a DNS answer before re-querying. It governs how fast a record change propagates and how often lookups hit resolvers." },
+  { "front": "DNS propagation delay", "back": "Not a global push but simply every cache independently expiring on its TTL, so a change appears at different times for different users." },
+  { "front": "A vs AAAA record", "back": "An A record maps a name to an IPv4 address; an AAAA record maps a name to an IPv6 address." },
+  { "front": "CNAME record", "back": "An alias pointing one name to another name (rather than to an IP), so the target's address is resolved indirectly." }
+] }
 ```
 
 ## Key takeaways

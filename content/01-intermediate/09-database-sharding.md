@@ -133,6 +133,14 @@ not a transparent upgrade.
 }
 ```
 
+## Recap — key terms
+
+Flip each card to check yourself, then move through the deck:
+
+```flashcards
+{ "title": "Database sharding — key terms", "cards": [ { "front": "Sharding", "back": "Splitting the data itself across multiple independent databases (shards), each holding a subset of rows. Scales total write capacity and storage past one machine." }, { "front": "Sharding vs replication", "back": "Replication makes copies of all data (read scaling/HA); sharding makes slices of different data (write/storage scaling). They combine: each shard is itself replicated." }, { "front": "Shard key", "back": "The key that decides which shard a row lives on. Must distribute load evenly and keep common queries on one shard; choosing it well is the entire game." }, { "front": "Hotspot", "back": "One shard overloaded while others idle, caused by a skewed key, a 'celebrity' row, or a monotonic key (timestamp, auto-increment) that concentrates all new writes." }, { "front": "Scatter-gather", "back": "A query that doesn't filter by the shard key must hit every shard and merge results — slow and hard to scale, unlike a single-shard query." }, { "front": "Rebalancing", "back": "Adding/removing shards means moving data; a naive key→shard mapping like modulo reshuffles almost everything — the problem consistent hashing solves." } ] }
+```
+
 ## Key takeaways
 
 - **Sharding** splits different data across independent databases to scale **writes and storage** past

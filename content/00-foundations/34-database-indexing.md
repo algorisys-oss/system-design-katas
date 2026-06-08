@@ -66,6 +66,21 @@ by (last name, first name) is useless for finding someone by first name.
 }
 ```
 
+Indexing is a dial: how many indexes you add trades read speed against write cost.
+
+```tradeoff
+{
+  "title": "How many indexes should a table carry?",
+  "axis": { "left": "No indexes", "right": "Index everything" },
+  "steps": [
+    { "label": "No indexes", "detail": "Cheapest writes and least storage, but every filter/sort on a large table is a full scan — reads grow O(n) and slow down as data grows." },
+    { "label": "Index the hot columns", "detail": "Index the columns you actually filter, join, or sort by. Reads seek in O(log n); writes pay only to maintain those few indexes. The sweet spot, verified with EXPLAIN." },
+    { "label": "Add composite indexes", "detail": "Cover multi-column query patterns like (user_id, created_at). Helps leftmost-prefix queries but adds another structure every write must update." },
+    { "label": "Index everything", "detail": "Every column indexed 'to be safe': writes update all indexes, multiplying write cost and I/O, and unused indexes waste storage and cache — pure overhead on write-heavy tables." }
+  ]
+}
+```
+
 ## In the wild
 
 - **Primary keys are indexed automatically**; you typically add indexes on **foreign keys** and on
@@ -119,6 +134,21 @@ excess indexes = slower writes for nothing.
   "answer": 1,
   "explanation": "Indexes speed reads on that column but every write must update them, and they consume storage — so index selectively."
 }
+```
+
+## Recap — key terms
+
+Flip each card to check yourself, then move through the deck:
+
+```flashcards
+{ "title": "Database indexing — key terms", "cards": [
+  { "front": "Index", "back": "A separate, sorted structure mapping column values to row locations, letting the database seek to matching rows in O(log n) instead of scanning every row." },
+  { "front": "Full table scan", "back": "Reading every row to find matches when no usable index exists. Cost grows linearly (O(n)) with table size — the cause of slow queries on large tables." },
+  { "front": "Read-vs-write trade-off", "back": "Indexes speed reads/filters/sorts on a column but slow every INSERT/UPDATE/DELETE (the index must be maintained) and consume extra storage." },
+  { "front": "Composite index", "back": "An index over multiple columns in order, e.g. (user_id, created_at). Works left-to-right (leftmost-prefix), so column order matters." },
+  { "front": "Leftmost-prefix rule", "back": "A composite index on (last_name, first_name) helps filtering by last_name (a prefix) but not by first_name alone, since those are scattered throughout." },
+  { "front": "EXPLAIN / query plan", "back": "Shows whether a query uses an index or does a full scan — the first tool to reach for when diagnosing a slow query." }
+] }
 ```
 
 ## Key takeaways

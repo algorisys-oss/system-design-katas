@@ -141,6 +141,21 @@ when you can **see and debug it in production**.
 }
 ```
 
+## Recap — key terms
+
+Flip each card to check yourself, then move through the deck:
+
+```flashcards
+{ "title": "Observability-driven development — key terms", "cards": [
+  { "front": "Observability-driven development (ODD)", "back": "Treating observability as a first-class part of development: instrument a feature as you build it and validate it via telemetry in production, not just by passing tests." },
+  { "front": "Unknown unknowns", "back": "Questions you didn't anticipate (e.g. why these users, on this version, in this region, are slow). ODD targets these — answerable only by slicing rich high-cardinality data ad-hoc." },
+  { "front": "Known unknowns", "back": "Questions you predicted and prepared dashboards/alerts for (CPU, error rate). Monitoring handles these — telling you whether things you expected to break are breaking." },
+  { "front": "Wide (structured) events", "back": "One rich event per unit of work carrying many high-cardinality fields (user, version, flag, region, inputs, timings, outcome) so you can slice by anything later." },
+  { "front": "Test in production (responsibly)", "back": "Validating behavior against real traffic using canary/percentage rollouts, feature flags, and SLO/telemetry watching with small blast radius — complementary to pre-prod testing, not a replacement." },
+  { "front": "\"Is it observable?\" as done", "back": "A feature isn't done when tests pass — it's done when you can see it working and debug it in production. Observability becomes a code-review / definition-of-done criterion." }
+] }
+```
+
 ## Key takeaways
 
 - **Observability-driven development** makes **observability a first-class part of building** — instrument

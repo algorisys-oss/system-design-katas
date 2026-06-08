@@ -138,6 +138,14 @@ so keep transactions short.
 }
 ```
 
+## Recap — key terms
+
+Flip each card to check yourself, then move through the deck:
+
+```flashcards
+{ "title": "MVCC — key terms", "cards": [ { "front": "MVCC (Multi-Version Concurrency Control)", "back": "Keeps multiple timestamped versions of each row; a write creates a new version instead of overwriting, so readers don't block writers and writers don't block readers." }, { "front": "Snapshot", "back": "A transaction's consistent point-in-time view of the database as of when it began; it reads the row versions committed as of that time and ignores newer ones." }, { "front": "Why readers don't block writers", "back": "Readers use old committed versions via their snapshot while writers create new versions, so neither side waits on the other for reads — only writer-writer conflicts on the same row need coordination." }, { "front": "VACUUM / compaction", "back": "Background cleanup that reclaims superseded or deleted row versions no longer visible to any live transaction; PostgreSQL calls it VACUUM, others use compaction or undo logs." }, { "front": "Why long/idle transactions are dangerous", "back": "An old open snapshot forces the database to retain every version newer than it, so cleanup can't run — dead versions pile up, causing storage and index bloat and slower scans." }, { "front": "Write skew", "back": "An anomaly that plain snapshot isolation still permits; MVCC alone doesn't prevent it, so stronger guarantees need serializable isolation (e.g. Serializable Snapshot Isolation)." } ] }
+```
+
 ## Key takeaways
 
 - **MVCC** keeps **multiple versions** of each row so transactions read a consistent **snapshot** —

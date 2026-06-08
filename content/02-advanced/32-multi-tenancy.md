@@ -78,6 +78,12 @@ namespaced by tenant), rate limits, metrics, and backups are all **per-tenant**.
 }
 ```
 
+Drag the isolation dial from fully shared to fully siloed to see what you trade at each step:
+
+```tradeoff
+{ "title": "How much should you isolate tenants?", "axis": { "left": "Pooled / shared", "right": "Siloed / isolated" }, "steps": [ { "label": "Fully pooled", "detail": "All tenants share DB, tables, and compute; rows tagged with tenant_id. Cheapest and most efficient, easy to manage at scale, but weakest isolation: noisy-neighbor and data-leak risk." }, { "label": "Shared compute + per-tenant schema/DB", "detail": "Tenants share the app tier but get their own database or schema. Stronger data isolation than a shared table while keeping compute efficient — a common middle ground." }, { "label": "Cells / pods", "detail": "Group tenants into multiple shared stacks, each holding a bounded subset. Caps blast radius (a failure or noisy neighbor hits only that cell) while keeping most of pooling's efficiency." }, { "label": "Fully siloed", "detail": "Each tenant gets its own DB, schema, or instance. Strong isolation, security, per-tenant tuning and compliance — but costly and operationally heavy (N of everything)." } ] }
+```
+
 ## In the wild
 
 - **SaaS platforms** universally face this: Salesforce/Workday (heavily pooled with strong logical
@@ -135,6 +141,14 @@ compliance**.
   "answer": 1,
   "explanation": "Shared tables make the tenant_id filter security-critical (enforce via RLS/scoping), and shared resources let one tenant degrade others (use quotas/bulkheads)."
 }
+```
+
+## Recap — key terms
+
+Flip each card to check yourself, then move through the deck:
+
+```flashcards
+{ "title": "Multi-tenancy — key terms", "cards": [ { "front": "Multi-tenancy", "back": "A single application/infrastructure serving multiple tenants (customers/orgs) whose data and activity must stay logically separated. The core design axis is isolation vs sharing." }, { "front": "Pooled (shared) tenancy", "back": "All tenants share DB, tables, and compute, with rows tagged by tenant_id. Cheapest and most efficient, but weakest isolation — prone to noisy-neighbor and data-leak risks." }, { "front": "Siloed (isolated) tenancy", "back": "Each tenant gets its own DB, schema, or instance. Strong isolation, security, per-tenant tuning and compliance — but costly and operationally heavy (N of everything)." }, { "front": "Data isolation (the security risk)", "back": "In shared tables, only the tenant_id predicate separates tenants; one missing WHERE tenant_id = ? leaks data. Enforce structurally via row-level security or centralized scoping, never per-query discipline." }, { "front": "Noisy neighbor", "back": "In shared compute/storage, one tenant's heavy load (a huge query or spike) can starve everyone else. Mitigate with per-tenant rate limits/quotas, bulkheads, and fair scheduling — or silo the heavy tenant." }, { "front": "Cells / pods", "back": "Grouping tenants into multiple shared stacks, each serving a bounded subset, to limit blast radius — a failure or noisy neighbor affects only that cell while retaining most of pooling's efficiency." } ] }
 ```
 
 ## Key takeaways

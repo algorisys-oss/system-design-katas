@@ -119,6 +119,21 @@ covers **transient** failures; **long-term divergence** needs **anti-entropy / r
 }
 ```
 
+## Recap — key terms
+
+Flip each card to check yourself, then move through the deck:
+
+```flashcards
+{ "title": "Hinted handoff — key terms", "cards": [
+  { "front": "Hinted handoff", "back": "When a write's home replica is temporarily down, a healthy node accepts the write, stores it with a hint, and delivers it when the home node recovers." },
+  { "front": "Hint", "back": "Metadata stored with a stand-in write saying which node the write really belongs to, so the holder can hand it off when that node returns." },
+  { "front": "What hinted handoff buys you", "back": "Write availability through transient failures (the mechanism behind sloppy quorums) plus fast catch-up: a returning node replays missed writes without a full data comparison." },
+  { "front": "Why hints are bounded", "back": "A holder can't buffer hints forever; there is a max hint window/size. If a node is down too long, the system stops storing hints and relies on anti-entropy/read repair instead." },
+  { "front": "What hinted handoff does NOT cover", "back": "Long-term divergence: nodes down beyond the hint window, lost/expired hints, the holder crashing, dropped writes, or silent corruption. Those need anti-entropy / read repair." },
+  { "front": "Why Dynamo-style stores stay write-available (AP)", "back": "Hinted handoff lets healthy nodes accept writes during routine node churn (deploys, restarts, brief partitions), so writes succeed instead of being rejected." }
+] }
+```
+
 ## Key takeaways
 
 - **Hinted handoff**: a **healthy node temporarily accepts a write for a briefly-down replica** (as a

@@ -140,6 +140,14 @@ choosing **controlled partial failure over total failure**.
 }
 ```
 
+## Recap — key terms
+
+Flip each card to check yourself, then move through the deck:
+
+```flashcards
+{ "title": "Backpressure & load shedding — key terms", "cards": [ { "front": "Backpressure", "back": "Signal the producer to slow down (or block) until the consumer catches up — push overload upstream. Flow control: the consumer's capacity governs the producer's rate." }, { "front": "Load shedding", "back": "When you can't slow the source, drop or reject excess work — fast-fail surplus/low-priority requests so accepted ones succeed. Admission control: refuse what you can't handle." }, { "front": "Bounded queue", "back": "A capped buffer that turns 'infinite backlog → crash' into an early 'we're full' signal, forcing an explicit decision: block the producer (backpressure) or reject (shed)." }, { "front": "Why unbounded queues are dangerous", "back": "They hide overload: the queue grows until memory dies and latency climbs without limit, giving no signal and ending in sudden total collapse instead of a controlled response." }, { "front": "Fast-fail / admission control", "back": "Reject excess early and cheaply (quick 503 before expensive work), deciding at the edge whether to admit — better to reject 10% at the door than degrade 100% inside." }, { "front": "Prioritized shedding / graceful degradation", "back": "Shed low-value load first: drop non-critical features (recommendations) to protect critical paths (checkout), favoring premium/critical traffic over best-effort." }, { "front": "Backpressure vs rate limiting", "back": "Rate limiting is planned per-client shedding; load shedding is reactive shedding under real-time overload. Both refuse work to protect the system." } ] }
+```
+
 ## Key takeaways
 
 - When **demand exceeds capacity**, respond with **backpressure** (signal the producer to **slow down** —

@@ -133,6 +133,21 @@ The robust answer isn't "retry less" — it's **make operations idempotent** so 
 }
 ```
 
+## Recap — key terms
+
+Flip each card to check yourself, then move through the deck:
+
+```flashcards
+{ "title": "Idempotency & safe methods — key terms", "cards": [
+  { "front": "Safe method", "back": "A method with no side effects at all — a pure read. GET (and HEAD) are safe: they can be cached and retried freely." },
+  { "front": "Idempotent method", "back": "Repeating the request yields the same end state. It may have a side effect, but doing it twice does not double the effect. GET, PUT, and DELETE are idempotent." },
+  { "front": "Why is PUT idempotent but POST is not?", "back": "PUT sets a resource to a value, so reapplying it gives the same state. POST create makes a new resource each call, so two calls create two resources." },
+  { "front": "Why is DELETE idempotent?", "back": "Idempotency is about end state, not the response. After deleting a resource it stays gone; a repeat call leaves the same end state even if it returns 404." },
+  { "front": "Idempotency key", "back": "A unique client-generated key per logical operation (Idempotency-Key header). The server stores key to result and returns the saved result on a retry instead of doing the work twice." },
+  { "front": "Exactly-once (in practice)", "back": "Usually means at-least-once delivery plus idempotent processing. You cannot stop duplicates on the wire, so you make duplicates harmless." }
+] }
+```
+
 ## Key takeaways
 
 - **Safe** = no side effects (GET); **idempotent** = repeating yields the same end state (GET/PUT/DELETE);

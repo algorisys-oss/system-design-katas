@@ -56,6 +56,17 @@ this, from hacks on top of HTTP to purpose-built protocols:
 }
 ```
 
+These techniques sit on a spectrum trading per-message overhead and lag for persistent, stateful push:
+
+```tradeoff
+{ "title": "How aggressively should the server push?", "axis": { "left": "Client pulls (stateless HTTP)", "right": "Server pushes (persistent stateful connection)" }, "steps": [
+  { "label": "Short polling", "detail": "Client re-requests on a timer. Simplest and stateless; works everywhere. But wasteful and laggy — most responses are empty. Fine only for infrequent updates." },
+  { "label": "Long polling", "detail": "Request held open until data (or timeout), then re-poll. Near-real-time over plain HTTP and a good fallback, but still per-message overhead and many open requests." },
+  { "label": "SSE", "detail": "One long-lived HTTP stream, server → client, with auto-reconnect. Real-time push with low overhead, but one-way only — no client→server channel." },
+  { "label": "WebSockets", "detail": "Persistent full-duplex connection; both sides send anytime with minimal overhead. Maximum real-time interactivity, but stateful — needing more infra and a pub/sub backplane to scale." }
+] }
+```
+
 ## Build it up — the scaling catch: real-time is stateful
 
 Real-time connections are **long-lived and stateful** — each connected client holds an open connection
@@ -123,6 +134,22 @@ interaction, long polling as a fallback, WebRTC for P2P media — and remember a
   "answer": 1,
   "explanation": "Real-time connections are stateful/sticky to a server; a backplane (Redis Pub/Sub, NATS, or managed realtime infra) routes messages across the fleet to the right connection."
 }
+```
+
+## Recap — key terms
+
+Flip each card to check yourself, then move through the deck:
+
+```flashcards
+{ "title": "Real-time communication — key terms", "cards": [
+  { "front": "Client-pull (HTTP's limit)", "back": "Normal HTTP: the server can't speak unless asked. The client must repeatedly request updates — real-time techniques work around this to enable server-initiated push." },
+  { "front": "Short polling", "back": "Client re-requests on a timer. Simple and works everywhere, but wasteful and laggy since most responses are empty. Fine only for infrequent updates." },
+  { "front": "Long polling", "back": "The request is held open until data arrives (or it times out), then the client re-polls. Gives near-real-time delivery over plain HTTP; used as a fallback when sockets are unavailable." },
+  { "front": "SSE (Server-Sent Events)", "back": "One long-lived HTTP stream pushing events server → client, with built-in auto-reconnect. One-way only — great for feeds, notifications, dashboards, and LLM token streaming." },
+  { "front": "WebSockets", "back": "A persistent, full-duplex TCP connection: after the upgrade handshake both sides send anytime with low overhead. Best for chat, games, and collaboration; heavier to scale." },
+  { "front": "WebRTC", "back": "Direct browser-to-browser media over UDP for ultra-low latency, with servers only for signaling/NAT traversal. Used for video/voice calls and screen sharing." },
+  { "front": "Pub/sub backplane", "back": "A shared broker (Redis Pub/Sub, NATS) that fans a message across all connection servers, so any server can reach whichever server holds the recipient's stateful connection." }
+] }
 ```
 
 ## Key takeaways

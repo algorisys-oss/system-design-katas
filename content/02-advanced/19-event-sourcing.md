@@ -137,6 +137,21 @@ complexity** — it's a deliberate choice for audit/temporal needs, **not** a de
 }
 ```
 
+## Recap — key terms
+
+Flip each card to check yourself, then move through the deck:
+
+```flashcards
+{ "title": "Event sourcing — key terms", "cards": [
+  { "front": "Event sourcing", "back": "Storing every change as an immutable, append-only event log that is the source of truth; current state is derived by replaying the events." },
+  { "front": "Event store", "back": "The append-only log holding every event in order, forever — the authoritative source of truth, never overwritten." },
+  { "front": "Projection / read model", "back": "A derived view computed by replaying events (e.g. current balance). Disposable and rebuildable; you query it instead of raw events." },
+  { "front": "Replay", "back": "Folding events from the log to compute state, rebuild a buggy projection, or build a brand-new read view from full history." },
+  { "front": "Snapshot", "back": "Periodically saved computed state at a point in the log; load it and replay only later events to bound replay cost. An optimization, not the source of truth." },
+  { "front": "Event schema evolution", "back": "Because events are immutable and kept forever, old versions must be handled (versioned events, upcasting) — you can't migrate the past." }
+] }
+```
+
 ## Key takeaways
 
 - **Event sourcing** stores an **append-only log of immutable events as the source of truth**; current

@@ -140,6 +140,14 @@ add even key distribution; but **hot keys** (skewed access to one key) still nee
 }
 ```
 
+## Recap — key terms
+
+Flip each card to check yourself, then move through the deck:
+
+```flashcards
+{ "title": "Consistent hashing — key terms", "cards": [ { "front": "Modulo hashing (hash % N)", "back": "Mapping a key to a server with hash(key) % N. Simple and even, but changing N remaps almost all keys — catastrophic cache misses or data movement on resize." }, { "front": "Hash ring", "back": "A circle (e.g. 0–360°) holding both servers and keys. A key belongs to the first server clockwise from its position, so resizing only affects one arc." }, { "front": "Why does the ring beat modulo on resize?", "back": "A key's owner depends only on its position relative to nearby servers, not on the total count N. Adding or removing a node moves only ~1/N of keys." }, { "front": "Virtual nodes (vnodes)", "back": "Placing each physical server at many ring points (e.g. 100–256). Evens out arcs for balanced load and spreads a node's share across all others on add/remove." }, { "front": "Hot keys", "back": "A single key with skewed, enormous access volume always maps to one server. Vnodes don't help; it needs replicating, caching, or splitting the hot key." }, { "front": "Consistent hashing's core guarantee", "back": "Minimal key movement on resize (~1/N). Vnodes add even key distribution, but access-pattern hotspots still need separate handling." } ] }
+```
+
 ## Key takeaways
 
 - `hash(key) % N` **remaps almost everything** when N changes — catastrophic for caches/shards on

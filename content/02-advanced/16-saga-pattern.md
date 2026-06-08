@@ -147,6 +147,14 @@ actions**, coordinated by **orchestration** (central) or **choreography** (event
 }
 ```
 
+## Recap — key terms
+
+Flip each card to check yourself, then move through the deck:
+
+```flashcards
+{ "title": "Saga pattern — key terms", "cards": [ { "front": "Saga", "back": "A distributed transaction broken into a sequence of local transactions, each committing to its own database, with a compensating action to undo it if a later step fails." }, { "front": "Compensating transaction", "back": "A new action that semantically undoes a prior committed step (refund a charge, release stock) — not a literal rollback to a previous state." }, { "front": "Orchestration", "back": "A central orchestrator (state machine) drives the sequence and triggers compensations. Centralized, clear, observable — but you must build/run the orchestrator." }, { "front": "Choreography", "back": "Services react to each other's events with no central brain — decoupled via pub/sub, but the end-to-end flow is implicit and harder to trace/debug." }, { "front": "No isolation (saga)", "back": "Unlike ACID, intermediate saga states are visible to others (reserved-but-not-confirmed). You design around it with statuses and reservations; sagas give A,C,D-ish but not I." }, { "front": "Why idempotency is mandatory", "back": "Steps and compensations run over async at-least-once messaging with retries and duplicates, so each must be idempotent and retriable to avoid double-applying effects." } ] }
+```
+
 ## Key takeaways
 
 - A **saga** runs a distributed workflow as **local transactions + compensating transactions** (undo

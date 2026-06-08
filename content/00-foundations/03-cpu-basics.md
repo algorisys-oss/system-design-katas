@@ -128,6 +128,14 @@ not computing.
 }
 ```
 
+## Recap — key terms
+
+Flip each card to check yourself, then move through the deck:
+
+```flashcards
+{ "title": "CPU basics — key terms", "cards": [ { "front": "Fetch–decode–execute cycle", "back": "The core loop every CPU repeats billions of times a second: read the next instruction, figure out what it means, perform it, then advance and repeat." }, { "front": "Clock speed (GHz)", "back": "How many cycles per second a core runs; 3 GHz is ~3 billion cycles/sec. More cycles speed up a single instruction stream (single-threaded work)." }, { "front": "Cores", "back": "Independent chefs in one CPU. Eight cores can run eight streams of instructions truly at once, adding parallel throughput when work splits cleanly." }, { "front": "Pipelining", "back": "Working on several instructions' fetch/decode/execute stages at once, like an assembly line, so a core can retire multiple instructions per cycle." }, { "front": "CPU-bound vs I/O-bound", "back": "The first performance question: is the core actually computing, or idle waiting on something slower (database, disk, downstream API)? Adding CPU only helps the former." }, { "front": "Why GHz alone isn't speed", "back": "Real work = instructions-per-cycle x cycles-per-second, minus stalls. A newer 3 GHz chip can beat an older 3.5 GHz one via better IPC and caches." } ] }
+```
+
 ## Key takeaways
 
 - A core endlessly runs **fetch → decode → execute**; that loop is all of computing.

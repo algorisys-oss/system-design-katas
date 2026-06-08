@@ -70,6 +70,17 @@ model updates **a moment later** (async projection), so a read right after a wri
 }
 ```
 
+How fresh the read side is depends on how synchronously you project — a dial from fully async to synchronous on critical paths:
+
+```tradeoff
+{ "title": "How synchronously should projections update the read model?", "axis": { "left": "Fully async", "right": "Synchronous on critical paths" }, "steps": [
+  { "label": "Fully async projection", "detail": "Commands commit fast; projectors update read models a moment later. Maximum independence and scaling, but a read right after a write may be stale (eventual consistency)." },
+  { "label": "Version/token wait", "detail": "Command returns a version the client waits for before reading. Keeps projection async yet lets a caller confirm the read model caught up to its own write." },
+  { "label": "Read source of truth for that user", "detail": "After a command, briefly read from the write model for that user (read-your-writes UX), so their own change is never stale while others stay async." },
+  { "label": "Synchronous projection", "detail": "Project critical paths synchronously for immediate read-after-write consistency, at a latency cost — applied only where staleness would confuse users, not globally." }
+] }
+```
+
 ## Build it up — CQRS, event sourcing, and when to use it
 
 - **CQRS pairs naturally with event sourcing** (previous chapter): the events are the write model's
@@ -143,6 +154,21 @@ replica, not a default).
   "answer": 1,
   "explanation": "Read models update asynchronously after writes, so reads can briefly be stale (read-your-writes must be handled), plus more moving parts."
 }
+```
+
+## Recap — key terms
+
+Flip each card to check yourself, then move through the deck:
+
+```flashcards
+{ "title": "CQRS — key terms", "cards": [
+  { "front": "CQRS", "back": "Command Query Responsibility Segregation: separate the write model (commands that change state) from the read model(s) (queries), as different models and often different stores, optimized independently." },
+  { "front": "Write model", "back": "The command side — normalized, consistency-focused store that is the source of truth for writes and emits change events." },
+  { "front": "Read model (projection)", "back": "A denormalized view shaped exactly for the queries it answers (search index, dashboard table, cache), kept in sync from the write side asynchronously." },
+  { "front": "Projector", "back": "Component that consumes change events from the write side and updates the read model(s) asynchronously; lets read models be rebuilt from events." },
+  { "front": "Eventual consistency cost", "back": "The read model updates a moment after a command commits, so a read right after a write may be stale — the read-your-writes problem between command and query stores." },
+  { "front": "When CQRS is overkill", "back": "Simple CRUD with symmetric, modest read/write needs one model serves fine — its projectors, multiple stores, and eventual consistency add cost for no benefit." }
+] }
 ```
 
 ## Key takeaways

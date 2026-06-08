@@ -131,6 +131,21 @@ p99 + saturation. Small-scale speed doesn't predict large-scale behavior.
 }
 ```
 
+## Recap — key terms
+
+Flip each card to check yourself, then move through the deck:
+
+```flashcards
+{ "title": "Load & stress testing — key terms", "cards": [
+  { "front": "Load test", "back": "Apply EXPECTED peak load to verify the system meets its latency/throughput SLOs at normal scale — the baseline performance test answering 'can we handle launch day?'" },
+  { "front": "Stress test", "back": "Push BEYOND capacity until it breaks to find the breaking point and failure mode — does it degrade gracefully (shed load, fast errors) or collapse? Reveals the weakest component." },
+  { "front": "Spike test", "back": "Apply a sudden sharp surge then drop to test whether autoscaling reacts in time and the system recovers once the spike passes. For flash sales and viral events." },
+  { "front": "Soak (endurance) test", "back": "Run moderate load over a long time (hours/days) to catch slow problems short runs miss: memory/connection leaks, disk filling, gradual latency creep." },
+  { "front": "What to measure", "back": "p95/p99 latency, throughput, error rate, and saturation (CPU, memory, connection pools, queue depth) so you can find which resource is the bottleneck." },
+  { "front": "Why dev speed doesn't predict scale", "back": "Bottlenecks are non-linear: shared resources saturate, queueing makes latency explode, contention and hot spots appear only under realistic concurrent load and data volume." }
+] }
+```
+
 ## Key takeaways
 
 - Performance testing asks **"does it hold up under load, and where does it break?"** — by load shape:

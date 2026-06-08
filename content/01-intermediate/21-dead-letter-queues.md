@@ -133,6 +133,14 @@ replay from it.
 }
 ```
 
+## Recap — key terms
+
+Flip each card to check yourself, then move through the deck:
+
+```flashcards
+{ "title": "Dead letter queues — key terms", "cards": [ { "front": "Dead letter queue (DLQ)", "back": "A separate queue where messages go when they can't be processed successfully after a set number of retries (or expire/violate rules), kept intact for inspection and reprocessing." }, { "front": "Poison message", "back": "A message that fails permanently — malformed data, a bug that always throws, a missing referenced record, or schema mismatch — so retrying it never succeeds and it loops forever." }, { "front": "Why retry-forever is dangerous", "back": "Permanent failures never succeed; infinite redelivery wastes resources, floods logs, and can stall every good message behind it (head-of-line blocking), turning one bad message into an outage." }, { "front": "Re-drive / replay", "back": "DLQ messages retain payload and failure context, so after fixing the bug or data you can send them back to the main queue for reprocessing — safe when consumers are idempotent." }, { "front": "DLQ as a signal", "back": "An empty DLQ is healthy; a filling one is an incident indicator (bug, bad deploy, or sick dependency). Alert on DLQ activity and depth." }, { "front": "Transient vs permanent failures", "back": "Retry transient failures (network blips, momentary downstream outage) with backoff; fast-fail permanent failures (validation errors) straight to the DLQ." } ] }
+```
+
 ## Key takeaways
 
 - A **dead letter queue** holds messages that **fail after N retries**, so a **poison message** can't

@@ -71,6 +71,12 @@ almost never need — and a disaster if you put hot data there.
   archived.
 - **Caching** is the hottest tier of all (memory) — covered in its own module.
 
+As data cools, you slide it down the tiers — each step cheaper to store but slower and costlier to read back:
+
+```tradeoff
+{ "title": "Where should this dataset live as it ages?", "axis": { "left": "Hot tier", "right": "Cold tier" }, "steps": [ { "label": "Hot", "detail": "Today's active data in memory/cache + fast SSD/DB. Millisecond access, most expensive per GB. Right for data read constantly." }, { "label": "Warm", "detail": "Recent-but-not-current data on cheaper standard storage. Slightly slower is fine; moderate cost. Good for occasional access." }, { "label": "Cold / archive", "detail": "Rarely-read archives, old logs, compliance data. Dirt cheap to store, but retrieval is slow (minutes to hours) and may charge a per-GB fee." } ] }
+```
+
 ## Common misconception — "storage is cheap, so just keep everything on fast storage"
 
 Cheap-per-GB still adds up at scale, and the *wrong* tier multiplies the bill.
@@ -114,6 +120,14 @@ fees; keep cold data hot and you overpay on storage.
   "answer": 1,
   "explanation": "Archive tiers are cheap and durable to store, but reading back is slow and may incur retrieval fees."
 }
+```
+
+## Recap — key terms
+
+Flip each card to check yourself, then move through the deck:
+
+```flashcards
+{ "title": "Hot, warm & cold data tiering — key terms", "cards": [ { "front": "Data tiering", "back": "Placing each dataset on the cheapest storage tier that still meets its access needs, so cold archives don't sit on the same fast, expensive storage as hot, live data." }, { "front": "Hot data", "back": "Data accessed constantly — today's active data. Lives in memory/cache plus fast SSD/DB. Lowest latency (ms) but most expensive per GB." }, { "front": "Warm data", "back": "Recent-but-not-current data, accessed occasionally. Kept on cheaper standard storage; a bit slower is acceptable for the lower cost." }, { "front": "Cold / archive data", "back": "Rarely-read archives, old logs, compliance data. Very cheap to store but retrieval is slow (minutes to hours) and may carry a per-GB fee." }, { "front": "Lifecycle policy", "back": "A rule that automatically transitions data to colder tiers (and eventually deletes it) as it cools — e.g. warm after 30 days, archive after 1 year, delete after 7." }, { "front": "Retrieval cost/latency trade-off", "back": "Colder tiers trade cheap storage for slow and/or costly reads. Great for data you almost never need; a disaster if hot data is placed there." } ] }
 ```
 
 ## Key takeaways

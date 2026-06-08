@@ -81,6 +81,17 @@ target that matches the **business need**, not "as high as possible":
 }
 ```
 
+Reliability is an economic dial — slide the target up and watch the cost and downtime trade off:
+
+```tradeoff
+{ "title": "How many nines should you target?", "axis": { "left": "Fewer nines (cheaper)", "right": "More nines (costlier)" }, "steps": [
+  { "label": "99% (two nines)", "detail": "~3.65 days/year downtime. Cheap and simple — fine for low-stakes services where occasional outages don't hurt the business." },
+  { "label": "99.9% (three nines)", "detail": "~8.7 hours/year. Needs more redundancy and automation; typical lower bound for cloud SLAs and many user-facing apps." },
+  { "label": "99.99% (four nines)", "detail": "~52 minutes/year. Multi-AZ redundancy, fast automated failover, rigorous testing — justified when downtime is costly, e.g. payments." },
+  { "label": "99.999% (five nines)", "detail": "~5 minutes/year. Multi-region active-active and near-perfect dependencies; extraordinarily hard since every dependency must be near-perfect too." }
+] }
+```
+
 ## In the wild
 
 - **Cloud SLAs** are typically 99.9%–99.99%; read them as *downtime budgets*, and note what's excluded
@@ -129,6 +140,21 @@ SLO with an error budget, and stop there. 100% is a myth, and each nine is expon
   "answer": 1,
   "explanation": "SLA = external promise with consequences; SLO = internal objective you target/alert on, typically stricter than the SLA."
 }
+```
+
+## Recap — key terms
+
+Flip each card to check yourself, then move through the deck:
+
+```flashcards
+{ "title": "Availability & the nines — key terms", "cards": [
+  { "front": "Availability", "back": "The fraction of time a system is working and reachable, usually quoted as a percentage of nines (e.g. 99.9% uptime)." },
+  { "front": "The 'nines' rule of thumb", "back": "Each extra nine is ~10x harder and roughly 10x less downtime: 99.9% ≈ 8.7 h/yr, 99.99% ≈ 52 min/yr, 99.999% ≈ 5 min/yr." },
+  { "front": "Availability vs reliability", "back": "Availability asks 'is it up?'; reliability asks 'does it work correctly and consistently?' A system can be up but returning errors — available yet unreliable." },
+  { "front": "SLA", "back": "Service Level Agreement: a customer-facing promise with consequences (e.g. refunds/credits) if missed, like '99.9% or we credit you.'" },
+  { "front": "SLO vs SLI", "back": "SLO = your internal target, usually stricter than the SLA. SLI = the actual measurement (e.g. % successful requests) you compare against the SLO." },
+  { "front": "Dependencies multiply down", "back": "Serial dependencies' availabilities multiply: three components each at 99.9% combine to ~99.9%³ ≈ 99.7% — worse than any single one." }
+] }
 ```
 
 ## Key takeaways

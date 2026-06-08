@@ -146,6 +146,14 @@ limits, buffer sizes, and database columns must be clear about which they mean.
 }
 ```
 
+## Recap — key terms
+
+Flip each card to check yourself, then move through the deck:
+
+```flashcards
+{ "title": "Binary & data representation — key terms", "cards": [ { "front": "Bit", "back": "The smallest unit of storage: a single on/off value (1 or 0), like a light switch. Everything else is a convention layered on top of bits." }, { "front": "Byte", "back": "A group of 8 bits, giving 256 possible patterns (0-255 unsigned). The basic unit for measuring data sizes." }, { "front": "Why does meaning need an agreement?", "back": "Bits don't know what they mean; the same byte can be a number, a letter, or part of a pixel. Meaning is a convention between whoever wrote and read the data." }, { "front": "ASCII", "back": "An encoding using 7 bits to assign 0-127 to English characters (A=65, a=97, 0=48). One byte per character; a subset of UTF-8." }, { "front": "Unicode vs UTF-8", "back": "Unicode assigns a number (code point) to every character (1M+). UTF-8 encodes those code points into 1-4 bytes and is ASCII-compatible for the first 128." }, { "front": "Integer overflow", "back": "When a value exceeds its type's maximum, the bits roll over to the most-negative (or 0). A signed 32-bit int wraps past 2,147,483,647 to negative." } ] }
+```
+
 ## Key takeaways
 
 - Everything is **bits**; meaning is a **convention** agreed between writer and reader — most bugs

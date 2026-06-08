@@ -146,6 +146,14 @@ and **monitor per-partition** to detect it (averages hide it).
 }
 ```
 
+## Recap — key terms
+
+Flip each card to check yourself, then move through the deck:
+
+```flashcards
+{ "title": "Hot partitions — key terms", "cards": [ { "front": "Hot partition (hotspot)", "back": "A partition receiving disproportionate load relative to others — saturating CPU/IO and becoming a bottleneck and mini-SPOF, even when data is evenly sharded." }, { "front": "Access skew vs data skew", "back": "Data skew is uneven storage per partition; access skew is uneven traffic. Even data distribution doesn't guarantee even access — real-world traffic is power-law/Zipfian." }, { "front": "Celebrity problem", "back": "One wildly popular key (a celebrity user, viral post/product) sends all its traffic to one partition, saturating it regardless of partition count." }, { "front": "Salting / key splitting (write sharding)", "back": "Append a small random or bucketed suffix to spread one hot key across N sub-keys/partitions (post123#0..post123#9); reads scatter-gather to recombine." }, { "front": "Why more partitions doesn't help", "back": "A single hot key still hashes to one partition that absorbs all its traffic. The skew, not the partition count, is the problem — so you fix the key." }, { "front": "Detecting hot partitions", "back": "Monitor per-partition metrics (rate, CPU, latency, throttling), not cluster averages — averages smear one hot partition into many idle ones and hide it." } ] }
+```
+
 ## Key takeaways
 
 - A **hot partition** is **access skew** — a few keys (celebrity/viral/monotonic) take disproportionate

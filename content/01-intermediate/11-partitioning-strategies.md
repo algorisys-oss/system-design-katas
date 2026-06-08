@@ -53,6 +53,20 @@ This is the trade you'll make most:
 }
 ```
 
+Think of partition-key design as a dial between two competing goals — locality and balance:
+
+```tradeoff
+{
+  "title": "Range vs hash: how should you assign rows to partitions?",
+  "axis": { "left": "Range (locality)", "right": "Hash (even load)" },
+  "steps": [
+    { "label": "Pure range", "detail": "Contiguous key ranges per partition. Range scans hit one or few partitions — efficient. But a monotonic key (timestamp, auto-increment) piles all new writes onto the last range — a hotspot." },
+    { "label": "Compound / salted key", "detail": "Hash or bucket by a high-cardinality dimension AND range by time within each bucket. Writes spread across buckets, while 'recent events for device X' stays efficient — both balance and locality." },
+    { "label": "Pure hash", "detail": "partition = hash(key) scatters keys evenly, killing hotspots. But ordering is destroyed, so any range/scan query must scatter-gather across every partition and merge results." }
+  ]
+}
+```
+
 ## Build it up — directory partitioning and a different axis
 
 **Directory (lookup-based) partitioning** keeps an explicit map of key → partition in a lookup
@@ -125,6 +139,21 @@ Pick by your dominant access pattern; real systems often combine them (compound/
   "answer": 1,
   "explanation": "Vertical = by columns (separate concerns/access patterns); horizontal/sharding = by rows (scale writes/storage)."
 }
+```
+
+## Recap — key terms
+
+Flip each card to check yourself, then move through the deck:
+
+```flashcards
+{ "title": "Partitioning strategies — key terms", "cards": [
+  { "front": "Range partitioning", "back": "Assigns contiguous key ranges per partition. Range scans hit one or few partitions (efficient), but monotonic keys pile all new writes onto the last range — a hotspot." },
+  { "front": "Hash partitioning", "back": "partition = hash(key) -> bucket. Scatters keys evenly to kill hotspots, but destroys ordering so range queries must scatter-gather across all partitions." },
+  { "front": "Directory (lookup) partitioning", "back": "An explicit lookup service maps key -> partition. Most flexible (rebalance by editing the map), but the directory is a per-request dependency and potential SPOF/bottleneck." },
+  { "front": "Vertical partitioning", "back": "Splits a table by columns — hot/small columns in one store, large or rarely-read columns in another — to separate concerns by access pattern." },
+  { "front": "Horizontal partitioning (sharding)", "back": "Splits a table by rows, placing different rows on different nodes to scale writes and storage. Orthogonal to vertical partitioning and combinable with it." },
+  { "front": "Compound / salted key", "back": "A key-design move that hashes/buckets by a high-cardinality dimension and ranges by time within each bucket, spreading write load while keeping query locality." }
+] }
 ```
 
 ## Key takeaways

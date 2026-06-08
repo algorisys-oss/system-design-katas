@@ -122,6 +122,21 @@ throughput**, and they often **coexist**.
 }
 ```
 
+## Recap — key terms
+
+Flip each card to check yourself, then move through the deck:
+
+```flashcards
+{ "title": "RabbitMQ vs Kafka — key terms", "cards": [
+  { "front": "RabbitMQ (smart broker)", "back": "A message broker doing rich routing (exchanges, bindings, topics) and pushing to consumers; once a message is acked it is removed. Optimized for flexible task delivery and per-message workflows." },
+  { "front": "Kafka (dumb broker, smart consumer)", "back": "An event-streaming log that appends events to a partitioned, retained store; consumers pull and track their own offsets, and events stick around for replay. Optimized for high-throughput durable streams." },
+  { "front": "Retention / replay", "back": "Kafka keeps events so late consumers, reprocessing, and replay work. RabbitMQ deletes messages on ack, with no built-in replay. Need history or replay points to Kafka." },
+  { "front": "Routing flexibility", "back": "RabbitMQ exchanges (direct, topic, fanout, headers) give sophisticated routing and per-message handling out of the box. Kafka routing is simpler: topic plus partition by key. Complex routing or priorities points to RabbitMQ." },
+  { "front": "Delivery model (push vs pull)", "back": "RabbitMQ pushes messages and the broker tracks delivery. Kafka consumers pull and track their own offset. This affects backpressure and consumer control." },
+  { "front": "They can coexist", "back": "Many systems run both: RabbitMQ (or SQS) for task queues and RPC-ish workflows, Kafka as the event backbone/analytics spine. Don't force one tool into the other's role." }
+] }
+```
+
 ## Key takeaways
 
 - **RabbitMQ** = a **smart message broker** (rich routing, push, consume-and-delete) — for **tasks/

@@ -131,6 +131,21 @@ the property that lets the architecture scale horizontally.
 }
 ```
 
+## Recap — key terms
+
+Flip each card to check yourself, then move through the deck:
+
+```flashcards
+{ "title": "Anatomy of a web request — key terms", "cards": [
+  { "front": "Client–server model", "back": "A client (browser, app, service) makes requests; a server fulfills them over an agreed interface (the API): request → work → response. One server can serve many clients." },
+  { "front": "Request lifecycle (order)", "back": "Resolve (DNS) → Connect (TCP + TLS) → Request → Route (load balancer) → Process (server logic, cache/DB) → Respond (status + headers + body)." },
+  { "front": "Why the first request is costly", "back": "The cold path pays one-time round trips: uncached DNS resolution, the TCP handshake, and the TLS handshake. Later requests reuse connections and cached DNS, so they feel fast." },
+  { "front": "Load balancer", "back": "The public entry point that routes each request to one healthy app server among many — the basis of horizontal scaling." },
+  { "front": "HTTP statelessness", "back": "Each request is self-contained, so app servers are interchangeable. This lets a load balancer send any request to any server and is the structural basis for scaling." },
+  { "front": "Where identity lives", "back": "Not in the server or connection. Identity travels with each request (session cookie or token); shared state lives in a common store (DB/cache) any server can read." }
+] }
+```
+
 ## Key takeaways
 
 - The **client–server model** is request → work → response over an agreed interface (the API).

@@ -139,6 +139,14 @@ why they're used for conflict detection in replicated stores.
 }
 ```
 
+## Recap — key terms
+
+Flip each card to check yourself, then move through the deck:
+
+```flashcards
+{ "title": "Logical clocks & vector clocks — key terms", "cards": [ { "front": "Logical clock", "back": "A counter that orders events by causality rather than wall-clock time, since physical clocks drift and skew across machines and can't be trusted to order distributed events." }, { "front": "Happens-before relationship", "back": "Event X happened-before Y if X could have caused Y — same node in sequence, or a message from X received before Y. Everything else is concurrent (no causal order)." }, { "front": "Lamport clock rules", "back": "One integer per node: increment before each local event; send the counter with messages; on receive set counter to max(local, received) + 1, giving a total order consistent with causality." }, { "front": "Lamport clock's limitation", "back": "X→Y implies LC(X)<LC(Y), but not the reverse: LC(X)<LC(Y) does not mean X happened-before Y. A single counter can't detect whether two events are concurrent." }, { "front": "Vector clock", "back": "One counter per node (a vector). Increment your own slot on a local event; on receive, take element-wise max then increment your own slot. Distinguishes causal from concurrent events." }, { "front": "Concurrent (in vector clocks)", "back": "When neither vector dominates the other (neither is element-wise ≤ the other), the two events are concurrent — a real conflict that must be merged or resolved, not silently ordered." } ] }
+```
+
 ## Key takeaways
 
 - Across nodes, **wall clocks are untrustworthy** (drift/skew); order events by **causality**
