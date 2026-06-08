@@ -11,6 +11,7 @@ const ROOTS = [
   "content/00-foundations",
   "content/01-intermediate",
   "content/02-advanced",
+  "use-cases",
 ];
 
 function field(text, name) {

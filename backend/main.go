@@ -78,11 +78,13 @@ type store struct {
 
 func main() {
 	contentDir := env("CONTENT_DIR", "../content")
-	st, err := loadContent(contentDir)
+	useCasesDir := env("USE_CASES_DIR", "../use-cases")
+	dirs := []string{contentDir, useCasesDir}
+	st, err := loadContent(dirs...)
 	if err != nil {
 		log.Fatalf("load content: %v", err)
 	}
-	log.Printf("loaded %d chapters from %s", len(st.ordered), contentDir)
+	log.Printf("loaded %d chapters from %v", len(st.ordered), dirs)
 
 	h := &holder{st: st}
 
@@ -93,8 +95,8 @@ func main() {
 		if ms <= 0 {
 			ms = 1000
 		}
-		go watch(contentDir, h, time.Duration(ms)*time.Millisecond)
-		log.Printf("watching %s for changes (every %dms)", contentDir, ms)
+		go watch(dirs, h, time.Duration(ms)*time.Millisecond)
+		log.Printf("watching %v for changes (every %dms)", dirs, ms)
 	}
 
 	app := fiber.New(fiber.Config{AppName: "system-design"})
@@ -137,15 +139,15 @@ func main() {
 
 // watch polls the content tree and swaps in a freshly-loaded store whenever the
 // fingerprint (file set + sizes + mtimes) changes.
-func watch(dir string, h *holder, interval time.Duration) {
-	last := fingerprint(dir)
+func watch(dirs []string, h *holder, interval time.Duration) {
+	last := fingerprint(dirs...)
 	for range time.Tick(interval) {
-		fp := fingerprint(dir)
+		fp := fingerprint(dirs...)
 		if fp == last {
 			continue
 		}
 		last = fp
-		st, err := loadContent(dir)
+		st, err := loadContent(dirs...)
 		if err != nil {
 			log.Printf("reload failed: %v", err)
 			continue
@@ -157,24 +159,26 @@ func watch(dir string, h *holder, interval time.Duration) {
 
 // fingerprint is a cheap signature of the markdown tree: it changes whenever any
 // .md file is added, removed, resized, or modified.
-func fingerprint(dir string) string {
+func fingerprint(dirs ...string) string {
 	var b strings.Builder
-	_ = filepath.WalkDir(dir, func(path string, d os.DirEntry, err error) error {
-		if err != nil || d.IsDir() || !strings.HasSuffix(path, ".md") {
+	for _, dir := range dirs {
+		_ = filepath.WalkDir(dir, func(path string, d os.DirEntry, err error) error {
+			if err != nil || d.IsDir() || !strings.HasSuffix(path, ".md") {
+				return nil
+			}
+			info, err := d.Info()
+			if err != nil {
+				return nil
+			}
+			b.WriteString(path)
+			b.WriteByte(':')
+			b.WriteString(strconv.FormatInt(info.Size(), 10))
+			b.WriteByte(':')
+			b.WriteString(strconv.FormatInt(info.ModTime().UnixNano(), 10))
+			b.WriteByte('\n')
 			return nil
-		}
-		info, err := d.Info()
-		if err != nil {
-			return nil
-		}
-		b.WriteString(path)
-		b.WriteByte(':')
-		b.WriteString(strconv.FormatInt(info.Size(), 10))
-		b.WriteByte(':')
-		b.WriteString(strconv.FormatInt(info.ModTime().UnixNano(), 10))
-		b.WriteByte('\n')
-		return nil
-	})
+		})
+	}
 	return b.String()
 }
 
@@ -222,33 +226,35 @@ func (s *store) curriculum() []levelNode {
 
 // --- loading ----------------------------------------------------------------
 
-func loadContent(dir string) (*store, error) {
+func loadContent(dirs ...string) (*store, error) {
 	st := &store{bySlug: map[string]Chapter{}}
-	err := filepath.WalkDir(dir, func(path string, d os.DirEntry, err error) error {
+	for _, dir := range dirs {
+		err := filepath.WalkDir(dir, func(path string, d os.DirEntry, err error) error {
+			if err != nil {
+				return err
+			}
+			if d.IsDir() || !strings.HasSuffix(path, ".md") {
+				return nil
+			}
+			base := strings.ToLower(filepath.Base(path))
+			if base == "readme.md" || base == "catalog.md" {
+				return nil
+			}
+			raw, err := os.ReadFile(path)
+			if err != nil {
+				return err
+			}
+			meta, body, ok := parseFrontmatter(raw)
+			if !ok || meta.Slug == "" {
+				log.Printf("skip %s: missing/invalid frontmatter", path)
+				return nil
+			}
+			st.bySlug[meta.Slug] = Chapter{ChapterMeta: meta, Body: body}
+			return nil
+		})
 		if err != nil {
-			return err
+			return nil, err
 		}
-		if d.IsDir() || !strings.HasSuffix(path, ".md") {
-			return nil
-		}
-		base := strings.ToLower(filepath.Base(path))
-		if base == "readme.md" {
-			return nil
-		}
-		raw, err := os.ReadFile(path)
-		if err != nil {
-			return err
-		}
-		meta, body, ok := parseFrontmatter(raw)
-		if !ok || meta.Slug == "" {
-			log.Printf("skip %s: missing/invalid frontmatter", path)
-			return nil
-		}
-		st.bySlug[meta.Slug] = Chapter{ChapterMeta: meta, Body: body}
-		return nil
-	})
-	if err != nil {
-		return nil, err
 	}
 	for _, ch := range st.bySlug {
 		st.ordered = append(st.ordered, ch)
@@ -263,7 +269,7 @@ func loadContent(dir string) (*store, error) {
 	return st, nil
 }
 
-// levelRank orders levels Foundations → Intermediate → Advanced (not alphabetical).
+// levelRank orders levels Foundations → Intermediate → Advanced → Use Cases (not alphabetical).
 func levelRank(level string) int {
 	switch level {
 	case "foundations":
@@ -272,6 +278,8 @@ func levelRank(level string) int {
 		return 1
 	case "advanced":
 		return 2
+	case "use-cases":
+		return 3
 	default:
 		return 99
 	}

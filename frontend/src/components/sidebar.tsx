@@ -7,6 +7,7 @@ const LEVEL_LABELS: Record<string, string> = {
   foundations: "Foundations",
   intermediate: "Intermediate",
   advanced: "Advanced",
+  "use-cases": "Use Cases",
 };
 
 const MODULE_LABELS: Record<string, string> = {
@@ -35,6 +36,12 @@ const MODULE_LABELS: Record<string, string> = {
   resilience: "Resilience & Failure at Scale",
   "operability-and-patterns": "Operability & Architecture Patterns",
   "advanced-capstones": "Capstones",
+  // Use Cases
+  "core-building-blocks": "Core Building Blocks",
+  "large-scale-systems": "Large-Scale Systems",
+  "real-time-and-data-intensive": "Real-Time & Data-Intensive",
+  "correctness-and-booking": "Correctness & Booking",
+  "ai-systems": "Modern AI Systems",
 };
 
 export function Sidebar({ curriculum }: { curriculum: LevelNode[] }) {

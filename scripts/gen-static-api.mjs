@@ -22,8 +22,9 @@ const CONTENT = resolve(ROOT, "content");
 const OUT = resolve(process.argv[2] ?? resolve(ROOT, "frontend/dist/api"));
 
 const LEVEL_DIRS = ["00-foundations", "01-intermediate", "02-advanced"];
+const USE_CASES_DIR = resolve(ROOT, "use-cases"); // sibling of content/
 function levelRank(level) {
-  return { foundations: 0, intermediate: 1, advanced: 2 }[level] ?? 99;
+  return { foundations: 0, intermediate: 1, advanced: 2, "use-cases": 3 }[level] ?? 99;
 }
 
 // --- minimal frontmatter parser (matches our simple, hand-authored YAML) -----
@@ -85,6 +86,20 @@ for (const dir of LEVEL_DIRS) {
     if (!meta.slug) throw new Error(`${path}: missing slug`);
     chapters.push({ ...meta, body });
   }
+}
+// use-cases/ (sibling of content/) — same frontmatter, level "use-cases"
+try {
+  for (const f of readdirSync(USE_CASES_DIR)) {
+    const lc = f.toLowerCase();
+    if (!f.endsWith(".md") || lc === "readme.md" || lc === "catalog.md") continue;
+    const path = join(USE_CASES_DIR, f);
+    const { fm, body } = parseFrontmatter(readFileSync(path, "utf8"), path);
+    const meta = toMeta(fm);
+    if (!meta.slug) throw new Error(`${path}: missing slug`);
+    chapters.push({ ...meta, body });
+  }
+} catch (e) {
+  if (e.code !== "ENOENT") throw e; // ok if use-cases/ not present yet
 }
 
 // sort: levelRank, then order (matches backend/main.go)
