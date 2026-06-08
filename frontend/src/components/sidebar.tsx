@@ -26,6 +26,15 @@ const MODULE_LABELS: Record<string, string> = {
   observability: "Observability",
   "reliability-and-testing": "Reliability & Testing",
   "intermediate-capstones": "Capstones",
+  // Advanced
+  "correctness-and-consensus": "Distributed Correctness & Consensus",
+  "replication-and-anti-entropy": "Replication & Anti-Entropy",
+  "distributed-transactions": "Distributed Transactions & Eventing",
+  "storage-internals": "Storage Internals & Data Architecture",
+  "global-scale": "Global Scale & Topology",
+  resilience: "Resilience & Failure at Scale",
+  "operability-and-patterns": "Operability & Architecture Patterns",
+  "advanced-capstones": "Capstones",
 };
 
 export function Sidebar({ curriculum }: { curriculum: LevelNode[] }) {
