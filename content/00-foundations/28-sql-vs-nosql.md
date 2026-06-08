@@ -4,55 +4,135 @@ slug: sql-vs-nosql
 level: foundations
 module: database-fundamentals
 order: 28
-reading_time_min: 12
-concepts: []
+reading_time_min: 16
+concepts: [sql, nosql, relational, document, key-value, schema, scaling, joins]
 use_cases: []
-prerequisites: []
-status: draft
+prerequisites: [where-your-data-lives]
+status: published
 ---
 
 # SQL vs NoSQL
 
-> **Status: stub.** Author following the chapter recipe (see meta/style-guide.md).
-> Every chapter ships at least one interactive element (quiz / stepper / tradeoff / compare / match / calc).
-
 ## Hook — a motivating scenario
 
-_TODO: open with a concrete situation the reader cares about._
+Two startups pick databases on day one. One needs financial records with strict consistency and rich
+queries across related tables; the other needs to store huge volumes of flexible event data and scale
+writes massively. Pick the wrong type and the first corrupts money while the second hits a scaling
+wall. "SQL or NoSQL?" is one of the first and most consequential design questions — and the honest
+answer is "it depends," but on *what* is learnable.
 
-## Mental model
+## Mental model — a spreadsheet vs a filing system
 
-_TODO: one strong, memorable analogy._
+- **SQL (relational)** is a set of **structured spreadsheets** (tables) with a fixed schema, where
+  rows in different tables relate via keys, and a powerful query language (SQL) lets you filter, join,
+  and aggregate across them.
+- **NoSQL** is an umbrella for **non-relational** stores that relax the rigid schema and relational
+  model to gain flexibility and scale — documents, key-value pairs, wide-columns, graphs.
 
-## Build it up
+Neither is "newer = better." They make different trade-offs around **schema, querying, consistency,
+and how they scale.**
 
-_TODO: smallest correct version first, then real-world complications._
+```compare
+{
+  "options": [
+    { "label": "SQL (relational)", "points": ["Fixed schema, tables + rows", "Joins & rich queries (SQL)", "Strong consistency, ACID transactions", "Scales up; harder to scale writes horizontally"] },
+    { "label": "NoSQL", "points": ["Flexible/!schema, varied models", "Queries tuned to access patterns", "Often tunable/eventual consistency", "Designed to scale out horizontally"] }
+  ]
+}
+```
+
+## Build it up — the NoSQL families and when each fits
+
+"NoSQL" isn't one thing:
+
+```match
+{
+  "prompt": "Match each NoSQL family to what it's good for.",
+  "pairs": [
+    { "left": "Document (MongoDB)", "right": "Flexible, nested records (e.g. a product catalog)" },
+    { "left": "Key-Value (Redis, DynamoDB)", "right": "Fast lookups by key (sessions, caches)" },
+    { "left": "Wide-Column (Cassandra)", "right": "Huge write volume across many nodes (events, time-series)" },
+    { "left": "Graph (Neo4j)", "right": "Highly connected data + relationship queries (social graph)" }
+  ]
+}
+```
+
+**How to choose** — ask about your data and access patterns:
+- **Relationships & rich, ad-hoc queries / transactions** (orders, payments, anything where
+  correctness across tables matters) → **SQL**.
+- **Flexible or rapidly-changing shape, simple access patterns, massive scale** (event logs,
+  catalogs, huge key-value workloads) → **NoSQL**, chosen by family.
+- **You don't know your query patterns yet** → **SQL is a safe default** — it's flexible to query
+  later, mature, and handles most apps well until you have a concrete reason to specialize.
+
+```reveal
+{
+  "prompt": "Why is SQL often the better *default*, even though NoSQL 'scales better'?",
+  "answer": "Most applications never reach the scale where SQL's horizontal-write limits bite, and modern SQL scales further than people think (replicas, partitioning). Meanwhile SQL gives you ACID transactions, joins, and ad-hoc queries — huge when your access patterns are still evolving. NoSQL trades those for scale and flexibility, but you must model around fixed access patterns up front. Start with SQL unless you have a specific need (scale, data shape) that demands otherwise."
+}
+```
 
 ## In the wild
 
-_TODO: named real systems + concrete numbers._
+- **SQL:** PostgreSQL, MySQL — systems of record, financial/transactional data, anything relational.
+- **NoSQL:** MongoDB (documents), Redis/DynamoDB (key-value), Cassandra (wide-column, write-heavy),
+  Neo4j (graph).
+- **Polyglot persistence:** real systems use *both* — e.g. PostgreSQL for orders, Redis for sessions,
+  Elasticsearch for search, S3 for blobs. Pick per workload (an advanced-course topic).
+- **NewSQL** (e.g. CockroachDB, Spanner) aims for SQL semantics *with* horizontal scale — the line
+  between camps is blurring.
 
-## Common misconception
+## Common misconception — "NoSQL scales and SQL doesn't" / "NoSQL has no schema so it's simpler"
 
-_TODO: name and dismantle the usual wrong mental model._
+Both halves are oversimplified.
+
+```reveal
+{
+  "prompt": "If NoSQL is 'schemaless', where did the schema go — and why can that make things harder, not easier?",
+  "answer": "The schema doesn't vanish; it moves from the database to your application code. The DB will happily store inconsistent shapes, so *your code* must handle every variation, enforce structure, and migrate old documents — bugs the database used to catch are now yours. 'Schemaless' means 'schema-on-read' (you interpret structure when reading) rather than 'schema-on-write' (DB enforces it). Flexibility is real, but so is the responsibility it shifts onto you."
+}
+```
+
+SQL can scale much further than its reputation (replicas, partitioning, NewSQL), and NoSQL's
+"schemaless" just relocates schema responsibility to your application. Choose by **data shape,
+consistency needs, query patterns, and real scale** — not by which sounds more modern.
 
 ## Self-test
 
 ```quiz
 {
-  "question": "TODO replace with a real question.",
-  "options": ["Option A", "Option B", "Option C"],
-  "answer": 0,
-  "explanation": "TODO why."
+  "question": "For a banking system needing transactions across accounts and rich queries, the better default is:",
+  "options": ["A key-value store", "A relational (SQL) database", "A graph database", "A blob store"],
+  "answer": 1,
+  "explanation": "Relational DBs offer ACID transactions and joins/queries across related tables — ideal for financial correctness."
+}
+```
+
+```quiz
+{
+  "question": "Which workload best fits a wide-column store like Cassandra?",
+  "options": [
+    "Complex multi-table joins with strong consistency",
+    "Massive write volume of time-series/event data across many nodes",
+    "A small app with evolving ad-hoc queries",
+    "Highly connected social-graph traversals"
+  ],
+  "answer": 1,
+  "explanation": "Wide-column stores are built for very high write throughput and horizontal scale (e.g. events/time-series)."
 }
 ```
 
 ## Key takeaways
 
-- TODO
-- TODO
-- TODO
+- **SQL** = fixed schema, joins, ad-hoc queries, ACID, strong consistency; **NoSQL** = flexible
+  models built to scale out, tuned to known access patterns.
+- NoSQL is a **family** (document, key-value, wide-column, graph) — pick by data shape and access
+  pattern.
+- **SQL is a strong default** until you have a concrete reason (scale, data shape) to specialize;
+  real systems often use **both** (polyglot persistence).
+- "NoSQL scales / SQL doesn't" and "NoSQL is schemaless = simpler" are **both oversimplified** —
+  schema responsibility just shifts to your app.
 
 ## Up next
 
-_TODO: one-line bridge to the next chapter._
+Whatever the database, you do four basic things with data. Next: **CRUD Operations**.
