@@ -4,55 +4,129 @@ slug: where-your-data-lives
 level: foundations
 module: storage-fundamentals
 order: 14
-reading_time_min: 12
-concepts: []
+reading_time_min: 13
+concepts: [storage, persistence, volatility, blob-storage, durability, tiers]
 use_cases: []
-prerequisites: []
-status: draft
+prerequisites: [memory-hierarchy]
+status: published
 ---
 
 # Where Your Data Lives
 
-> **Status: stub.** Author following the chapter recipe (see meta/style-guide.md).
-> Every chapter ships at least one interactive element (quiz / stepper / tradeoff / compare / match / calc).
-
 ## Hook — a motivating scenario
 
-_TODO: open with a concrete situation the reader cares about._
+Your app saves a user's profile photo and their session token and a log line, all in one request.
+Months later you're asked: "why did the photo survive a server reboot but the session didn't, and why
+did last week's logs cost almost nothing to keep but the database is expensive?" Same request, three
+very different *places* the data went. Knowing where data lives — and why — is the start of every
+storage decision.
 
-## Mental model
+## Mental model — desk, filing cabinet, and off-site warehouse
 
-_TODO: one strong, memorable analogy._
+Reusing the memory hierarchy intuition, every byte your system holds lives in one of a few homes,
+trading speed for persistence and cost:
 
-## Build it up
+```layers
+{
+  "title": "Where data can live (fast/ephemeral on top → cheap/durable below)",
+  "layers": [
+    { "label": "In-memory (RAM / cache)", "detail": "Fastest, but volatile — gone on restart. Sessions, caches, hot computations.", "meta": "ns, ephemeral" },
+    { "label": "Local disk (SSD on the server)", "detail": "Persistent to that machine, fast-ish. But tied to one server's life.", "meta": "µs–ms" },
+    { "label": "Database (managed store)", "detail": "Durable, queryable, backed up. The system of record for structured data.", "meta": "ms" },
+    { "label": "Object/blob storage (S3-like)", "detail": "Cheap, near-infinite, durable storage for files/blobs. Not for low-latency queries.", "meta": "cheap, durable" }
+  ]
+}
+```
 
-_TODO: smallest correct version first, then real-world complications._
+## Build it up — match the data to its home
+
+The three questions that decide where data belongs:
+
+1. **Must it survive a restart/crash?** If no (a cache, a session you can rebuild) → memory is fine.
+   If yes → a durable store (database, object storage).
+2. **Is it structured and queried, or a big opaque blob?** Rows you filter/join → a database. Photos,
+   videos, backups, large files → **object/blob storage** (far cheaper per GB; you store a *URL* to
+   it in the database, not the bytes).
+3. **How hot is it, and how long must it live?** Hot + queried → DB/cache. Cold + rarely read (old
+   logs, archives) → cheap cold storage tiers.
+
+```reveal
+{
+  "prompt": "Why store a profile photo in object storage and keep only its URL in the database, instead of putting the image bytes in a DB column?",
+  "answer": "Databases are optimized for structured, queried data and are expensive per GB; stuffing large binaries in them bloats backups, slows queries, and wastes costly storage. Object storage is built for cheap, durable, large blobs served directly (often via a CDN). So you keep the bytes in object storage and store a small URL/key in the DB — the right tool for each job."
+}
+```
+
+This is also why the photo survived the reboot (durable store) but the session didn't (it was in
+volatile memory) and the logs were cheap (cold object storage), all in your opening scenario.
 
 ## In the wild
 
-_TODO: named real systems + concrete numbers._
+- **Object storage** (Amazon S3, GCS, Azure Blob) is the default home for files, images, backups,
+  and data lakes — cheap, durable (many "nines"), and CDN-friendly.
+- **Databases** are the **system of record** for structured, transactional data.
+- **Caches** (Redis/Memcached) hold hot, rebuildable data in memory — fast but not the source of truth.
+- **Storage tiers**: hot → infrequent-access → archive (e.g. Glacier) trade retrieval speed for cost,
+  matching the hot/warm/cold idea (next chapter).
+- **Ephemeral vs persistent disks** in the cloud: local instance storage vanishes when the VM stops;
+  attached/network volumes persist — a frequent footgun.
 
-## Common misconception
+## Common misconception — "the database is where everything goes"
 
-_TODO: name and dismantle the usual wrong mental model._
+The DB is one home among several, and often the wrong one for big or ephemeral data.
+
+```reveal
+{
+  "prompt": "A team stores user-uploaded videos as base64 strings in their main database. What goes wrong as they grow?",
+  "answer": "The database balloons: backups become huge and slow, every query and replica carries dead weight, costs spike (DB storage is pricey), and serving videos hammers the DB instead of a CDN. Videos are large, opaque, and rarely queried — textbook object-storage data. Putting them in the DB misuses an expensive, query-optimized store for cheap blob storage's job."
+}
+```
+
+A database is for structured data you query and must keep consistent — not a dumping ground for
+large files or for ephemeral state. Pick the home by the data's shape, durability need, and access
+pattern.
 
 ## Self-test
 
 ```quiz
 {
-  "question": "TODO replace with a real question.",
-  "options": ["Option A", "Option B", "Option C"],
-  "answer": 0,
-  "explanation": "TODO why."
+  "question": "Where should large user-uploaded files (images/videos) usually live?",
+  "options": [
+    "As binary columns in the main relational database",
+    "In object/blob storage, with a URL/key kept in the database",
+    "In server RAM",
+    "In the application's source code"
+  ],
+  "answer": 1,
+  "explanation": "Object storage is cheap, durable, and CDN-friendly for blobs; the DB just holds a reference."
+}
+```
+
+```quiz
+{
+  "question": "Data kept only in RAM is best described as:",
+  "options": [
+    "Durable and the system of record",
+    "Fast but volatile — lost on restart",
+    "The cheapest place to store everything long-term",
+    "Automatically backed up"
+  ],
+  "answer": 1,
+  "explanation": "RAM is fast but volatile; it's for caches/ephemeral state, not durable storage."
 }
 ```
 
 ## Key takeaways
 
-- TODO
-- TODO
-- TODO
+- Every byte lives somewhere on a **speed ↔ durability ↔ cost** spectrum: memory → local disk →
+  database → object storage.
+- Decide by three questions: **must it survive?**, **structured rows or big blob?**, **how hot / how
+  long?**
+- **Blobs go in object storage** (cheap, durable, CDN-friendly); the database keeps a **reference**,
+  not the bytes.
+- The **database is the system of record for structured data** — not a home for ephemeral state or
+  large files.
 
 ## Up next
 
-_TODO: one-line bridge to the next chapter._
+We listed memory vs disk repeatedly — let's make that distinction precise. Next: **Memory vs Disk**.
