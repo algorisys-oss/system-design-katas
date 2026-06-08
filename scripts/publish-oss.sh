@@ -71,6 +71,16 @@ while IFS= read -r line || [[ -n "$line" ]]; do
     fi
 done < "$OSSIGNORE_FILE"
 
+# --- Sanitize links to excluded internal files --------------------------------
+
+# The private README/meta keep markdown links to plan.md / CLAUDE.md / HANDOFF.md
+# (useful for contributors there). Those files are excluded from OSS, so convert
+# any such link "[text](…plan.md…)" to plain "text" in the OSS copy — no broken
+# links, and the private repo is untouched.
+info "De-linking references to excluded internal files in markdown"
+find "$WORK_DIR" -name '*.md' -type f -print0 | xargs -0 sed -i -E \
+    's#\[([^]]*)\]\([^)]*(plan\.md|CLAUDE\.md|HANDOFF\.md)[^)]*\)#\1#g'
+
 # --- Safety check: nothing LLM-ish slipped through ----------------------------
 
 info "Scanning for stray internal artifacts in the OSS tree"
