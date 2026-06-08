@@ -7,7 +7,7 @@ order: 28
 reading_time_min: 14
 concepts: [global-load-balancing, geo-dns, anycast, latency-routing, geo-routing, failover]
 use_cases: []
-prerequisites: [load-balancing, content-delivery-networks, dns-and-domain-names]
+prerequisites: [load-balancing, cdn, dns]
 status: published
 ---
 

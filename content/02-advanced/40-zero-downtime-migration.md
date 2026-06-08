@@ -7,7 +7,7 @@ order: 40
 reading_time_min: 16
 concepts: [zero-downtime, expand-contract, dual-writes, backfill, schema-migration, rollback]
 use_cases: []
-prerequisites: [database-schema-design, api-versioning, blast-radius-and-failure-domains]
+prerequisites: [schema-design-and-normalization, api-versioning, blast-radius-and-failure-domains]
 status: published
 ---
 

@@ -25,9 +25,11 @@ write (losing availability) or write it *somewhere else* (a sloppy quorum) and r
 
 Recall the quorum rule: with **N** replicas per key, a write must be acknowledged by **W** of them and
 a read must query **R** of them. If **R + W > N**, the read set and the write set are guaranteed to
-**overlap in at least one node** — so a read always contacts at least one replica that has the latest
-write (and you take the newest version among the responses). Quorums let you **tune consistency vs
-availability/latency per operation** by choosing R and W.
+**overlap in at least one node** — so a read contacts at least one replica that has the latest
+**completed** write (and you take the newest version among the responses). This holds under a **strict
+quorum**; sloppy quorums, concurrent conflicting writes, and partial/failed writes can still surface
+stale or conflicting values (covered below). Quorums let you **tune consistency vs availability/latency
+per operation** by choosing R and W.
 
 ```compare
 {

@@ -7,7 +7,7 @@ order: 36
 reading_time_min: 13
 concepts: [thundering-herd, cache-stampede, jitter, request-coalescing, backoff, synchronized-clients]
 use_cases: []
-prerequisites: [cascading-failure-prevention, caching-patterns-overview, timeouts-and-retries]
+prerequisites: [cascading-failure-prevention, caching-patterns-overview, availability-and-the-nines]
 status: published
 ---
 

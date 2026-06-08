@@ -69,7 +69,8 @@ messaging) — duplicates are expected, de-dup by event ID.
 ## Build it up — why not just 2PC or publish-then-commit?
 
 - **2PC** across DB + broker would give atomicity but **blocks** and couples them (recall 2PC) —
-  brokers like Kafka don't fit XA well, and it's a SPOF. Outbox avoids distributed commit entirely by
+  brokers like Kafka don't fit XA well, and the **2PC coordinator is a SPOF** (unless made highly
+  available). Outbox avoids distributed commit entirely by
   keeping the atomic part **local**.
 - **Publish-then-commit / commit-then-publish** are both broken (the dual-write race above) — there's
   always a failure window between the two systems.

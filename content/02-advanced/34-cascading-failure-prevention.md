@@ -7,7 +7,7 @@ order: 34
 reading_time_min: 16
 concepts: [cascading-failure, circuit-breaker, bulkhead, timeout, retry-storm, load-shedding]
 use_cases: []
-prerequisites: [single-point-of-failure, timeouts-and-retries, backpressure-and-load-shedding]
+prerequisites: [single-point-of-failure, availability-and-the-nines, backpressure-and-load-shedding]
 status: published
 ---
 

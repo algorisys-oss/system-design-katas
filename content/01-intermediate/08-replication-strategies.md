@@ -60,9 +60,11 @@ data concurrently, producing **write conflicts** that must be resolved when thei
 **Leaderless** (Dynamo-style: Cassandra, DynamoDB) drops the leader entirely — **any replica accepts
 reads and writes**, and consistency is tuned with **quorums**: a write goes to W replicas, a read
 queries R replicas, and if **R + W > N** (N = total replicas), reads and writes overlap on at least
-one node, so reads see the latest write. This gives **high availability** and a per-operation
-**consistency/latency dial** (recall CAP's tunable consistency), at the cost of client/coordinator
-logic and techniques like read-repair to reconcile stale replicas (advanced course).
+one node, so reads see the latest **completed** write (under a strict quorum — concurrent writes,
+partial failures, or sloppy quorums can still surface stale/conflicting values). This gives **high
+availability** and a per-operation **consistency/latency dial** (recall CAP's tunable consistency), at
+the cost of client/coordinator logic and techniques like read-repair to reconcile stale replicas
+(advanced course).
 
 ```reveal
 {

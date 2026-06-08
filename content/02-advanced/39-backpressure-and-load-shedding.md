@@ -7,7 +7,7 @@ order: 39
 reading_time_min: 14
 concepts: [backpressure, load-shedding, flow-control, admission-control, bounded-queues, prioritization]
 use_cases: []
-prerequisites: [message-queues, cascading-failure-prevention, rate-limiting-and-throttling]
+prerequisites: [message-queues, cascading-failure-prevention, rate-limiting]
 status: published
 ---
 

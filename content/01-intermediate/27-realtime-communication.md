@@ -63,13 +63,13 @@ on some server. That collides with the **stateless, load-balanced** model you've
 - A server can hold only so many concurrent connections (memory/file descriptors) — scaling means many
   servers, each holding a subset of clients.
 - To deliver a message to a user, you must reach **whichever server holds that user's connection** —
-  so you need a **pub/sub backplane** (e.g. Redis pub/sub or Kafka) that fans a message out to all
+  so you need a **pub/sub backplane** (e.g. Redis Pub/Sub or NATS) that fans a message out to all
   servers, which forward it to their connected clients (recall pub/sub + stateful-vs-stateless).
 
 ```reveal
 {
   "prompt": "In a chat app across 10 WebSocket servers, user A (on server 3) sends a message to user B (on server 7). How does it get there?",
-  "answer": "Server 3 can't directly reach B's socket — B's connection lives on server 7. The standard solution is a pub/sub backplane: server 3 publishes the message (e.g. to a channel/topic for B or for the chat room) to a shared broker like Redis pub/sub or Kafka; all chat servers subscribe, so server 7 receives it and pushes it down B's WebSocket. This decouples 'which server holds which connection' from message delivery — any server can originate a message and the backplane fans it out to the server(s) holding the relevant recipients. It's the same fan-out pattern from pub/sub, applied to route real-time messages across a fleet of stateful connection servers. Without a backplane, you'd be stuck because real-time connections are sticky to one server, unlike stateless HTTP that any server can handle."
+  "answer": "Server 3 can't directly reach B's socket — B's connection lives on server 7. The standard solution is a pub/sub backplane: server 3 publishes the message (e.g. to a channel/topic for B or for the chat room) to a shared broker like Redis Pub/Sub or NATS; all chat servers subscribe, so server 7 receives it and pushes it down B's WebSocket. This decouples 'which server holds which connection' from message delivery — any server can originate a message and the backplane fans it out to the server(s) holding the relevant recipients. It's the same fan-out pattern from pub/sub, applied to route real-time messages across a fleet of stateful connection servers. Without a backplane, you'd be stuck because real-time connections are sticky to one server, unlike stateless HTTP that any server can handle."
 }
 ```
 
@@ -80,7 +80,7 @@ on some server. That collides with the **stateless, load-balanced** model you've
 - **SSE:** live feeds, notifications, dashboards, LLM token streaming, build/log streaming.
 - **Long polling:** legacy/fallback (older Socket.IO transports).
 - **WebRTC:** video/voice calls, screen sharing, P2P data (recall UDP/real-time chapters).
-- All real-time fleets use a **pub/sub backplane** (Redis/Kafka) to route messages across
+- All real-time fleets use a **pub/sub backplane** (Redis Pub/Sub, NATS, or managed realtime infra) to route messages across
   connection-holding servers; sticky sessions or connection-aware routing manage the stateful
   connections.
 
@@ -121,7 +121,7 @@ interaction, long polling as a fallback, WebRTC for P2P media — and remember a
     "It encrypts messages"
   ],
   "answer": 1,
-  "explanation": "Real-time connections are stateful/sticky to a server; a backplane (Redis/Kafka) routes messages across the fleet to the right connection."
+  "explanation": "Real-time connections are stateful/sticky to a server; a backplane (Redis Pub/Sub, NATS, or managed realtime infra) routes messages across the fleet to the right connection."
 }
 ```
 
@@ -131,8 +131,9 @@ interaction, long polling as a fallback, WebRTC for P2P media — and remember a
   (one-way stream), **WebSockets** (full-duplex), **WebRTC** (P2P media).
 - Choose by **directionality/interactivity**: SSE for server→client push, WebSockets for interactive
   two-way, polling as fallback, WebRTC for low-latency P2P media.
-- Real-time connections are **long-lived and stateful** — they need a **pub/sub backplane** (Redis/
-  Kafka) to scale across many connection-holding servers.
+- Real-time connections are **long-lived and stateful** — they need a **pub/sub backplane** (e.g. Redis
+  Pub/Sub, NATS, or managed realtime infra) to scale across many connection-holding servers. (Kafka is a
+  durable event *log*, not ideal for ephemeral per-socket routing — use it for durable pipelines.)
 - WebSockets aren't a universal default — they're heavier; don't use them where SSE/polling suffices.
 
 ## Up next

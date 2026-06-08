@@ -41,10 +41,13 @@ key it holds — reads after a write always see the new value, with no invalidat
 
 ## Build it up — what you gain and what you pay
 
-**Gain — consistency & freshness:** the cache is never stale (for cached keys), so you avoid the
-cache-aside invalidation problem entirely. Reads are both fast *and* correct. It's also more durable
-than write-behind: the write reaches the database **before** the ack (so it's as durable as a normal
-DB write), rather than sitting only in volatile cache awaiting a later flush.
+**Gain — consistency & freshness:** the cache stays **coherent with the DB for every write that goes
+through this path** (for cached keys), so you avoid the cache-aside invalidation problem. Reads are
+fast *and* see those writes. (The "always fresh" guarantee assumes **all** writes go through the
+write-through layer and there's a single cache — out-of-band writes, bypasses, or multiple cache
+replicas can still leave stale entries.) It's also more durable than write-behind: the write reaches
+the database **before** the ack (so it's as durable as a normal DB write), rather than sitting only in
+volatile cache awaiting a later flush.
 
 **Pay — write latency & wasted caching:**
 - Every write does **two synchronous hops** (cache + DB), so writes are **slower** than writing the DB

@@ -7,7 +7,7 @@ order: 31
 reading_time_min: 14
 concepts: [edge-computing, edge-caching, cdn, edge-functions, latency, edge-state]
 use_cases: []
-prerequisites: [content-delivery-networks, global-load-balancing, caching-patterns-overview]
+prerequisites: [cdn, global-load-balancing, caching-patterns-overview]
 status: published
 ---
 

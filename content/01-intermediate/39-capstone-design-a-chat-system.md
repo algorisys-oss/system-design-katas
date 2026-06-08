@@ -79,24 +79,29 @@ solution (recall real-time + pub/sub) is a **pub/sub backplane**:
 
 ```sequence
 {
-  "title": "Delivering a message across connection servers",
-  "actors": ["UserA", "ConnSvr3", "Backplane", "ConnSvr7", "UserB"],
+  "title": "Delivering a message: receive → persist → route (online) / store (offline)",
+  "actors": ["UserA", "ConnSvr3", "MsgSvc", "Backplane", "ConnSvr7", "UserB"],
   "steps": [
     { "from": "UserA", "to": "ConnSvr3", "label": "send message to B (over WebSocket)" },
-    { "from": "ConnSvr3", "to": "Backplane", "label": "persist message + publish to B's channel" },
-    { "from": "Backplane", "to": "ConnSvr7", "label": "deliver: B is connected here" },
-    { "from": "ConnSvr7", "to": "UserB", "label": "push message over B's WebSocket (real-time)" },
-    { "from": "ConnSvr7", "to": "Backplane", "label": "(B offline? → queue for delivery on reconnect)" }
+    { "from": "ConnSvr3", "to": "MsgSvc", "label": "persist message + assign sequence id (durable)" },
+    { "from": "MsgSvc", "to": "Backplane", "label": "B online (per presence)? → publish to B's channel" },
+    { "from": "Backplane", "to": "ConnSvr7", "label": "ConnSvr7 is subscribed for B → deliver" },
+    { "from": "ConnSvr7", "to": "UserB", "label": "push over B's WebSocket (real-time)" },
+    { "from": "MsgSvc", "to": "UserB", "label": "(B offline: no live socket → message stays durable; push notification; B syncs on reconnect)" }
   ]
 }
 ```
 
-A **presence/routing registry** tracks which server holds each user's connection (so the backplane
-knows where to deliver, or that the user is offline).
+A **presence/routing registry** records which user is currently connected to which server (and who's
+offline) — connection servers update it as sockets open/close. The **message/routing service consults
+presence** (or simply publishes to the recipient's channel, which only subscribed servers receive) to
+decide **online fan-out vs the offline path**. Persistence (durable store) and routing (backplane) are
+**separate concerns**: every message is persisted first, then delivered live if the recipient is online,
+or left in the durable store for the recipient to sync on reconnect if not.
 
 ```reveal
 {
-  "prompt": "Why is a pub/sub backplane (e.g. Redis/Kafka) the key to scaling chat across many connection servers, rather than servers talking to each other directly?",
+  "prompt": "Why is a pub/sub backplane (e.g. Redis Pub/Sub, NATS, or managed realtime infra) the key to scaling chat across many connection servers, rather than servers talking to each other directly?",
   "answer": "Because any connection server may need to reach a recipient on any other server, and direct server-to-server messaging would be an N×N mesh that's brittle and doesn't scale (each server must know and connect to every other, handle churn, etc.). A pub/sub backplane decouples this: the sending server just publishes the message to a channel (e.g. per-user or per-conversation), and the server(s) holding the relevant recipients subscribe and receive it, then push it down the right WebSockets. Senders don't need to know which server holds whom — the backplane fans out. This is exactly the pub/sub fan-out pattern applied to routing across a stateful connection fleet (recall real-time communication). It also naturally supports group chat (publish once to a conversation channel; all servers with members in that conversation get it) and lets you add/remove connection servers freely. The backplane turns 'which of 500 servers holds B?' into a publish/subscribe problem instead of a routing mesh."
 }
 ```
@@ -109,7 +114,7 @@ knows where to deliver, or that the user is offline).
   "nodes": [
     { "label": "Clients (WebSocket)", "detail": "Persistent full-duplex connection to a connection server." },
     { "label": "Connection servers", "detail": "Stateful: hold live WebSockets. ~500 of them; behind a connection-aware LB." },
-    { "label": "Pub/sub backplane", "detail": "Routes messages to the server holding each recipient (Redis/Kafka). Fan-out for groups." },
+    { "label": "Pub/sub backplane", "detail": "Routes messages to the server holding each recipient (Redis Pub/Sub / NATS). Fan-out for groups." },
     { "label": "Message service + store", "detail": "Persists every message (sharded by conversation), assigns IDs/ordering." },
     { "label": "Offline queue / push", "detail": "If recipient offline: queue for reconnect + send mobile push notification." }
   ],
