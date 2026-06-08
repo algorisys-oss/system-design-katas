@@ -39,9 +39,9 @@ You don't need exact figures — you need the **shape**: each tier is roughly an
     { "label": "Compress 1 KB", "ns": 2000 },
     { "label": "Read 1 MB from RAM", "ns": 3000 },
     { "label": "SSD random read", "ns": 16000 },
+    { "label": "Read 1 MB from SSD", "ns": 50000 },
     { "label": "Round trip in same datacenter", "ns": 500000 },
-    { "label": "Read 1 MB from SSD", "ns": 1000000 },
-    { "label": "Disk (HDD) seek", "ns": 2000000 },
+    { "label": "Disk (HDD) seek", "ns": 10000000 },
     { "label": "Round trip CA → Netherlands → CA", "ns": 150000000 }
   ]
 }

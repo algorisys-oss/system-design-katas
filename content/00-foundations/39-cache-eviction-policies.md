@@ -29,7 +29,7 @@ thing you reach for every day. Eviction policies are different guesses at "least
 ```compare
 {
   "options": [
-    { "label": "LRU", "points": ["Evict Least Recently Used", "Bets recent use ⇒ future use (locality)", "Great general default", "Used by Redis, OS page caches, CPUs"] },
+    { "label": "LRU", "points": ["Evict Least Recently Used", "Bets recent use ⇒ future use (locality)", "Great general default", "Used by Redis, OS/CPU caches (often approximated)"] },
     { "label": "LFU", "points": ["Evict Least Frequently Used", "Keeps long-term popular items", "Better for stable popularity", "Slower to drop once-popular items"] },
     { "label": "FIFO", "points": ["Evict oldest inserted", "Ignores how often it's used", "Simple but often poor hit rate", "Rarely the best choice"] }
   ]

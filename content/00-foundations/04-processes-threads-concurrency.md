@@ -69,7 +69,7 @@ The two common ways to get concurrency:
   but threads cost memory and **context switches**, so thousands of them get expensive.
 - **Async / non-blocking I/O** — a single thread starts many I/O operations and is notified when each
   completes, never sitting idle. Scales to huge connection counts cheaply (the model behind Node.js,
-  nginx, Go's goroutines).
+  nginx; Go's goroutines achieve similar cheap concurrency atop a multi-threaded scheduler).
 
 ```reveal
 {

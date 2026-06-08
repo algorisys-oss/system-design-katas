@@ -50,6 +50,7 @@ checks the signature — that's how it knows the sender is genuine.
     { "from": "Server", "to": "Client", "label": "ServerHello + certificate (public key)" },
     { "from": "Client", "to": "Client", "label": "verify cert against trusted CAs" },
     { "from": "Client", "to": "Server", "label": "key exchange → shared session secret" },
+    { "from": "Client", "to": "Server", "label": "Finished (encrypted)" },
     { "from": "Server", "to": "Client", "label": "Finished (encrypted)" },
     { "from": "Client", "to": "Server", "label": "encrypted application data (HTTPS)" }
   ]

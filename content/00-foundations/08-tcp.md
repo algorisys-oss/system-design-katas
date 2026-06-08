@@ -39,7 +39,7 @@ and on starting sequence numbers. Step through it:
   "steps": [
     { "from": "Client", "to": "Server", "label": "SYN (let's talk, seq=x)" },
     { "from": "Server", "to": "Client", "label": "SYN-ACK (ok, seq=y, ack=x+1)" },
-    { "from": "Client", "to": "Server", "label": "ACK (great, ack=y+1)" },
+    { "from": "Client", "to": "Server", "label": "ACK (great, seq=x+1, ack=y+1)" },
     { "from": "Client", "to": "Server", "label": "data flows" }
   ]
 }

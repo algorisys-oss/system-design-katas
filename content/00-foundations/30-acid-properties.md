@@ -75,7 +75,8 @@ performance*. Serializable is the strongest (as if fully sequential) but costs t
 - **Relational databases (PostgreSQL, MySQL)** provide ACID transactions — the reason they're the
   default for money, inventory, and anything where partial updates are unacceptable.
 - **Durability** is implemented via a **write-ahead log** flushed on commit (recall memory vs disk).
-- **Default isolation is usually Read Committed**; you raise it (or add locking) where double-booking-
+- **Default isolation varies** (often Read Committed in PostgreSQL/Oracle/SQL Server; **MySQL/InnoDB
+  defaults to Repeatable Read**); you raise it (or add locking) where double-booking-
   style bugs matter — at a throughput cost.
 - **Distributed/NoSQL trade-offs:** spreading data across machines makes full ACID harder, so many
   systems offer weaker/tunable guarantees (the CAP theorem chapter explains why) — ACID vs BASE.

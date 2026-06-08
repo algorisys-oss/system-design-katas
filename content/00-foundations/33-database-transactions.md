@@ -100,7 +100,7 @@ A transaction is atomic, but the default isolation level still allows races unle
 ```reveal
 {
   "prompt": "Both ticket-buying requests run inside transactions, yet both still oversell. How is that possible if transactions are 'safe'?",
-  "answer": "Atomicity (all-or-nothing) is not the same as isolation from concurrent reads. At common isolation levels, both transactions can read '1 left' before either writes, then both write — a lost update / write skew. The transaction boundary alone doesn't serialize that read-then-write. You need stronger isolation (e.g. Serializable), explicit locking (SELECT … FOR UPDATE), or an atomic conditional update. Transactions give you the tools; you must apply the right concurrency control for the conflict."
+  "answer": "Atomicity (all-or-nothing) is not the same as isolation from concurrent reads. At common isolation levels, both transactions can read '1 left' before either writes, then both write — a lost update. The transaction boundary alone doesn't serialize that read-then-write. You need stronger isolation (e.g. Serializable), explicit locking (SELECT … FOR UPDATE), or an atomic conditional update. Transactions give you the tools; you must apply the right concurrency control for the conflict."
 }
 ```
 

@@ -56,7 +56,7 @@ remember **peak ≫ average** — multiply average by a peak factor (often 2–1
 
 ## Build it up — estimating storage and bandwidth
 
-**Storage** = items × size-per-item, then multiply by retention/growth. Keep the powers-of-two units
+**Storage** = items × size-per-item, then multiply by retention/growth. Keep the powers-of-ten units
 handy: 1 KB ≈ 10³, 1 MB ≈ 10⁶, 1 GB ≈ 10⁹, 1 TB ≈ 10¹², 1 PB ≈ 10¹⁵ bytes.
 
 ```calc

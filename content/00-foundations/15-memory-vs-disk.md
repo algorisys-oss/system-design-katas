@@ -27,7 +27,7 @@ is the difference between a cache and a system of record.
 - **Disk (SSD/HDD)** is a **notebook**: slower to write, but the ink stays even after you leave the
   room. The place for anything you must not lose.
 
-The two defining axes: **speed** (memory wins by ~1000×) and **persistence** (disk wins — it
+The two defining axes: **speed** (memory wins by ~1000× vs SSD, far more vs HDD) and **persistence** (disk wins — it
 survives restarts). Almost every storage decision trades along these two.
 
 ```compare

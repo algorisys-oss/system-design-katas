@@ -37,7 +37,7 @@ data on the cheapest tier that still meets its access needs.**
   "layers": [
     { "label": "Hot — accessed constantly", "detail": "Today's active data. Lives in memory/cache + fast SSD/DB. Most expensive, lowest latency.", "meta": "ms, $$$" },
     { "label": "Warm — accessed occasionally", "detail": "Recent-but-not-current data. Cheaper standard storage; fine if slightly slower.", "meta": "ms–s, $$" },
-    { "label": "Cold — rarely accessed", "detail": "Archives, old logs, compliance data. Very cheap; retrieval is slow (seconds–hours).", "meta": "minutes+, $" }
+    { "label": "Cold — rarely accessed", "detail": "Archives, old logs, compliance data. Very cheap; retrieval is slow (minutes to hours; instant-retrieval tiers exist but cost more).", "meta": "minutes–hours, $" }
   ]
 }
 ```

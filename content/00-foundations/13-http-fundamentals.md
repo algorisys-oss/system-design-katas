@@ -49,7 +49,7 @@ them differently:
   "options": [
     { "label": "GET", "points": ["Read a resource", "Safe (no side effects) + cacheable", "No body", "Retried freely"] },
     { "label": "POST", "points": ["Create / submit", "Not safe, not idempotent by default", "Has a body", "Don't blindly retry"] },
-    { "label": "PUT / PATCH", "points": ["Update (replace / modify)", "PUT is idempotent", "Has a body", "Used for edits"] },
+    { "label": "PUT / PATCH", "points": ["Update (replace / modify)", "PUT is idempotent; PATCH may not be", "Has a body", "Used for edits"] },
     { "label": "DELETE", "points": ["Remove a resource", "Idempotent", "Usually no body", "—"] }
   ]
 }

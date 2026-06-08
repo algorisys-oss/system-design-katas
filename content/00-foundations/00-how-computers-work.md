@@ -52,7 +52,7 @@ RAM. Files live here until something needs them.
 design — the **network card**, your city's road to every other city.
 
 Now the complication that matters: these parts differ in speed by *huge* factors. Reading from RAM
-is ~100× faster than reading from an SSD, which is itself far faster than the network. **Almost
+is ~1000× faster than reading from an SSD, which is itself far faster than the network. **Almost
 every performance problem is really a "we made the CPU wait on something slower" problem.**
 
 ```stepper
