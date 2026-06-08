@@ -1,12 +1,13 @@
 # HANDOFF — system-design-katas
 
-> Last updated: 2026-06-08 13:30 · branch: `main` · pushed to `origin` (git@github.com:rajeshpillai/system-design-katas.git, HEAD `d1f2319`)
+> Last updated: 2026-06-08 15:30 · branch: `main` · pushed to `origin` (git@github.com:rajeshpillai/system-design-katas.git, HEAD `3adc4a0`)
 
 ## Current goal
-Build a public, highly-interactive **system design course**. **All three phases are DONE** —
-Foundations (52), Intermediate (40), Advanced (50) = **142 chapters**, authored, validated, published,
-pushed. Phase 2 has been accuracy-reviewed + fixed. Remaining optional work: **accuracy-review Phase 3
-(Advanced)**, deploy, UX extras.
+Build a public, highly-interactive **system design course**. **All content is DONE** — Foundations
+(52), Intermediate (40), Advanced (50) = **142 chapters**, plus **23 "Design X" use-case
+walkthroughs** (`use-cases/`, a 4th "Use Cases" section). Everything authored, validated,
+accuracy-reviewed, and pushed. Remaining optional work: **deploy**, and a public OSS mirror (see
+`scripts/publish-oss.sh` — LLM-free clean copy to github.com/algorisys-oss/system-design-katas).
 
 ## Status / where we stopped
 - **Foundations (52):** complete, accuracy-reviewed, UX-polished, pushed.
@@ -15,10 +16,16 @@ pushed. Phase 2 has been accuracy-reviewed + fixed. Remaining optional work: **a
 - **Advanced (50):** complete + **accuracy-reviewed** (8 parallel agents; all ~100 quiz answers + calc
   math verified correct; minor LOW/MEDIUM wording fixes applied & pushed). 8 modules
   (`content/02-advanced/`), all 50 validate, build clean.
-- **Sidebar/home:** levels are now **collapsible** (caret + per-level progress; active level
-  auto-expands); level order fixed to **Foundations → Intermediate → Advanced** via `levelRank` in
-  `backend/main.go` (was alphabetical — fix also corrects prev/next nav).
-- No work mid-edit. `.claude/` (handoff skill) + `HANDOFF.md` remain untracked intentionally.
+- **Use Cases (23):** standalone "Design X" walkthroughs in `use-cases/` (rate limiter → AI-era LLM
+  serving/RAG/recsys/feature-store), authored via workflow + 5-agent accuracy review (all quiz/calc
+  verified; minor fixes applied). Surfaced as a 4th **Use Cases** section.
+- **App integration:** `backend/main.go` loads + watches `content/` AND `use-cases/`; `levelRank` adds
+  `use-cases` (rank 3). `scripts/gen-static-api.mjs` + `scripts/check-prereqs.mjs` include `use-cases/`.
+  Frontend `LEVEL_LABELS`/`MODULE_LABELS` (sidebar + home) updated. Interaction catalog now includes
+  `tradeoff` + `flashcards` (seeded across all chapters).
+- **Sidebar/home:** levels are **collapsible** (caret + per-level progress; active auto-expands);
+  order **Foundations → Intermediate → Advanced → Use Cases** via `levelRank`.
+- No work mid-edit. `.claude/` + `HANDOFF.md` are tracked in git.
 
 ## In progress (resume here)
 - **Task:** Nothing mid-edit. The whole curriculum is **authored AND accuracy-reviewed** across all

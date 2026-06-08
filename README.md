@@ -16,15 +16,18 @@ conventions.
 | `content/00-foundations/`  | 52 | computing/networking/storage fundamentals, APIs, databases, caching, foundations of system design |
 | `content/01-intermediate/` | 40 | architecture & services, replication & partitioning, caching patterns, messaging & streaming, observability, reliability & testing, capstones |
 | `content/02-advanced/`     | 50 | correctness & consensus, replication & anti-entropy, distributed transactions, storage internals, global scale, resilience, operability & patterns, capstones |
+| `use-cases/`               | 23 | end-to-end **"Design X"** walkthroughs: rate limiter, Uber, YouTube, Dropbox, web crawler, e-commerce flash-sale, Google Docs, ad aggregator, ticketing, **+ AI-era** (LLM serving, RAG/vector DB, recommendation, feature store) |
 
 Each level ends with end-to-end **capstones** (URL shortener; news feed, chat; distributed KV
-store, payment system). Every chapter ships ≥1 interactive element built from the catalog below.
+store, payment system), and the **Use Cases** section adds 23 standalone interview-style "Design X"
+walkthroughs that compose the concepts (see [use-cases/catalog.md](use-cases/catalog.md)). Every
+chapter ships ≥1 interactive element built from the catalog below.
 
 ## Layout
 
 ```
 content/{00-foundations,01-intermediate,02-advanced}/   # lowercase-hyphenated, NN-ordered Markdown
-use-cases/                # use-case intake + end-to-end walkthroughs (pending)
+use-cases/                # 23 "Design X" walkthroughs (loaded as a 4th "Use Cases" section) + catalog.md
 meta/                     # style-guide.md (incl. interactive directive spec), concept-map, glossary
 assets/diagrams/          # diagram sources/exports
 backend/                  # Go + Fiber content API (no DB)
@@ -110,8 +113,9 @@ Then in GitHub: **Settings → Pages → Source = branch `gh-pages`, folder `/` 
 
 ## Status
 
-Content-complete: all **142 chapters** (Foundations 52 + Intermediate 40 + Advanced 50) authored,
-validated, and accuracy-reviewed. Frontend (collapsible level/module sidebar, progress, search) and
-Go/Fiber content API are working. No database — reader progress is client-side (Zustand +
-localStorage). Pending/optional: deployment, the use-case-driven walkthroughs, and additional
-specced interaction types (`tradeoff`, `flashcards`).
+Content-complete: all **142 chapters** (Foundations 52 + Intermediate 40 + Advanced 50) plus **23
+"Design X" use-case walkthroughs** — all authored, validated, and accuracy-reviewed. The full
+interaction catalog (incl. `tradeoff`, `flashcards`) is built and used throughout. Frontend
+(collapsible level/module sidebar showing Foundations → Intermediate → Advanced → Use Cases,
+progress, search) and Go/Fiber content API (serving `content/` + `use-cases/`) are working. No
+database — reader progress is client-side (Zustand + localStorage). Pending/optional: deployment.
