@@ -7,15 +7,29 @@ reader progress lives in the browser.
 See [plan.md](plan.md) for the curriculum strategy and [CLAUDE.md](CLAUDE.md) for working
 conventions.
 
+## Curriculum
+
+**142 chapters across three levels** — all authored, accuracy-reviewed, and published:
+
+| Level | Chapters | Modules |
+|-------|----------|---------|
+| `content/00-foundations/`  | 52 | computing/networking/storage fundamentals, APIs, databases, caching, foundations of system design |
+| `content/01-intermediate/` | 40 | architecture & services, replication & partitioning, caching patterns, messaging & streaming, observability, reliability & testing, capstones |
+| `content/02-advanced/`     | 50 | correctness & consensus, replication & anti-entropy, distributed transactions, storage internals, global scale, resilience, operability & patterns, capstones |
+
+Each level ends with end-to-end **capstones** (URL shortener; news feed, chat; distributed KV
+store, payment system). Every chapter ships ≥1 interactive element built from the catalog below.
+
 ## Layout
 
 ```
-content/00-foundations/   # 52 chapters (lowercase-hyphenated, NN-ordered Markdown)
+content/{00-foundations,01-intermediate,02-advanced}/   # lowercase-hyphenated, NN-ordered Markdown
 use-cases/                # use-case intake + end-to-end walkthroughs (pending)
 meta/                     # style-guide.md (incl. interactive directive spec), concept-map, glossary
 assets/diagrams/          # diagram sources/exports
 backend/                  # Go + Fiber content API (no DB)
 frontend/                 # React + React Router 7 + Zustand + zen-ui
+scripts/                  # validate-chapter.mjs, check-prereqs.mjs
 ```
 
 ## Run it
@@ -29,7 +43,8 @@ go run .           # listens on :8080; auto-reloads content on change
 ```
 
 The backend watches `content/` and hot-reloads on any `.md` change (no restart needed). Disable
-with `SD_WATCH=0`; tune the poll interval with `SD_WATCH_MS` (default 1000).
+with `SD_WATCH=0`; tune the poll interval with `SD_WATCH_MS` (default 1000). Levels are ordered
+Foundations → Intermediate → Advanced (a `levelRank`, not alphabetical).
 
 **Frontend** (Vite dev server, proxies `/api` → :8080):
 
@@ -48,14 +63,33 @@ bun run dev        # http://localhost:5173
 >
 > Note: if port 5173 is taken, set a free one — `bun run dev --port 5180 --strictPort`.
 
+## Interactivity
+
+Authors compose interactives/diagrams inline as fenced JSON blocks (no per-chapter code). Built-in
+catalog:
+
+- **Interactions** (`frontend/src/interactions/`): `quiz`, `reveal`, `stepper`, `match`, `compare`, `calc`
+- **Diagrams** (`frontend/src/diagrams/`, all custom themed SVG — no Mermaid/external libs):
+  `layers`, `ladder`, `flow`, `sequence`, `ring`
+
 ## Authoring
 
-Add a chapter as a Markdown file under `content/00-foundations/` with the frontmatter and recipe
-in [meta/style-guide.md](meta/style-guide.md). Add interactivity inline with fenced blocks
-(```` ```quiz ````, ```` ```reveal ````, ```` ```stepper ````). The fully-authored sample is
+Add a chapter as a Markdown file under the appropriate `content/<level>/` folder with the
+frontmatter and recipe in [meta/style-guide.md](meta/style-guide.md). Add interactivity inline with
+fenced blocks. The fully-authored reference chapter is
 [content/00-foundations/00-how-computers-work.md](content/00-foundations/00-how-computers-work.md).
+
+Validate before publishing:
+
+```bash
+node scripts/validate-chapter.mjs content/02-advanced/00-logical-clocks-and-vector-clocks.md
+node scripts/check-prereqs.mjs       # repo-wide: every prerequisite slug resolves
+```
 
 ## Status
 
-Prototype scaffold: backend + frontend + interaction catalog (quiz / reveal / stepper) + one
-fully-authored interactive chapter. The other 51 chapters are stubs to be authored.
+Content-complete: all **142 chapters** (Foundations 52 + Intermediate 40 + Advanced 50) authored,
+validated, and accuracy-reviewed. Frontend (collapsible level/module sidebar, progress, search) and
+Go/Fiber content API are working. No database — reader progress is client-side (Zustand +
+localStorage). Pending/optional: deployment, the use-case-driven walkthroughs, and additional
+specced interaction types (`tradeoff`, `flashcards`).
