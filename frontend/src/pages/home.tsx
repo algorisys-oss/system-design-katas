@@ -9,6 +9,12 @@ import {
 import type { LevelNode } from "../api/types";
 import { useAppStore } from "../store/use-app-store";
 
+const LEVEL_LABELS: Record<string, string> = {
+  foundations: "Foundations",
+  intermediate: "Intermediate",
+  advanced: "Advanced",
+};
+
 const MODULE_LABELS: Record<string, string> = {
   "computing-fundamentals": "Computing Fundamentals",
   "networking-fundamentals": "Networking Fundamentals",
@@ -17,6 +23,13 @@ const MODULE_LABELS: Record<string, string> = {
   "database-fundamentals": "Database Fundamentals",
   "caching-fundamentals": "Caching Fundamentals",
   "foundations-of-system-design": "Foundations of System Design",
+  "architecture-and-services": "Architecture & Services",
+  "replication-and-partitioning": "Replication & Partitioning",
+  "caching-patterns": "Caching Patterns",
+  "messaging-and-streaming": "Messaging & Streaming",
+  observability: "Observability",
+  "reliability-and-testing": "Reliability & Testing",
+  "intermediate-capstones": "Capstones",
 };
 
 export function Home({ curriculum }: { curriculum: LevelNode[] }) {
@@ -27,18 +40,16 @@ export function Home({ curriculum }: { curriculum: LevelNode[] }) {
   const done = flat.filter((c) => completed[c.slug]).length;
   const pct = total ? Math.round((done / total) * 100) : 0;
 
-  // Continue where you left off: first incomplete chapter, else the first.
   const nextUp = flat.find((c) => !completed[c.slug]) ?? flat[0];
   const started = done > 0;
 
   return (
     <div className="content">
-      <h1>System Design — Foundations</h1>
+      <h1>System Design</h1>
       <p>
-        A breadth-first, highly interactive path through the building blocks of
-        system design — <strong>{total} chapters</strong> across compute,
-        networking, storage, APIs, databases, caching, and design thinking. Every
-        chapter ends with something to <em>do</em>, not just read.
+        A breadth-first, highly interactive path through system design — from the
+        building blocks up to distributed patterns. <strong>{total} chapters</strong>,
+        each ending with something to <em>do</em>, not just read.
       </p>
 
       {nextUp && (
@@ -59,31 +70,43 @@ export function Home({ curriculum }: { curriculum: LevelNode[] }) {
         </div>
       )}
 
-      <div className="home-modules">
-        {curriculum.flatMap((lvl) =>
-          lvl.modules.map((mod) => {
-            const mDone = mod.chapters.filter((c) => completed[c.slug]).length;
-            const first = mod.chapters[0];
-            return (
-              <Card key={mod.module} className="home-module-card">
-                <CardHeader>
-                  <CardTitle>{MODULE_LABELS[mod.module] ?? mod.module}</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <div className="home-module-meta">
-                    {mDone}/{mod.chapters.length} chapters
-                  </div>
-                  {first && (
-                    <Link to={`/learn/${first.slug}`} className="home-module-link">
-                      Open module →
-                    </Link>
-                  )}
-                </CardContent>
-              </Card>
-            );
-          }),
-        )}
-      </div>
+      {curriculum.map((level) => {
+        const lvlChapters = level.modules.flatMap((m) => m.chapters);
+        const lvlDone = lvlChapters.filter((c) => completed[c.slug]).length;
+        return (
+          <section key={level.level} className="home-level">
+            <h2 className="home-level-title">
+              {LEVEL_LABELS[level.level] ?? level.level}
+              <span className="home-level-count">
+                {lvlDone}/{lvlChapters.length}
+              </span>
+            </h2>
+            <div className="home-modules">
+              {level.modules.map((mod) => {
+                const mDone = mod.chapters.filter((c) => completed[c.slug]).length;
+                const first = mod.chapters[0];
+                return (
+                  <Card key={mod.module} className="home-module-card">
+                    <CardHeader>
+                      <CardTitle>{MODULE_LABELS[mod.module] ?? mod.module}</CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                      <div className="home-module-meta">
+                        {mDone}/{mod.chapters.length} chapters
+                      </div>
+                      {first && (
+                        <Link to={`/learn/${first.slug}`} className="home-module-link">
+                          Open module →
+                        </Link>
+                      )}
+                    </CardContent>
+                  </Card>
+                );
+              })}
+            </div>
+          </section>
+        );
+      })}
     </div>
   );
 }

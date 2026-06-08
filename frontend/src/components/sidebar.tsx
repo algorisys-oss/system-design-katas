@@ -3,7 +3,14 @@ import { NavLink, useLocation } from "react-router";
 import type { LevelNode } from "../api/types";
 import { useAppStore } from "../store/use-app-store";
 
+const LEVEL_LABELS: Record<string, string> = {
+  foundations: "Foundations",
+  intermediate: "Intermediate",
+  advanced: "Advanced",
+};
+
 const MODULE_LABELS: Record<string, string> = {
+  // Foundations
   "computing-fundamentals": "Computing Fundamentals",
   "networking-fundamentals": "Networking Fundamentals",
   "storage-fundamentals": "Storage Fundamentals",
@@ -11,6 +18,14 @@ const MODULE_LABELS: Record<string, string> = {
   "database-fundamentals": "Database Fundamentals",
   "caching-fundamentals": "Caching Fundamentals",
   "foundations-of-system-design": "Foundations of System Design",
+  // Intermediate
+  "architecture-and-services": "Architecture & Services",
+  "replication-and-partitioning": "Replication & Partitioning",
+  "caching-patterns": "Caching Patterns",
+  "messaging-and-streaming": "Messaging & Streaming",
+  observability: "Observability",
+  "reliability-and-testing": "Reliability & Testing",
+  "intermediate-capstones": "Capstones",
 };
 
 export function Sidebar({ curriculum }: { curriculum: LevelNode[] }) {
@@ -22,17 +37,15 @@ export function Sidebar({ curriculum }: { curriculum: LevelNode[] }) {
     : "";
   const [query, setQuery] = useState("");
 
-  const modules = useMemo(
+  const allModules = useMemo(
     () => curriculum.flatMap((lvl) => lvl.modules),
     [curriculum],
   );
   const activeModule = useMemo(
-    () => modules.find((m) => m.chapters.some((c) => c.slug === activeSlug))?.module,
-    [modules, activeSlug],
+    () => allModules.find((m) => m.chapters.some((c) => c.slug === activeSlug))?.module,
+    [allModules, activeSlug],
   );
 
-  // A module is open if: searching (always show matches), it's the active
-  // module, or the user explicitly opened it.
   const [opened, setOpened] = useState<Record<string, boolean>>({});
   const searching = query.trim().length > 0;
   const q = query.trim().toLowerCase();
@@ -42,8 +55,6 @@ export function Sidebar({ curriculum }: { curriculum: LevelNode[] }) {
     if (mod in opened) return opened[mod];
     return mod === activeModule;
   }
-
-  // Auto-close the sidebar after navigating on narrow screens (overlay mode).
   function onNavigate() {
     if (window.matchMedia("(max-width: 900px)").matches) toggleSidebar();
   }
@@ -51,7 +62,7 @@ export function Sidebar({ curriculum }: { curriculum: LevelNode[] }) {
   return (
     <nav className="sidebar">
       <h2>
-        <NavLink to="/" onClick={onNavigate}>System Design — Foundations</NavLink>
+        <NavLink to="/" onClick={onNavigate}>System Design</NavLink>
       </h2>
 
       <input
@@ -63,38 +74,52 @@ export function Sidebar({ curriculum }: { curriculum: LevelNode[] }) {
         aria-label="Search chapters"
       />
 
-      {modules.map((mod) => {
-        const chapters = q
-          ? mod.chapters.filter((c) => c.title.toLowerCase().includes(q))
-          : mod.chapters;
-        if (q && chapters.length === 0) return null;
-        const open = isOpen(mod.module);
-        const doneCount = mod.chapters.filter((c) => completed[c.slug]).length;
+      {curriculum.map((level) => {
+        // Hide a level entirely if a search matches none of its chapters.
+        const levelHasMatch =
+          !q ||
+          level.modules.some((m) =>
+            m.chapters.some((c) => c.title.toLowerCase().includes(q)),
+          );
+        if (!levelHasMatch) return null;
         return (
-          <div key={mod.module} className="sidebar-module">
-            <button
-              className={`module-title${mod.module === activeModule ? " active" : ""}`}
-              onClick={() => setOpened((o) => ({ ...o, [mod.module]: !open }))}
-              aria-expanded={open}
-            >
-              <span className="caret">{open ? "▾" : "▸"}</span>
-              <span className="label">{MODULE_LABELS[mod.module] ?? mod.module}</span>
-              <span className="count">{doneCount}/{mod.chapters.length}</span>
-            </button>
-            {open &&
-              chapters.map((ch) => (
-                <NavLink
-                  key={ch.slug}
-                  to={`/learn/${ch.slug}`}
-                  onClick={onNavigate}
-                  className={({ isActive }) =>
-                    `chapter-link${isActive ? " active" : ""}`
-                  }
-                >
-                  <span className="done">{completed[ch.slug] ? "✓" : "•"}</span>
-                  <span>{ch.title}</span>
-                </NavLink>
-              ))}
+          <div key={level.level} className="sidebar-level">
+            <div className="level-title">{LEVEL_LABELS[level.level] ?? level.level}</div>
+            {level.modules.map((mod) => {
+              const chapters = q
+                ? mod.chapters.filter((c) => c.title.toLowerCase().includes(q))
+                : mod.chapters;
+              if (q && chapters.length === 0) return null;
+              const open = isOpen(mod.module);
+              const doneCount = mod.chapters.filter((c) => completed[c.slug]).length;
+              return (
+                <div key={mod.module} className="sidebar-module">
+                  <button
+                    className={`module-title${mod.module === activeModule ? " active" : ""}`}
+                    onClick={() => setOpened((o) => ({ ...o, [mod.module]: !open }))}
+                    aria-expanded={open}
+                  >
+                    <span className="caret">{open ? "▾" : "▸"}</span>
+                    <span className="label">{MODULE_LABELS[mod.module] ?? mod.module}</span>
+                    <span className="count">{doneCount}/{mod.chapters.length}</span>
+                  </button>
+                  {open &&
+                    chapters.map((ch) => (
+                      <NavLink
+                        key={ch.slug}
+                        to={`/learn/${ch.slug}`}
+                        onClick={onNavigate}
+                        className={({ isActive }) =>
+                          `chapter-link${isActive ? " active" : ""}`
+                        }
+                      >
+                        <span className="done">{completed[ch.slug] ? "✓" : "•"}</span>
+                        <span>{ch.title}</span>
+                      </NavLink>
+                    ))}
+                </div>
+              );
+            })}
           </div>
         );
       })}

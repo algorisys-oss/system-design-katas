@@ -624,3 +624,33 @@ button.module-title .count {
 .home-module-link {
   font-size: 0.85rem;
 }
+
+/* Level grouping (sidebar + home) */
+.sidebar-level + .sidebar-level {
+  margin-top: 1.25rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--zen-color-border);
+}
+.level-title {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--zen-color-primary);
+  font-weight: 700;
+  padding: 0.2rem 0.3rem;
+  opacity: 0.9;
+}
+.home-level {
+  margin-top: 2.5rem;
+}
+.home-level-title {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+}
+.home-level-count {
+  font-size: 0.8rem;
+  color: var(--zen-color-muted-fg);
+  letter-spacing: 0;
+  -webkit-text-fill-color: var(--zen-color-muted-fg);
+}
