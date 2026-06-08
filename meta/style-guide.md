@@ -83,16 +83,21 @@ component. Authors never write React — they compose interactions from content.
 }
 ```
 
-### `tradeoff` — slider with a live readout
+### `tradeoff` — slide along a trade-off axis, see the consequence
 ```` ```tradeoff ````
 ```json
 {
-  "label": "Cache size (% of working set)",
-  "min": 0, "max": 100, "step": 5, "default": 40, "unit": "%",
-  "readout": "hit-rate",
-  "note": "More cache → higher hit rate, with diminishing returns."
+  "title": "Where do you sit on the consistency ↔ availability axis?",
+  "axis": { "left": "Consistency", "right": "Availability" },
+  "steps": [
+    { "label": "Linearizable (CP)", "detail": "Every read sees the latest write; under partition, the minority side rejects requests. Costliest, simplest to reason about." },
+    { "label": "Bounded staleness", "detail": "Reads lag by at most X — a tunable middle ground." },
+    { "label": "Causal + session", "detail": "Cause→effect preserved per user; stays available. The pragmatic sweet spot." },
+    { "label": "Eventual (AP)", "detail": "Always writable; replicas converge later. Fastest/most available, weakest guarantees." }
+  ]
 }
 ```
+Poles (`axis`) are optional; `steps` are ordered positions, each shown with its `detail` when selected.
 
 ### `compare` — side-by-side option tabs
 ```` ```compare ````
@@ -131,8 +136,23 @@ component. Authors never write React — they compose interactions from content.
 }
 ```
 
-> Implemented: `quiz`, `reveal`, `stepper`, `match`, `compare` (`frontend/src/interactions/`).
-> Specced but not yet built: `tradeoff`, `calc`, `flashcards` — wire them as chapters need them.
+### `flashcards` — flip-and-navigate recall deck
+```` ```flashcards ````
+```json
+{
+  "title": "Caching — key terms",
+  "cards": [
+    { "front": "Cache hit ratio", "back": "Fraction of reads served from cache; the lever that decides if a cache helps." },
+    { "front": "TTL", "back": "Time-to-live: how long a cached entry stays valid before expiry." },
+    { "front": "Cache stampede", "back": "Many concurrent misses recompute the same key at once when it expires." }
+  ]
+}
+```
+Click a card (or it's keyboard-activatable) to flip front↔back; Prev/Next move through the deck.
+
+> Implemented: `quiz`, `reveal`, `stepper`, `match`, `compare`, `calc`, `tradeoff`, `flashcards`
+> (`frontend/src/interactions/`). The validator (`scripts/validate-chapter.mjs`) auto-detects the
+> registry, so a registered block validates; an unregistered one is flagged.
 
 ## Diagrams
 
