@@ -4,55 +4,131 @@ slug: crud-operations
 level: foundations
 module: database-fundamentals
 order: 29
-reading_time_min: 12
-concepts: []
+reading_time_min: 11
+concepts: [crud, create, read, update, delete, sql, soft-delete]
 use_cases: []
-prerequisites: []
-status: draft
+prerequisites: [sql-vs-nosql, rest-api-fundamentals]
+status: published
 ---
 
 # CRUD Operations
 
-> **Status: stub.** Author following the chapter recipe (see meta/style-guide.md).
-> Every chapter ships at least one interactive element (quiz / stepper / tradeoff / compare / match / calc).
-
 ## Hook — a motivating scenario
 
-_TODO: open with a concrete situation the reader cares about._
+Almost every feature you'll build — a profile page, a shopping cart, a comment thread — boils down to
+the same four actions on data: make it, read it, change it, remove it. Master these four and the
+shape of most of an app's data layer is suddenly obvious. They even map cleanly onto the SQL and REST
+you've already seen.
 
-## Mental model
+## Mental model — the four verbs of data
 
-_TODO: one strong, memorable analogy._
+**CRUD** = **Create, Read, Update, Delete** — the complete lifecycle of a record. Everything an app
+does to stored data is one of these (or a combination). The same four show up in three places you
+know, which is why the mental model transfers everywhere:
 
-## Build it up
+```match
+{
+  "prompt": "Match each CRUD operation to its SQL statement and REST method.",
+  "pairs": [
+    { "left": "Create", "right": "INSERT  ·  POST /items" },
+    { "left": "Read", "right": "SELECT  ·  GET /items/7" },
+    { "left": "Update", "right": "UPDATE  ·  PUT/PATCH /items/7" },
+    { "left": "Delete", "right": "DELETE  ·  DELETE /items/7" }
+  ]
+}
+```
 
-_TODO: smallest correct version first, then real-world complications._
+## Build it up — what each operation really involves
+
+- **Create** — add a new record (`INSERT`). The DB usually assigns a primary key (an ID); creation is
+  *not* idempotent by default (recall: two POSTs = two records).
+- **Read** — fetch records (`SELECT`), the most frequent operation by far. Reads are where filtering,
+  pagination, and indexing (next chapters) matter most.
+- **Update** — modify existing data (`UPDATE … WHERE`). Two flavors map to REST: **PUT** replaces the
+  whole record (idempotent), **PATCH** changes some fields.
+- **Delete** — remove a record (`DELETE … WHERE`). Idempotent (already-gone stays gone) — but "really
+  delete?" is a design question (below).
+
+```reveal
+{
+  "prompt": "What's the danger of an UPDATE or DELETE statement without a WHERE clause?",
+  "answer": "It applies to *every row* in the table. `DELETE FROM users;` wipes all users; `UPDATE accounts SET balance = 0;` zeroes everyone. The WHERE clause scopes the operation to specific rows — forgetting it is a classic catastrophic mistake. (This is why people test with SELECT first, use transactions, and keep backups.)"
+}
+```
+
+## Build it up — soft delete vs hard delete
+
+"Delete" is rarely as simple as it sounds. **Hard delete** truly removes the row. **Soft delete**
+keeps the row but marks it (`deleted_at` timestamp / `is_deleted` flag) and filters it out of normal
+queries — so data can be recovered, audited, or kept for referential integrity.
+
+```reveal
+{
+  "prompt": "Why do many systems 'soft delete' (flag as deleted) instead of actually removing rows?",
+  "answer": "Recoverability (undo, 'restore from trash'), audit/compliance (you must prove what existed), and integrity (other records may reference it — hard-deleting could orphan them or break history like past orders pointing to a now-deleted product). The cost is that every query must remember to exclude soft-deleted rows, and the table keeps growing. It's a deliberate trade: safety/auditability vs simplicity and storage."
+}
+```
 
 ## In the wild
 
-_TODO: named real systems + concrete numbers._
+- **CRUD is the backbone of admin panels, forms, and most REST resources** — frameworks scaffold it
+  automatically.
+- **Reads dominate:** most systems are read-heavy, which is why caching and indexing (coming up) focus
+  on reads.
+- **Soft deletes** are common in business systems for audit/recovery; **hard deletes** matter for
+  privacy/compliance (e.g. "right to be forgotten" may *require* truly removing data).
+- **Bulk operations** (batch insert/update) are far more efficient than row-by-row — a frequent
+  performance fix.
 
-## Common misconception
+## Common misconception — "CRUD is trivial; the hard part is elsewhere"
 
-_TODO: name and dismantle the usual wrong mental model._
+The verbs are simple; doing them *safely and at scale* is not.
+
+```reveal
+{
+  "prompt": "If CRUD is just four statements, where does the real engineering go?",
+  "answer": "Into the qualities around them: scoping writes correctly (WHERE), doing multi-step changes atomically (transactions), making reads fast (indexes, pagination, caching), handling concurrent updates without clobbering each other (locking/optimistic concurrency), validating input, authorizing each action, and deciding deletion policy (soft vs hard). The four verbs are the easy part; correctness, performance, and safety around them are the actual work — and the subjects of the next chapters."
+}
+```
+
+CRUD names the operations; the engineering is in transactions, indexing, concurrency, validation,
+authorization, and deletion policy — everything that makes those four verbs correct and fast.
 
 ## Self-test
 
 ```quiz
 {
-  "question": "TODO replace with a real question.",
-  "options": ["Option A", "Option B", "Option C"],
-  "answer": 0,
-  "explanation": "TODO why."
+  "question": "Which CRUD operation maps to SQL UPDATE and (typically) REST PUT/PATCH?",
+  "options": ["Create", "Read", "Update", "Delete"],
+  "answer": 2,
+  "explanation": "Update modifies existing data → SQL UPDATE, REST PUT (replace) / PATCH (partial)."
+}
+```
+
+```quiz
+{
+  "question": "A soft delete differs from a hard delete in that it:",
+  "options": [
+    "Permanently removes the row faster",
+    "Marks the row as deleted (e.g. deleted_at) and excludes it from queries, keeping it recoverable",
+    "Encrypts the row",
+    "Deletes the whole table"
+  ],
+  "answer": 1,
+  "explanation": "Soft delete flags rather than removes — enabling recovery, audit, and integrity, at the cost of query complexity."
 }
 ```
 
 ## Key takeaways
 
-- TODO
-- TODO
-- TODO
+- **CRUD = Create/Read/Update/Delete**, the full lifecycle of a record — mapping cleanly to **SQL**
+  (INSERT/SELECT/UPDATE/DELETE) and **REST** (POST/GET/PUT-PATCH/DELETE).
+- Always **scope writes with WHERE**; a missing WHERE on UPDATE/DELETE hits every row.
+- **Soft vs hard delete** is a real design choice (recoverability/audit vs simplicity/privacy).
+- The verbs are simple; the **engineering is in transactions, indexing, concurrency, and safety**
+  around them.
 
 ## Up next
 
-_TODO: one-line bridge to the next chapter._
+Multi-step changes must succeed or fail as a unit. Next: **ACID Properties**, the guarantees that make
+that possible.
