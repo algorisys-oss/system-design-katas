@@ -3,56 +3,115 @@ title: "UDP — User Datagram Protocol"
 slug: udp
 level: foundations
 module: networking-fundamentals
-order: 09
+order: 9
 reading_time_min: 12
-concepts: []
+concepts: [udp, datagram, connectionless, best-effort, real-time, quic]
 use_cases: []
-prerequisites: []
-status: draft
+prerequisites: [tcp]
+status: published
 ---
 
 # UDP — User Datagram Protocol
 
-> **Status: stub.** Author following the chapter recipe (see meta/style-guide.md).
-> Every chapter ships at least one interactive element (quiz / stepper / tradeoff / compare / match / calc).
-
 ## Hook — a motivating scenario
 
-_TODO: open with a concrete situation the reader cares about._
+On a video call, the network hiccups and you see a half-second of blocky pixels — then it's fine.
+The app didn't freeze waiting to re-fetch those lost frames; it just moved on. If that call had used
+TCP's "retransmit everything in order," you'd get a frozen, ever-growing delay instead. Real-time
+media deliberately chooses a protocol that would rather *drop* data than wait for it. That's UDP.
 
-## Mental model
+## Mental model — shouting across a room
 
-_TODO: one strong, memorable analogy._
+TCP is a phone call (connect, confirm, retransmit). UDP is **shouting a message across a room**: you
+just send it. No setup, no confirmation, no guarantee it was heard — but it's instant and you can
+fire off many messages without ceremony. Each UDP message is a self-contained **datagram**.
 
-## Build it up
+## Build it up — what UDP drops, and why that's a feature
 
-_TODO: smallest correct version first, then real-world complications._
+UDP keeps only the bare minimum from the transport layer: addressing (ports) and a checksum. It
+**drops** everything that makes TCP heavy:
+
+- **No handshake** — send immediately (no round-trip setup cost).
+- **No ordering** — datagrams may arrive in any order.
+- **No retransmission** — lost datagrams stay lost; the app decides whether to care.
+- **No congestion/flow control** — fast, but it won't politely back off on its own.
+
+For real-time data, this is exactly right: a video frame or game position from 200 ms ago is
+**useless** — you want the *next* one, not a re-sent stale one. Trading reliability for low,
+predictable latency is the whole point.
+
+```reveal
+{
+  "prompt": "Why would retransmitting a lost packet actually make a live video call worse?",
+  "answer": "By the time the retransmission arrives (another round trip later), that frame is stale — the conversation has moved on. Waiting for it (TCP's head-of-line blocking) freezes everything newer behind it. Dropping it and showing the next fresh frame keeps the call live. Freshness beats completeness for real-time media."
+}
+```
+
+If an app needs *some* reliability over UDP, it builds just what it needs on top — which is exactly
+what modern protocols do.
 
 ## In the wild
 
-_TODO: named real systems + concrete numbers._
+- **DNS** uses UDP for its quick request/response (small, fast, retried by the app if needed).
+- **Live video/voice (VoIP), online games** use UDP (often via RTP/WebRTC) — low latency, loss-tolerant.
+- **QUIC / HTTP/3** runs over UDP and rebuilds reliability + ordering *per-stream* in user space,
+  avoiding TCP's head-of-line blocking and cutting handshake round trips. The future of web transport
+  is UDP-based.
+- **Metrics/logs** sometimes use UDP (e.g. statsd) — losing a few data points is acceptable for speed.
 
-## Common misconception
+## Common misconception — "UDP is unreliable, so it's only for unimportant data"
 
-_TODO: name and dismantle the usual wrong mental model._
+"Best-effort" isn't "low value."
+
+```reveal
+{
+  "prompt": "HTTP/3 carries critical web traffic over UDP. How can that be reliable if UDP isn't?",
+  "answer": "QUIC (HTTP/3) adds reliability, ordering, and congestion control *in the application layer* on top of UDP — but per-stream, so one lost packet doesn't block unrelated streams (no TCP-style head-of-line blocking). UDP gives a minimal, flexible base; you layer exactly the guarantees you want. 'UDP is unreliable' means the transport doesn't impose guarantees — not that you can't build them."
+}
+```
+
+UDP is a flexible foundation: it imposes nothing, so you add precisely the guarantees your use case
+needs (and nothing more). That's why cutting-edge transports build on it.
 
 ## Self-test
 
 ```quiz
 {
-  "question": "TODO replace with a real question.",
-  "options": ["Option A", "Option B", "Option C"],
-  "answer": 0,
-  "explanation": "TODO why."
+  "question": "Which is NOT something UDP provides?",
+  "options": [
+    "Port-based addressing",
+    "A basic checksum",
+    "Guaranteed, in-order delivery",
+    "Connectionless datagrams"
+  ],
+  "answer": 2,
+  "explanation": "UDP is best-effort and connectionless — no ordering or retransmission guarantees (that's TCP)."
+}
+```
+
+```quiz
+{
+  "question": "Real-time video calls favor UDP mainly because:",
+  "options": [
+    "It encrypts data automatically",
+    "Low, predictable latency matters more than re-delivering stale frames",
+    "It guarantees every frame arrives",
+    "It uses less bandwidth than any alternative"
+  ],
+  "answer": 1,
+  "explanation": "For live media, a late re-sent frame is useless; UDP avoids waiting and keeps latency low."
 }
 ```
 
 ## Key takeaways
 
-- TODO
-- TODO
-- TODO
+- UDP is **connectionless, best-effort**: no handshake, ordering, or retransmission — just fast,
+  self-contained datagrams.
+- It trades reliability for **low, predictable latency** — ideal for real-time media, gaming, and DNS.
+- "Unreliable" means **no built-in guarantees**, not low value — apps layer exactly what they need
+  (e.g. **QUIC/HTTP/3** builds reliability per-stream over UDP).
+- Choosing UDP vs TCP is choosing **freshness vs completeness**.
 
 ## Up next
 
-_TODO: one-line bridge to the next chapter._
+We've met both transport protocols. Now the head-to-head: when to pick which. Next: **TCP vs UDP**.
