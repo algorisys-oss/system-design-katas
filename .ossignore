@@ -1,0 +1,15 @@
+# Paths to exclude from the public OSS (LLM-free) mirror.
+# Applied by scripts/publish-oss.sh to a clean `git archive HEAD` copy.
+# (Build output like node_modules/ and frontend/dist/ is already absent — git
+# archive only includes tracked files.)
+
+# --- AI-assistant / internal planning artifacts ---
+CLAUDE.md
+plan.md
+HANDOFF.md
+.claude
+.repograph
+
+# --- Internal publishing tooling (not needed downstream) ---
+.ossignore
+scripts/publish-oss.sh
