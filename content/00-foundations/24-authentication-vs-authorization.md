@@ -4,55 +4,140 @@ slug: authentication-vs-authorization
 level: foundations
 module: apis-and-the-web
 order: 24
-reading_time_min: 12
-concepts: []
+reading_time_min: 16
+concepts: [authentication, authorization, sessions, tokens, jwt, oauth, rbac]
 use_cases: []
-prerequisites: []
-status: draft
+prerequisites: [http-fundamentals, http-status-codes]
+status: published
 ---
 
 # Authentication vs Authorization
 
-> **Status: stub.** Author following the chapter recipe (see meta/style-guide.md).
-> Every chapter ships at least one interactive element (quiz / stepper / tradeoff / compare / match / calc).
-
 ## Hook — a motivating scenario
 
-_TODO: open with a concrete situation the reader cares about._
+A user logs in successfully and then opens `/admin/users/delete?id=99` — and it works, even though
+they're a regular user. The app correctly checked *who they are* but never checked *what they're
+allowed to do*. That single gap is one of the most common (and damaging) security bugs in real
+systems, and it comes from blurring two distinct steps: **authentication** and **authorization**.
 
-## Mental model
+## Mental model — the ID check vs the guest list
 
-_TODO: one strong, memorable analogy._
+- **Authentication (authn) = "who are you?"** Proving identity — like showing your passport at the
+  airport. (Recall **401 Unauthorized** = not authenticated.)
+- **Authorization (authz) = "what are you allowed to do?"** Checking permissions — like whether your
+  boarding pass lets you into the first-class lounge. (Recall **403 Forbidden** = authenticated but
+  not allowed.)
 
-## Build it up
+You always do authn **then** authz: first establish identity, then decide what that identity may do.
+Being logged in is *not* permission to do everything.
 
-_TODO: smallest correct version first, then real-world complications._
+```compare
+{
+  "options": [
+    { "label": "Authentication", "points": ["'Who are you?'", "Verifies identity (password, token, key)", "Failure → 401 Unauthorized", "Happens first"] },
+    { "label": "Authorization", "points": ["'What can you do?'", "Checks permissions/roles per action", "Failure → 403 Forbidden", "Happens after identity is known"] }
+  ]
+}
+```
+
+## Build it up — how identity travels (sessions vs tokens)
+
+Because HTTP is stateless, the client must prove identity on **every** request. Two common schemes:
+
+- **Sessions (server-side):** on login the server creates a session, stores it (DB/cache), and gives
+  the client a **session ID** in a cookie. Each request sends the cookie; the server looks it up.
+  Easy to revoke (delete the session), but requires shared session storage across servers.
+- **Tokens (e.g. JWT):** on login the server returns a signed **token** the client stores and sends
+  (usually `Authorization: Bearer <token>`). The token *contains* identity/claims and is verified by
+  signature — **no server lookup needed** (stateless, scales well), but harder to revoke before it
+  expires.
+
+```sequence
+{
+  "title": "Token-based auth (login → authenticated request)",
+  "actors": ["Client", "Auth", "API"],
+  "steps": [
+    { "from": "Client", "to": "Auth", "label": "POST /login (credentials)" },
+    { "from": "Auth", "to": "Client", "label": "signed token (identity + claims)" },
+    { "from": "Client", "to": "API", "label": "GET /orders  Authorization: Bearer <token>" },
+    { "from": "API", "to": "API", "label": "verify signature (authn) + check permissions (authz)" },
+    { "from": "API", "to": "Client", "label": "200 OK (or 403 if not allowed)" }
+  ]
+}
+```
+
+**Authorization models** you'll meet: **RBAC** (role-based — user has roles like `admin`, each role
+grants permissions) and **ABAC** (attribute-based — rules over attributes, e.g. "owner can edit own
+doc"). **OAuth 2.0** is the standard for *delegated* access ("Sign in with Google" / letting an app
+act on your behalf) — it issues tokens without sharing your password.
+
+```reveal
+{
+  "prompt": "JWTs are stateless and scale well, but what's the catch when you need to immediately revoke access (e.g. a fired employee)?",
+  "answer": "A signed JWT is valid until it expires — the API verifies the signature without checking a server store, so there's nothing central to 'turn off'. To revoke before expiry you need extra machinery: short token lifetimes + refresh tokens, a revocation/blocklist (which reintroduces a lookup), or rotating signing keys. Sessions revoke trivially (delete the row); JWTs trade easy revocation for statelessness."
+}
+```
 
 ## In the wild
 
-_TODO: named real systems + concrete numbers._
+- **Sessions+cookies** suit classic web apps (and offer easy logout/revocation); **JWTs/bearer
+  tokens** suit APIs, mobile, and service-to-service (stateless, scalable).
+- **OAuth 2.0 / OpenID Connect** power "Sign in with…" and third-party access without sharing
+  passwords.
+- **The deny-by-default rule:** check authorization on **every** protected action, server-side —
+  never rely on the UI hiding a button. The opening bug was a missing server-side authz check.
+- **Least privilege:** grant the minimum permissions needed; combine with RBAC for manageable access.
 
-## Common misconception
+## Common misconception — "if a user is logged in, they're authorized"
 
-_TODO: name and dismantle the usual wrong mental model._
+Authentication is necessary but not sufficient.
+
+```reveal
+{
+  "prompt": "An app hides the 'Delete user' button for non-admins in the UI, so it doesn't check permissions on the server. Why is that exploitable?",
+  "answer": "The UI is just one client; anyone can call the API directly (curl, devtools, a script) regardless of what buttons are shown. Hiding the button is cosmetic — without a server-side authorization check, a logged-in non-admin can simply send the delete request and it succeeds. Authorization must be enforced on the server for every action; the UI is not a security boundary."
+}
+```
+
+Being authenticated only proves identity. Every sensitive action needs a separate, **server-side
+authorization check** — UI hiding is convenience, not security.
 
 ## Self-test
 
 ```quiz
 {
-  "question": "TODO replace with a real question.",
-  "options": ["Option A", "Option B", "Option C"],
-  "answer": 0,
-  "explanation": "TODO why."
+  "question": "A logged-in user tries an admin-only action. Authentication passes; the user lacks the admin role. Correct response?",
+  "options": ["401 Unauthorized", "403 Forbidden", "200 OK", "404 Not Found"],
+  "answer": 1,
+  "explanation": "Identity is known (authenticated) but the action isn't permitted → authorization fails → 403 Forbidden."
+}
+```
+
+```quiz
+{
+  "question": "A key trade-off of stateless JWTs vs server-side sessions is:",
+  "options": [
+    "JWTs can't carry user identity",
+    "JWTs scale without a session store but are harder to revoke before expiry",
+    "Sessions can't be used in browsers",
+    "JWTs are always more secure"
+  ],
+  "answer": 1,
+  "explanation": "JWTs verify by signature (no lookup → scalable) but remain valid until expiry, making instant revocation harder."
 }
 ```
 
 ## Key takeaways
 
-- TODO
-- TODO
-- TODO
+- **Authn = who you are (401); authz = what you may do (403).** Always authenticate first, then
+  authorize — and they're distinct checks.
+- Identity travels per request via **sessions (server-side, easy to revoke)** or **tokens/JWT
+  (stateless, scalable, harder to revoke)**.
+- Use **RBAC/ABAC** for permissions, **OAuth2/OIDC** for delegated/third-party access, and follow
+  **least privilege**.
+- Enforce authorization **server-side on every action** — hiding UI is not security.
 
 ## Up next
 
-_TODO: one-line bridge to the next chapter._
+Some requests get retried (timeouts, flaky networks). Whether that's safe depends on **Idempotency &
+Safe Methods** — next.
