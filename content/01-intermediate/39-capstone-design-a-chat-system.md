@@ -209,8 +209,8 @@ or left in the durable store for the recipient to sync on reconnect if not.
   push**, and **fan-out** for groups.
 - The core challenge is **routing across stateful connection servers** — solved by a **backplane +
   presence registry**, not an N×N mesh.
-- Guarantee **no loss** (persist-first + offline queue + reconnect sync) and **no dupes/reorder**
-  (per-conversation IDs/sequence + **at-least-once + idempotent client de-dup**).
+- Provide **durable delivery** (persist-first + offline queue + reconnect sync) and **client-side
+  dedup/order** (per-conversation IDs/sequence + **at-least-once + idempotent client de-dup**).
 - Run the **backplane HA** (it's on every path), handle **reconnect storms** (backoff/jitter), and
   treat **huge groups** as a fan-out hotspot.
 
