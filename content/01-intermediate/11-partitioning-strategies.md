@@ -5,51 +5,140 @@ level: intermediate
 module: replication-and-partitioning
 order: 11
 reading_time_min: 14
-concepts: []
+concepts: [range-partitioning, hash-partitioning, directory-partitioning, vertical-partitioning, hotspots]
 use_cases: []
-prerequisites: []
-status: draft
+prerequisites: [database-sharding, consistent-hashing]
+status: published
 ---
 
 # Partitioning Strategies
 
-> **Status: stub.** Author following the chapter recipe (see meta/style-guide.md).
-
 ## Hook — a motivating scenario
 
-_TODO_
+You've decided to shard — but *how* do you decide which rows go where? Split by ID range and your
+newest data (and all current writes) pile onto the last partition. Split by a hash and that hotspot
+vanishes — but "give me all orders from last week" now has to ask every partition. There's no free
+lunch: each **partitioning strategy** trades range-query convenience against even load. Knowing the
+handful of strategies lets you pick deliberately.
 
-## Mental model
+## Mental model — how do you decide which partition a row lives on?
 
-_TODO_
+Partitioning (a.k.a. how you assign rows to shards) comes in a few canonical schemes:
 
-## Build it up
+```compare
+{
+  "options": [
+    { "label": "Range", "points": ["Contiguous key ranges per partition (A–F, G–M…)", "Range queries are efficient (one partition)", "Hotspots if writes cluster (e.g. by time)", "Used by HBase, Bigtable"] },
+    { "label": "Hash", "points": ["partition = hash(key) → bucket", "Even distribution, no hotspots", "Range queries must hit ALL partitions", "Consistent hashing avoids resize churn"] },
+    { "label": "Directory / lookup", "points": ["A lookup service maps key → partition", "Flexible: rebalance by editing the map", "The directory is a dependency + possible SPOF", "Used when you need full control"] }
+  ]
+}
+```
 
-_TODO_
+## Build it up — the central trade: range vs hash
+
+This is the trade you'll make most:
+
+- **Range partitioning** keeps keys *in order*, so **range scans** (`created BETWEEN x AND y`,
+  `names A–C`) hit one or few partitions — efficient. The danger: if the key is **monotonic** (a
+  timestamp, an auto-increment ID), all new writes land on the *last* range — a hotspot (the same
+  trap from the sharding chapter).
+- **Hash partitioning** scatters keys evenly, **killing hotspots** — but it destroys ordering, so a
+  range query must **scatter-gather across every partition** and merge results.
+
+```reveal
+{
+  "prompt": "You shard a time-series 'events' table. Range-by-time gives terrible write balance; hash-by-id gives terrible 'last 24h' queries. How do teams resolve this tension?",
+  "answer": "By combining strategies / choosing a composite key to fit the dominant access pattern. Common moves: (1) Compound key — hash/bucket by a high-cardinality dimension (e.g. device_id or a shard prefix) AND range by time within each bucket: writes spread across buckets (no single hot partition) while 'recent events for device X' stays efficient. (2) Time-bucketing with a salt/prefix so each time window is split across N partitions, spreading write load while keeping coarse time locality. (3) If you truly need global time-range scans and even writes, accept scatter-gather or use a purpose-built time-series DB. The point: pure range or pure hash each fail this workload; you engineer the key around the queries that matter most."
+}
+```
+
+## Build it up — directory partitioning and a different axis
+
+**Directory (lookup-based) partitioning** keeps an explicit map of key → partition in a lookup
+service. It's the most flexible — you can rebalance by editing the map and place specific keys
+deliberately — but the directory becomes a **dependency on every request** and a potential SPOF/
+bottleneck (so it's made highly available and cached).
+
+A different axis entirely is **vertical partitioning** — splitting a table by *columns* (e.g. hot,
+frequently-accessed columns in one store; large blobs/rarely-used columns in another), versus
+**horizontal partitioning** (sharding) which splits by *rows*. They solve different problems and can
+be combined.
+
+```reveal
+{
+  "prompt": "What's the difference between horizontal and vertical partitioning, and when would you use vertical?",
+  "answer": "Horizontal partitioning (sharding) splits a table by rows — different rows on different nodes (scales writes/storage). Vertical partitioning splits by columns — different columns on different stores. You use vertical partitioning to separate concerns by access pattern: e.g. keep a user's hot, small, frequently-queried columns (name, status) in a fast store, and move large or rarely-read columns (a big bio blob, an avatar) to cheaper/separate storage, so common queries read less and caches hold more useful rows. It's also how you isolate a heavily-written column from the rest. They're orthogonal — a system can shard rows horizontally and also split columns vertically."
+}
+```
 
 ## In the wild
 
-_TODO_
+- **Hash partitioning + consistent hashing** is the default for even distribution at scale (Cassandra,
+  DynamoDB) — recall the previous chapter.
+- **Range partitioning** suits ordered/range-query workloads (HBase, Bigtable, time-series) — with
+  care to avoid time-based write hotspots (compound/salted keys).
+- **Directory partitioning** appears where you need explicit control or heterogeneous placement (some
+  large systems run a partition-map service).
+- **Vertical partitioning** shows up as "split the wide table," moving cold/large columns out — and
+  blurs into the polyglot-persistence idea (advanced course).
 
-## Common misconception
+## Common misconception — "just hash everything; it's always the most even"
 
-_TODO_
+Hash partitioning kills hotspots but quietly kills range queries — which is sometimes the whole job.
+
+```reveal
+{
+  "prompt": "Why isn't hash partitioning simply the best default, given it distributes load so evenly?",
+  "answer": "Because it destroys key ordering, so any range/scan query ('orders from last week', 'names A–C', 'top N by time') can no longer target a few partitions — it must fan out to ALL partitions and merge, which is slow and scales poorly. If your workload is range/scan-heavy (analytics, time-series, leaderboards), range partitioning (with a carefully chosen key to avoid write hotspots) is far better despite the balancing care it needs. Hash is the right default when access is mostly point lookups by key and you want even load; it's the wrong default when ordered scans dominate. Match the partitioning scheme to the queries, not just to load-balancing."
+}
+```
+
+The strategies trade **range-query efficiency (range) vs even load (hash) vs flexibility (directory)**.
+Pick by your dominant access pattern; real systems often combine them (compound/salted keys).
 
 ## Self-test
 
 ```quiz
 {
-  "question": "TODO replace with a real question.",
-  "options": ["Option A", "Option B", "Option C"],
-  "answer": 0,
-  "explanation": "TODO why."
+  "question": "Hash partitioning's main downside compared to range partitioning is:",
+  "options": [
+    "It creates hotspots",
+    "Range/scan queries must hit all partitions (it destroys key ordering)",
+    "It can't distribute load",
+    "It requires a directory service"
+  ],
+  "answer": 1,
+  "explanation": "Hashing scatters keys evenly (no hotspots) but loses ordering, so range queries become scatter-gather across all partitions."
+}
+```
+
+```quiz
+{
+  "question": "Vertical partitioning splits a table by ___, while horizontal partitioning (sharding) splits by ___.",
+  "options": [
+    "rows / columns",
+    "columns / rows",
+    "time / hash",
+    "reads / writes"
+  ],
+  "answer": 1,
+  "explanation": "Vertical = by columns (separate concerns/access patterns); horizontal/sharding = by rows (scale writes/storage)."
 }
 ```
 
 ## Key takeaways
 
-- TODO
+- Core trade: **range** partitioning (efficient range scans, but hotspot-prone on monotonic keys) vs
+  **hash** partitioning (even load, but range queries scatter-gather).
+- **Directory** partitioning maps key→partition explicitly (flexible, but a dependency/SPOF);
+  **consistent hashing** is the resize-friendly hash variant.
+- **Vertical** partitioning splits by columns (by access pattern); **horizontal** (sharding) splits by
+  rows — orthogonal and combinable.
+- Choose by **dominant access pattern**; real systems combine schemes (compound/salted keys) to get
+  both balance and locality.
 
 ## Up next
 
-_TODO_
+Replication + partitioning together produce systems spread across many machines. Let's name what that
+implies. Next: **Distributed Databases**.
