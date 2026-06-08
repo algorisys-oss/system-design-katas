@@ -2,7 +2,12 @@ import { isValidElement } from "react";
 import type { ReactNode } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
-import { INTERACTIONS, isInteraction } from "../interactions";
+import { INTERACTIONS } from "../interactions";
+import { DIAGRAMS } from "../diagrams";
+
+// Interaction + diagram fenced blocks resolve through one combined registry.
+const WIDGETS = { ...INTERACTIONS, ...DIAGRAMS };
+const isWidget = (lang: string | undefined): boolean => !!lang && lang in WIDGETS;
 
 function langOf(className: unknown): string | undefined {
   if (typeof className !== "string") return undefined;
@@ -10,7 +15,7 @@ function langOf(className: unknown): string | undefined {
 }
 
 function renderInteraction(lang: string, raw: string): ReactNode {
-  const Comp = INTERACTIONS[lang];
+  const Comp = WIDGETS[lang];
   try {
     const data = JSON.parse(raw);
     return <Comp {...data} />;
@@ -36,13 +41,13 @@ export function Markdown({ children }: { children: string }) {
           const child = Array.isArray(children) ? children[0] : children;
           if (isValidElement(child)) {
             const lang = langOf((child.props as { className?: string }).className);
-            if (isInteraction(lang)) return <>{children}</>;
+            if (isWidget(lang)) return <>{children}</>;
           }
           return <pre className="code-block">{children}</pre>;
         },
         code({ className, children }) {
           const lang = langOf(className);
-          if (isInteraction(lang)) {
+          if (isWidget(lang)) {
             return renderInteraction(lang!, String(children).trim());
           }
           return <code className={className}>{children}</code>;
