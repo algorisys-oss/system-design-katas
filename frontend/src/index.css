@@ -367,6 +367,21 @@ a:hover {
 }
 /* Wrapping/height/alignment of long-text buttons is handled by zen-ui's
    Button `multiline` variant (shape="block" multiline). No app override needed. */
+.calc-input {
+  font-family: var(--font-mono);
+  background: var(--zen-color-background, #070b08);
+  color: var(--zen-color-foreground, #d6ffe4);
+  border: 1px solid var(--zen-color-border, #1b2a20);
+  border-radius: 6px;
+  padding: 0.35rem 0.5rem;
+  width: 140px;
+  text-align: right;
+}
+.calc-input:focus {
+  outline: none;
+  border-color: var(--zen-color-primary, #00ff9c);
+  box-shadow: 0 0 0 2px var(--zen-color-primary-soft, #0b2a1e);
+}
 .feedback {
   margin-top: 0.9rem;
   font-size: 0.98rem;

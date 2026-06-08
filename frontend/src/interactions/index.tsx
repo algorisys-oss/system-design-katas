@@ -4,19 +4,21 @@ import { Reveal } from "./reveal";
 import { StepperWalkthrough } from "./stepper";
 import { Match } from "./match";
 import { Compare } from "./compare";
+import { Calc } from "./calc";
 
 // Registry mapping a fenced-block language (```quiz, ```reveal, ```stepper …)
 // to its interaction component. The markdown renderer parses the JSON body and
 // spreads it as props. Add new interactions here (see meta/style-guide.md).
 //
-// Implemented: quiz, reveal, stepper, match, compare.
-// Specced but not yet built: tradeoff, calc, flashcards.
+// Implemented: quiz, reveal, stepper, match, compare, calc.
+// Specced but not yet built: tradeoff, flashcards.
 export const INTERACTIONS: Record<string, ComponentType<any>> = {
   quiz: Quiz,
   reveal: Reveal,
   stepper: StepperWalkthrough,
   match: Match,
   compare: Compare,
+  calc: Calc,
 };
 
 export function isInteraction(lang: string | undefined): boolean {
