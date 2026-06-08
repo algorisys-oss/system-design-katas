@@ -55,7 +55,7 @@ They populate the cache the same way (on read miss); the difference is **who own
 
 The benefit of read-through is **simpler, consistent app code** (one caching implementation, reused).
 The trade: you need a cache layer that supports read-through (a provider, or a library wrapping the
-DB), and the cache is now **on the critical read path** — if it can't load, the read fails (unlike
+DB), and the cache is now **on the critical read path** — if the cache layer is unavailable, the read fails (unlike
 cache-aside, which falls back to the DB).
 
 ```reveal

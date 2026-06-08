@@ -33,7 +33,7 @@ key it holds — reads after a write always see the new value, with no invalidat
   "steps": [
     { "from": "App", "to": "Cache", "label": "write key=value" },
     { "from": "Cache", "to": "DB", "label": "write through to database (sync)" },
-    { "from": "DB", "to": "Cache", "label": "ok (durable)" },
+    { "from": "DB", "to": "Cache", "label": "ok (written to DB before ack)" },
     { "from": "Cache", "to": "App", "label": "ack (cache + DB now consistent)" }
   ]
 }
@@ -42,8 +42,9 @@ key it holds — reads after a write always see the new value, with no invalidat
 ## Build it up — what you gain and what you pay
 
 **Gain — consistency & freshness:** the cache is never stale (for cached keys), so you avoid the
-cache-aside invalidation problem entirely. Reads are both fast *and* correct. It's also durable: the
-write reaches the database synchronously, so an ack means it's persisted (unlike write-behind).
+cache-aside invalidation problem entirely. Reads are both fast *and* correct. It's also more durable
+than write-behind: the write reaches the database **before** the ack (so it's as durable as a normal
+DB write), rather than sitting only in volatile cache awaiting a later flush.
 
 **Pay — write latency & wasted caching:**
 - Every write does **two synchronous hops** (cache + DB), so writes are **slower** than writing the DB

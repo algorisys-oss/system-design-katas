@@ -45,8 +45,9 @@ at the same time — they only share the queue. It's the concrete async-communic
 - **Decoupling** — producers don't know or wait for consumers (recall async): each side evolves and
   scales independently.
 - **Load leveling (buffering)** — the queue absorbs spikes; consumers process at a steady rate instead
-  of being overwhelmed (the flash-sale fix). This is **backpressure**: work piles up safely rather
-  than crashing the system.
+  of being overwhelmed (the flash-sale fix) — **load leveling**: work piles up safely in the queue
+  rather than crashing the system. (A bounded queue can also create **backpressure** — signalling the
+  producer to slow down when the queue fills — which is the related, opposite-direction mechanism.)
 - **Scaling by adding consumers** — a queue is typically **point-to-point / work-queue** semantics:
   each message is delivered to **one** consumer in a group, so adding workers parallelizes throughput
   ("competing consumers").
@@ -56,7 +57,7 @@ at the same time — they only share the queue. It's the concrete async-communic
 ```reveal
 {
   "prompt": "How does a message queue turn a traffic spike that would crash a service into something it can survive?",
-  "answer": "By decoupling intake rate from processing rate. Without a queue, every incoming request must be handled synchronously right now, so a spike beyond capacity overwhelms the service (threads exhausted, timeouts, crashes) or drops work. With a queue, the producer just enqueues each item quickly and returns — intake is cheap — while consumers drain the queue at their sustainable rate. Excess work waits durably in the queue (it grows temporarily) instead of taking down the workers. This is load leveling / backpressure: the queue is a shock absorber that converts a burst into a backlog the system can chew through over time. You add consumers to drain faster, and nothing is lost because messages persist until acked."
+  "answer": "By decoupling intake rate from processing rate. Without a queue, every incoming request must be handled synchronously right now, so a spike beyond capacity overwhelms the service (threads exhausted, timeouts, crashes) or drops work. With a queue, the producer just enqueues each item quickly and returns — intake is cheap — while consumers drain the queue at their sustainable rate. Excess work waits durably in the queue (it grows temporarily) instead of taking down the workers. This is load leveling: the queue is a shock absorber that converts a burst into a backlog the system can chew through over time. You add consumers to drain faster, and nothing is lost because messages persist until acked. (If the queue is bounded, a full queue can also exert backpressure — pushing back on the producer to slow down — the complementary mechanism.)"
 }
 ```
 
@@ -76,7 +77,7 @@ the message ID to de-duplicate so reprocessing is harmless.
 
 ## In the wild
 
-- **RabbitMQ, AWS SQS, ActiveRedis-style queues** implement point-to-point work queues with acks and
+- **RabbitMQ, AWS SQS, ActiveMQ, Redis-backed queues** implement point-to-point work queues with acks and
   redelivery.
 - The canonical use: **offload slow/non-critical work** off the request path — emails, image
   processing, order fulfillment, notifications (recall sync-vs-async).
@@ -132,7 +133,8 @@ exactly-once processing. Embrace eventual processing and make consumers **idempo
 
 - A **message queue** is a durable buffer between **producers** and **consumers**, decoupling them in
   **time and rate**.
-- It provides **load-leveling/backpressure** (absorb spikes), **independent scaling** (add competing
+- It provides **load-leveling** (absorb spikes; a bounded queue can also apply backpressure),
+  **independent scaling** (add competing
   consumers), and **reliable delivery** via persistence + acks/redelivery.
 - Default semantics are **at-least-once** → consumers must be **idempotent** (de-dup by ID).
 - Queues give **eventual, reliable** processing — not instant or exactly-once.

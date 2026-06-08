@@ -125,7 +125,7 @@ The read path, step by step:
     { "from": "FeedAPI", "to": "Cache", "label": "read precomputed feed (post IDs) — fast" },
     { "from": "FeedAPI", "to": "Cache", "label": "merge in celebrity posts the user follows (pull)" },
     { "from": "FeedAPI", "to": "PostsDB", "label": "hydrate any post details not in cache (cache-aside)" },
-    { "from": "FeedAPI", "to": "Client", "label": "ranked, paginated feed" }
+    { "from": "FeedAPI", "to": "Client", "label": "merged newest-first, paginated feed" }
   ]
 }
 ```
@@ -147,7 +147,7 @@ The read path, step by step:
 ```reveal
 {
   "prompt": "A celebrity posts and it must appear in 50M feeds quickly, but you've chosen pull (merge at read) for celebrities. How does the post still show up fast for everyone without 50M writes?",
-  "answer": "You don't write it into 50M feeds at all. The post is stored once (in the sharded posts store) and cached once (a single hot cache entry). Because celebrities are handled by fan-out on read, every follower's feed load already does 'fetch my precomputed feed + merge in the recent posts of the celebrity accounts I follow.' So the new celebrity post is picked up at read time by merging — each reader's feed query finds it via the celebrity's (cached) recent-posts list and blends it in by timestamp. One cached copy serves all 50M readers (massive cache reuse on a hot key), instead of 50M individual feed inserts. It appears 'instantly' for everyone because reads happen continuously and the merge is cheap, while writes stayed O(1). That's exactly why the hybrid special-cases high-follower accounts to pull: it converts a 50M-write storm into one cached post read many times."
+  "answer": "You don't write it into 50M feeds at all. The post is stored once (in the sharded posts store) and cached once (a single hot cache entry). Because celebrities are handled by fan-out on read, every follower's feed load already does 'fetch my precomputed feed + merge in the recent posts of the celebrity accounts I follow.' So the new celebrity post is picked up at read time by merging — each reader's feed query finds it via the celebrity's (cached) recent-posts list and blends it in by timestamp. One cached copy serves all 50M readers (massive cache reuse on a hot key), instead of 50M individual feed inserts. Each follower picks it up on their next feed load (the merge is cheap), while writes stayed O(1). That's exactly why the hybrid special-cases high-follower accounts to pull: it converts a 50M-write storm into one cached post read many times."
 }
 ```
 
