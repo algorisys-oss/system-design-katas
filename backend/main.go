@@ -254,12 +254,27 @@ func loadContent(dir string) (*store, error) {
 		st.ordered = append(st.ordered, ch)
 	}
 	sort.Slice(st.ordered, func(i, j int) bool {
-		if st.ordered[i].Level != st.ordered[j].Level {
-			return st.ordered[i].Level < st.ordered[j].Level
+		ri, rj := levelRank(st.ordered[i].Level), levelRank(st.ordered[j].Level)
+		if ri != rj {
+			return ri < rj
 		}
 		return st.ordered[i].Order < st.ordered[j].Order
 	})
 	return st, nil
+}
+
+// levelRank orders levels Foundations → Intermediate → Advanced (not alphabetical).
+func levelRank(level string) int {
+	switch level {
+	case "foundations":
+		return 0
+	case "intermediate":
+		return 1
+	case "advanced":
+		return 2
+	default:
+		return 99
+	}
 }
 
 // parseFrontmatter splits a `--- yaml --- body` document.

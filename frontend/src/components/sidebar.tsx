@@ -54,8 +54,17 @@ export function Sidebar({ curriculum }: { curriculum: LevelNode[] }) {
     () => allModules.find((m) => m.chapters.some((c) => c.slug === activeSlug))?.module,
     [allModules, activeSlug],
   );
+  const activeLevel = useMemo(
+    () =>
+      curriculum.find((lvl) =>
+        lvl.modules.some((m) => m.chapters.some((c) => c.slug === activeSlug)),
+      )?.level,
+    [curriculum, activeSlug],
+  );
+  const firstLevel = curriculum[0]?.level;
 
   const [opened, setOpened] = useState<Record<string, boolean>>({});
+  const [openedLevels, setOpenedLevels] = useState<Record<string, boolean>>({});
   const searching = query.trim().length > 0;
   const q = query.trim().toLowerCase();
 
@@ -63,6 +72,13 @@ export function Sidebar({ curriculum }: { curriculum: LevelNode[] }) {
     if (searching) return true;
     if (mod in opened) return opened[mod];
     return mod === activeModule;
+  }
+  // A level is open if searching, the user toggled it, the active chapter is in
+  // it, or (on the home page with no active level) it's the first level.
+  function isLevelOpen(level: string) {
+    if (searching) return true;
+    if (level in openedLevels) return openedLevels[level];
+    return activeLevel ? level === activeLevel : level === firstLevel;
   }
   function onNavigate() {
     if (window.matchMedia("(max-width: 900px)").matches) toggleSidebar();
@@ -91,10 +107,23 @@ export function Sidebar({ curriculum }: { curriculum: LevelNode[] }) {
             m.chapters.some((c) => c.title.toLowerCase().includes(q)),
           );
         if (!levelHasMatch) return null;
+        const levelOpen = isLevelOpen(level.level);
+        const levelChapters = level.modules.flatMap((m) => m.chapters);
+        const levelDone = levelChapters.filter((c) => completed[c.slug]).length;
         return (
           <div key={level.level} className="sidebar-level">
-            <div className="level-title">{LEVEL_LABELS[level.level] ?? level.level}</div>
-            {level.modules.map((mod) => {
+            <button
+              className={`level-title${level.level === activeLevel ? " active" : ""}`}
+              onClick={() =>
+                setOpenedLevels((o) => ({ ...o, [level.level]: !levelOpen }))
+              }
+              aria-expanded={levelOpen}
+            >
+              <span className="caret">{levelOpen ? "▾" : "▸"}</span>
+              <span className="label">{LEVEL_LABELS[level.level] ?? level.level}</span>
+              <span className="count">{levelDone}/{levelChapters.length}</span>
+            </button>
+            {levelOpen && level.modules.map((mod) => {
               const chapters = q
                 ? mod.chapters.filter((c) => c.title.toLowerCase().includes(q))
                 : mod.chapters;
