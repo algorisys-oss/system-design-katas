@@ -12,6 +12,9 @@ const ZEN_DIST =
   resolve(import.meta.dirname, "../../../../work/algo/zen-ui/packages/react/dist");
 
 export default defineConfig({
+  // Default "/" for dev and real-server deploys. For GitHub Pages (project
+  // site), the publish script sets VITE_BASE=/system-design-katas/.
+  base: process.env.VITE_BASE ?? "/",
   plugins: [react()],
   resolve: {
     // zen-ui's prebuilt dist imports React as an external; dedupe ensures the

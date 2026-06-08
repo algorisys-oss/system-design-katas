@@ -86,6 +86,28 @@ node scripts/validate-chapter.mjs content/02-advanced/00-logical-clocks-and-vect
 node scripts/check-prereqs.mjs       # repo-wide: every prerequisite slug resolves
 ```
 
+## Deploy to GitHub Pages (static)
+
+GitHub Pages is static-only, so there's no Go backend there: the content API is **pre-rendered to
+JSON** and the SPA fetches that. One script does everything (build with the Pages subpath + static
+mode, generate the JSON, add the SPA `404.html` fallback + `.nojekyll`, and force-push to `gh-pages`):
+
+```bash
+scripts/publish-gh-pages.sh           # build + publish to the gh-pages branch
+scripts/publish-gh-pages.sh --build   # build only (then preview locally)
+```
+
+Then in GitHub: **Settings → Pages → Source = branch `gh-pages`, folder `/` (root)**. Site lands at
+`https://<user>.github.io/system-design-katas/`.
+
+- Runs **locally** (not CI) because the frontend aliases the in-house zen-ui clone's `dist/`, which
+  isn't on npm — build the zen-ui lib first (`bun run build:lib` in the clone). Override its path with
+  `ZEN_UI_DIST`.
+- Config via env: `PAGES_BASE` (default `/system-design-katas/`), `PAGES_BRANCH` (default `gh-pages`).
+- The static JSON generator ([scripts/gen-static-api.mjs](scripts/gen-static-api.mjs)) mirrors the Go
+  API's shape/ordering, so the same frontend works against the live API (dev / real server, `base=/`)
+  or static files (`VITE_STATIC=1`). Moving to a real server later just means dropping the static mode.
+
 ## Status
 
 Content-complete: all **142 chapters** (Foundations 52 + Intermediate 40 + Advanced 50) authored,
