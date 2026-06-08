@@ -332,26 +332,27 @@ rebuilt or replaced without touching a single chapter.
 
 ### 11.4 zen-ui consumption & change workflow
 - zen-ui is the in-house UI library. **Source of truth: GitHub `main` branch —
-  https://github.com/Algorisys-Technologies/zen-ui.** We always consume `main`, never a dev
-  working copy.
-- **Consumption (decided & working): a git worktree pinned to `main`, aliased to its built `dist/`.**
-  - The dev clone at `/home/rajesh/work/algo/zen-ui` lives on the `dev` branch (active work), so we
-    do **not** consume it directly. Instead a worktree tracks `main`:
-    `git -C /home/rajesh/work/algo/zen-ui worktree add /home/rajesh/work/algo/zen-ui-main main`.
+  https://github.com/Algorisys-Technologies/zen-ui.**
+- **Consumption (decided & working): alias to the local clone's built `dist/`.**
+  - The clone at `/home/rajesh/work/algo/zen-ui` is the working repo (currently on `dev`, which is
+    even with `main`). We consume its `packages/react/dist`. Its sibling `node_modules` is what lets
+    the consumer's `tsc` resolve the library's type-only deps (cva, radix) — a vendored copy can't,
+    which is why we alias the clone rather than copy the `dist`.
   - `frontend/vite.config.ts` aliases `@algorisys/zen-ui-react` →
-    `…/zen-ui-main/packages/react/dist/index.js` and `…/styles` → `…/dist/style.css`;
-    `frontend/tsconfig.json` maps the same to `dist/index.d.ts` / `dist/styles.d.ts`.
-  - We do **not** npm-install or link the package — its manifest uses `workspace:*` deps that only
-    resolve inside its monorepo and break a normal install. The lib build externalizes only React
-    and bundles everything else into `dist/index.js`, so a direct alias to `main`'s build is clean.
-  - `dist/` is gitignored upstream, so the worktree must be built once:
-    `cd /home/rajesh/work/algo/zen-ui-main && bun install && bun run build:lib`.
-- **Changing a zen-ui component (the workflow):** discuss → implement on a **`dev`** branch in
-  zen-ui → test there → **merge to `main`** → **push**. Then refresh our consumed copy:
-  `git -C /home/rajesh/work/algo/zen-ui-main pull && (cd …/zen-ui-main && bun run build:lib)`,
-  restart Vite. We never hand-edit the consumed `main` worktree.
-- zen-ui peer-deps React 18/19; we use React 19 to match zen-ui's own toolchain.
-- Import styles once: `import "@algorisys/zen-ui-react/styles";` (alias resolves it to `style.css`).
+    `…/zen-ui/packages/react/dist/index.js` and `…/styles` → `…/dist/style.css` (override the base
+    path with `ZEN_UI_DIST`); `frontend/tsconfig.json` maps the same `dist/*.d.ts`.
+  - **`resolve.dedupe: ["react","react-dom"]`** in vite.config is required — without it the
+    production bundle hits `Cannot read properties of null (reading 'useRef')` (two React copies).
+  - We do **not** npm-install/link the package — its manifest uses `workspace:*` deps that break a
+    normal install. The lib externalizes only React and bundles the rest into `dist/index.js`.
+  - `dist/` is gitignored upstream, so build it once: `cd …/zen-ui && bun install && bun run build:lib`.
+- **Changing a zen-ui component (the workflow):** implement on a **`dev`** branch → test → **merge
+  `main`** → **push**. Then in the clone `bun run build:lib` and restart Vite — the new build flows
+  into the app. **Always fix both React and Solid bindings** (build:lib + build:lib:solid).
+- The backend serves the built SPA when `FRONTEND_DIST` is set (with an index.html fallback for
+  client-side routes), so `go run .` alone can serve the whole app in one binary.
+- zen-ui peer-deps React 18/19; we use React 19. Import styles once:
+  `import "@algorisys/zen-ui-react/styles";` (alias resolves it to `style.css`).
 
 ### 11.5 Repo/runtime conventions
 - `frontend/` and `backend/` are independent build units under the project root (§6).

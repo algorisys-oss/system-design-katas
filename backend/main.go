@@ -120,6 +120,14 @@ func main() {
 
 	if dist := os.Getenv("FRONTEND_DIST"); dist != "" {
 		app.Static("/", dist)
+		// SPA fallback: client-side routes (e.g. /learn/:slug) have no file on
+		// disk, so serve index.html for any non-API GET that didn't match.
+		app.Get("/*", func(c *fiber.Ctx) error {
+			if strings.HasPrefix(c.Path(), "/api") {
+				return c.SendStatus(fiber.StatusNotFound)
+			}
+			return c.SendFile(filepath.Join(dist, "index.html"))
+		})
 	}
 
 	addr := ":" + env("PORT", "8080")

@@ -2,20 +2,22 @@ import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import { resolve } from "node:path";
 
-// We consume the in-house zen-ui library from its GitHub **main** branch, via a
-// dedicated git worktree pinned to main (zen-ui-main), aliased straight to its
-// built `dist/`. The lib bundles everything except React, so its workspace-only
-// deps don't matter here. We never edit this copy: zen-ui changes go dev branch
-// -> test -> merge main -> push, then `git pull` + `bun run build:lib` in the
-// worktree. See plan.md §11.4.
-const ZEN_DIST = resolve(
-  import.meta.dirname,
-  "../../../../work/algo/zen-ui-main/packages/react/dist",
-);
+// We consume the in-house zen-ui library from the local clone's built `dist/`
+// (its sibling node_modules resolves the library's type deps). The clone tracks
+// the workflow dev -> test -> merge main -> push; run `bun run build:lib` in the
+// clone after a change. The clone path is overridable via ZEN_UI_DIST. dedupe
+// (below) keeps a single React instance. See plan.md §11.4.
+const ZEN_DIST =
+  process.env.ZEN_UI_DIST ??
+  resolve(import.meta.dirname, "../../../../work/algo/zen-ui/packages/react/dist");
 
 export default defineConfig({
   plugins: [react()],
   resolve: {
+    // zen-ui's prebuilt dist imports React as an external; dedupe ensures the
+    // app and the aliased lib share ONE React copy (else the production bundle
+    // hits "Cannot read properties of null (reading 'useRef')").
+    dedupe: ["react", "react-dom"],
     alias: {
       // Most specific first.
       "@algorisys/zen-ui-react/styles": resolve(ZEN_DIST, "style.css"),
