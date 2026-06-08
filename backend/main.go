@@ -8,10 +8,12 @@
 //   GET /healthz            -> liveness
 //
 // Env:
-//   CONTENT_DIR    path to the content tree   (default: ../content)
-//   FRONTEND_DIST  if set, serve this static dir (built frontend) at /
-//   PORT           listen port                (default: 8080)
-//   CORS_ORIGINS   comma list for dev         (default: http://localhost:5173)
+//   CONTENT_DIR     path to the content tree   (default: ../content)
+//   FRONTEND_DIST   if set, serve this static dir (built frontend) at /
+//   PORT            listen port                (default: 8080)
+//   CORS_ORIGINS    comma list for dev         (default: http://localhost:5173)
+//   SD_WATCH        "0" disables content auto-reload (default: on)
+//   SD_WATCH_MS     poll interval in ms        (default: 1000)
 package main
 
 import (
@@ -19,12 +21,34 @@ import (
 	"os"
 	"path/filepath"
 	"sort"
+	"strconv"
 	"strings"
+	"sync"
+	"time"
 
 	"github.com/gofiber/fiber/v2"
 	"github.com/gofiber/fiber/v2/middleware/cors"
 	"gopkg.in/yaml.v3"
 )
+
+// holder wraps the current store behind a RWMutex so the watcher can swap it
+// while requests read it concurrently.
+type holder struct {
+	mu sync.RWMutex
+	st *store
+}
+
+func (h *holder) get() *store {
+	h.mu.RLock()
+	defer h.mu.RUnlock()
+	return h.st
+}
+
+func (h *holder) set(st *store) {
+	h.mu.Lock()
+	h.st = st
+	h.mu.Unlock()
+}
 
 // ChapterMeta is the frontmatter we expose to the app.
 type ChapterMeta struct {
@@ -60,21 +84,34 @@ func main() {
 	}
 	log.Printf("loaded %d chapters from %s", len(st.ordered), contentDir)
 
+	h := &holder{st: st}
+
+	// Auto-reload content on change (default on) so edits show up without a
+	// restart. Polls the tree's fingerprint; reloads only when it changes.
+	if env("SD_WATCH", "1") != "0" {
+		ms, _ := strconv.Atoi(env("SD_WATCH_MS", "1000"))
+		if ms <= 0 {
+			ms = 1000
+		}
+		go watch(contentDir, h, time.Duration(ms)*time.Millisecond)
+		log.Printf("watching %s for changes (every %dms)", contentDir, ms)
+	}
+
 	app := fiber.New(fiber.Config{AppName: "system-design"})
 	app.Use(cors.New(cors.Config{
 		AllowOrigins: env("CORS_ORIGINS", "http://localhost:5173"),
 	}))
 
 	app.Get("/healthz", func(c *fiber.Ctx) error {
-		return c.JSON(fiber.Map{"status": "ok", "chapters": len(st.ordered)})
+		return c.JSON(fiber.Map{"status": "ok", "chapters": len(h.get().ordered)})
 	})
 
 	app.Get("/api/curriculum", func(c *fiber.Ctx) error {
-		return c.JSON(st.curriculum())
+		return c.JSON(h.get().curriculum())
 	})
 
 	app.Get("/api/chapters/:slug", func(c *fiber.Ctx) error {
-		ch, ok := st.bySlug[c.Params("slug")]
+		ch, ok := h.get().bySlug[c.Params("slug")]
 		if !ok {
 			return c.Status(fiber.StatusNotFound).JSON(fiber.Map{"error": "chapter not found"})
 		}
@@ -88,6 +125,49 @@ func main() {
 	addr := ":" + env("PORT", "8080")
 	log.Printf("listening on %s", addr)
 	log.Fatal(app.Listen(addr))
+}
+
+// watch polls the content tree and swaps in a freshly-loaded store whenever the
+// fingerprint (file set + sizes + mtimes) changes.
+func watch(dir string, h *holder, interval time.Duration) {
+	last := fingerprint(dir)
+	for range time.Tick(interval) {
+		fp := fingerprint(dir)
+		if fp == last {
+			continue
+		}
+		last = fp
+		st, err := loadContent(dir)
+		if err != nil {
+			log.Printf("reload failed: %v", err)
+			continue
+		}
+		h.set(st)
+		log.Printf("content reloaded: %d chapters", len(st.ordered))
+	}
+}
+
+// fingerprint is a cheap signature of the markdown tree: it changes whenever any
+// .md file is added, removed, resized, or modified.
+func fingerprint(dir string) string {
+	var b strings.Builder
+	_ = filepath.WalkDir(dir, func(path string, d os.DirEntry, err error) error {
+		if err != nil || d.IsDir() || !strings.HasSuffix(path, ".md") {
+			return nil
+		}
+		info, err := d.Info()
+		if err != nil {
+			return nil
+		}
+		b.WriteString(path)
+		b.WriteByte(':')
+		b.WriteString(strconv.FormatInt(info.Size(), 10))
+		b.WriteByte(':')
+		b.WriteString(strconv.FormatInt(info.ModTime().UnixNano(), 10))
+		b.WriteByte('\n')
+		return nil
+	})
+	return b.String()
 }
 
 // --- curriculum shaping -----------------------------------------------------

@@ -25,8 +25,11 @@ frontend/                 # React + React Router 7 + Zustand + zen-ui
 ```bash
 cd backend
 go mod tidy        # fetches Fiber + yaml (first run, needs network)
-go run .           # listens on :8080
+go run .           # listens on :8080; auto-reloads content on change
 ```
+
+The backend watches `content/` and hot-reloads on any `.md` change (no restart needed). Disable
+with `SD_WATCH=0`; tune the poll interval with `SD_WATCH_MS` (default 1000).
 
 **Frontend** (Vite dev server, proxies `/api` → :8080):
 
