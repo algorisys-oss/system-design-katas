@@ -4,52 +4,140 @@ slug: stream-processing-patterns
 level: intermediate
 module: messaging-and-streaming
 order: 24
-reading_time_min: 14
-concepts: []
+reading_time_min: 15
+concepts: [stream-processing, windowing, stateful-processing, event-time, watermarks, batch-vs-stream]
 use_cases: []
-prerequisites: []
-status: draft
+prerequisites: [event-streaming-and-kafka, messaging-vs-streaming]
+status: published
 ---
 
 # Stream Processing Patterns
 
-> **Status: stub.** Author following the chapter recipe (see meta/style-guide.md).
-
 ## Hook — a motivating scenario
 
-_TODO_
+Your event stream carries every click, order, and sensor reading in real time. Product wants a live
+dashboard: "orders per minute," "trending products in the last 5 minutes," "alert if error rate spikes
+over a 30-second window." You can't answer these by storing everything and querying later — they're
+**continuous computations over an unbounded stream**. **Stream processing** is how you compute results
+*as events arrive*, and a few patterns cover most of it.
 
-## Mental model
+## Mental model — standing queries over a never-ending stream
 
-_TODO_
+Batch processing runs a query over a **finite, stored dataset** and finishes. Stream processing runs a
+**continuous (standing) query** over an **unbounded** stream — it never "finishes," it keeps emitting
+updated results as new events flow in. The key challenge: a stream has no end, so "compute the average"
+needs a boundary — which is what **windows** provide.
 
-## Build it up
+## Build it up — the core patterns
 
-_TODO_
+```compare
+{
+  "options": [
+    { "label": "Stateless (per-event)", "points": ["Transform/filter/route each event independently", "No memory between events", "Map, filter, enrich, reformat", "Trivial to scale"] },
+    { "label": "Stateful (aggregations)", "points": ["Maintains state across events (counts, sums, joins)", "Needs windows to bound 'over what?'", "Running totals, dedup, joins between streams", "State must be managed + fault-tolerant"] }
+  ]
+}
+```
+
+**Windowing** turns an infinite stream into finite chunks to aggregate over:
+- **Tumbling** — fixed, non-overlapping intervals ("orders per each 1-minute block").
+- **Sliding** — fixed size that slides ("trending in the last 5 minutes, updated every 10s" → overlaps).
+- **Session** — grouped by activity with a gap timeout (a user's browsing "session").
+
+```reveal
+{
+  "prompt": "Why can't you just 'compute the average' over a stream the way you would over a database table?",
+  "answer": "Because a stream is unbounded — it never ends, so 'the average of all events' would never produce a final answer and would require infinite memory. Stream processing instead computes over windows: bounded slices of the stream (e.g. each 1-minute tumbling window, or a sliding 5-minute window). The window gives a finite scope to aggregate, and the processor emits a result per window as time advances. So instead of one final average, you get a continuous series of windowed averages. Choosing the window type/size (tumbling vs sliding vs session) is how you define 'over what?' for an aggregation on infinite data."
+}
+```
+
+## Build it up — event time, lateness, and exactly-once
+
+Two realities make stateful streaming hard:
+
+- **Event time vs processing time.** Events carry the time they *happened* (event time), but arrive at
+  the processor later and out of order (processing time). For correct windows ("orders in the 10:00
+  minute") you bucket by **event time**, and use **watermarks** to decide "we've probably seen all
+  events up to time T, emit the window" — while handling **late** events that arrive after.
+- **Fault tolerance + exactly-once.** Stateful processors must checkpoint their state so they can
+  recover after a crash without double-counting. Modern frameworks offer **exactly-once** processing
+  via checkpoints + offset coordination (recall idempotency/at-least-once — exactly-once is engineered,
+  not free).
+
+```reveal
+{
+  "prompt": "A sensor's reading for 10:00:59 arrives at 10:01:30 due to network delay. Why does this break naive windowing, and what handles it?",
+  "answer": "If you window by processing time (when the event arrives), that 10:00:59 reading lands in the 10:01 window — wrong bucket — corrupting both minutes' aggregates. Correct results require windowing by event time (the 10:00:59 timestamp the event carries), so it counts toward the 10:00 window regardless of when it arrives. But then 'when is the 10:00 window done?' is unclear, since stragglers may still come. Watermarks solve this: the system tracks a watermark ('we believe all events up to time T have arrived') and closes/emits a window when the watermark passes its end, with a policy for late events (drop, or update the result). So event-time windowing + watermarks (+ late-data handling) is what keeps aggregates correct despite out-of-order, delayed events."
+}
+```
 
 ## In the wild
 
-_TODO_
+- **Stream processors:** Kafka Streams, Apache Flink, Spark Structured Streaming, ksqlDB — they
+  provide windowing, stateful aggregation, joins, event-time + watermarks, and exactly-once.
+- **Use cases:** real-time dashboards/metrics, fraud/anomaly detection, alerting on windows,
+  enrichment/ETL, recommendations, IoT sensor aggregation.
+- **Stream–stream and stream–table joins** combine streams with reference data in real time.
+- Builds directly on the event log (Kafka) from the previous chapters; many pipelines are
+  Kafka → stream processor → sink (DB/cache/dashboard).
 
-## Common misconception
+## Common misconception — "stream processing is just running batch jobs more often"
 
-_TODO_
+Micro-batching narrows the gap, but unbounded, out-of-order, stateful semantics are genuinely
+different.
+
+```reveal
+{
+  "prompt": "Why isn't stream processing simply 'batch, but on small frequent chunks'?",
+  "answer": "Running batch every few seconds (micro-batching) approximates streaming and is a real technique, but true stream processing must handle problems batch doesn't: the data is unbounded (no final dataset to query), events arrive out of order and late (so correctness needs event-time windowing + watermarks, not just 'process what's here now'), state must be maintained continuously and recovered exactly-once across failures, and results are continuously updated rather than computed once. A naive 'batch more often' approach buckets by arrival time (wrong for late events), recomputes from scratch instead of maintaining incremental state, and struggles with windows that span batch boundaries. So while micro-batch and streaming converge, the streaming model is defined by continuous, stateful, event-time-correct computation over infinite data — not just smaller batches."
+}
+```
+
+Stream processing = **continuous, stateful computation over an unbounded, out-of-order stream**, using
+**windows**, **event time + watermarks**, and **fault-tolerant state** — not merely frequent batch
+jobs.
 
 ## Self-test
 
 ```quiz
 {
-  "question": "TODO replace with a real question.",
-  "options": ["Option A", "Option B", "Option C"],
-  "answer": 0,
-  "explanation": "TODO why."
+  "question": "Windowing in stream processing exists to:",
+  "options": [
+    "Encrypt the stream",
+    "Bound an unbounded stream into finite chunks so aggregations (counts/averages) can be computed",
+    "Delete old events",
+    "Replace consumer groups"
+  ],
+  "answer": 1,
+  "explanation": "A stream never ends, so aggregations need windows (tumbling/sliding/session) to define 'over what?' to compute."
+}
+```
+
+```quiz
+{
+  "question": "To correctly aggregate events that arrive out of order/late, you should window by:",
+  "options": [
+    "Processing time (when the event arrived)",
+    "Event time (when the event happened), using watermarks to handle lateness",
+    "Random assignment",
+    "Consumer count"
+  ],
+  "answer": 1,
+  "explanation": "Event-time windowing buckets events by their real timestamp; watermarks decide when a window is complete and handle late data."
 }
 ```
 
 ## Key takeaways
 
-- TODO
+- **Stream processing** runs **continuous queries over an unbounded stream**, emitting updated results
+  as events arrive (vs finite, one-shot batch).
+- Patterns: **stateless** (per-event map/filter/enrich) and **stateful** (aggregations/joins) — the
+  latter needs **windows** (tumbling/sliding/session).
+- Correctness requires **event-time** windowing + **watermarks** (for out-of-order/late events) and
+  **fault-tolerant state** (checkpointing, engineered exactly-once).
+- It's not "frequent batch" — unbounded, out-of-order, stateful semantics make it a distinct model.
 
 ## Up next
 
-_TODO_
+We've leaned on brokers throughout; let's compare the two you'll meet most. Next: **RabbitMQ vs
+Kafka**.
