@@ -1,0 +1,90 @@
+# Repo index: system-design
+# columns: path | lang | lines | symbols(name:line; Owner{m:line ...} groups methods)
+
+.githooks/pre-commit | - | 23 |
+.gitignore | - | 13 |
+CLAUDE.md | - | 169 |
+README.md | - | 58 |
+assets/diagrams/.gitkeep | - | 0 |
+backend/go.mod | - | 22 |
+backend/go.sum | - | 31 |
+backend/main.go | go | 204 | main:15 ChapterMeta:30 Chapter:44 store:50 main:55 moduleNode:95 levelNode:100 curriculum:105 loadContent:137 parseFrontmatter:178 env:199
+content/00-foundations/00-how-computers-work.md | - | 163 |
+content/00-foundations/01-binary-and-data-representation.md | - | 58 |
+content/00-foundations/02-memory-hierarchy.md | - | 58 |
+content/00-foundations/03-cpu-basics.md | - | 58 |
+content/00-foundations/04-processes-threads-concurrency.md | - | 58 |
+content/00-foundations/05-latency-numbers.md | - | 58 |
+content/00-foundations/06-how-the-internet-works.md | - | 58 |
+content/00-foundations/07-ip-addressing.md | - | 58 |
+content/00-foundations/08-tcp.md | - | 58 |
+content/00-foundations/09-udp.md | - | 58 |
+content/00-foundations/10-tcp-vs-udp.md | - | 58 |
+content/00-foundations/11-dns.md | - | 58 |
+content/00-foundations/12-tls-https.md | - | 58 |
+content/00-foundations/13-http-fundamentals.md | - | 58 |
+content/00-foundations/14-where-your-data-lives.md | - | 58 |
+content/00-foundations/15-memory-vs-disk.md | - | 58 |
+content/00-foundations/16-hot-warm-cold-data.md | - | 58 |
+content/00-foundations/17-data-serialization.md | - | 58 |
+content/00-foundations/18-client-server-and-anatomy-of-a-request.md | - | 58 |
+content/00-foundations/19-rest-api-fundamentals.md | - | 58 |
+content/00-foundations/20-http-status-codes.md | - | 58 |
+content/00-foundations/21-api-path-and-query-params.md | - | 58 |
+content/00-foundations/22-api-pagination.md | - | 58 |
+content/00-foundations/23-api-versioning.md | - | 58 |
+content/00-foundations/24-authentication-vs-authorization.md | - | 58 |
+content/00-foundations/25-idempotency-and-safe-methods.md | - | 58 |
+content/00-foundations/26-api-gateway.md | - | 58 |
+content/00-foundations/27-rate-limiting.md | - | 58 |
+content/00-foundations/28-sql-vs-nosql.md | - | 58 |
+content/00-foundations/29-crud-operations.md | - | 58 |
+content/00-foundations/30-acid-properties.md | - | 58 |
+content/00-foundations/31-primary-and-foreign-keys.md | - | 58 |
+content/00-foundations/32-schema-design-and-normalization.md | - | 58 |
+content/00-foundations/33-database-transactions.md | - | 58 |
+content/00-foundations/34-database-indexing.md | - | 58 |
+content/00-foundations/35-database-reads-vs-writes.md | - | 58 |
+content/00-foundations/36-database-backups.md | - | 58 |
+content/00-foundations/37-caching-fundamentals.md | - | 58 |
+content/00-foundations/38-cache-hits-vs-misses.md | - | 58 |
+content/00-foundations/39-cache-eviction-policies.md | - | 58 |
+content/00-foundations/40-cdn.md | - | 58 |
+content/00-foundations/41-browser-cache-vs-server-cache.md | - | 58 |
+content/00-foundations/42-hld-vs-lld.md | - | 58 |
+content/00-foundations/43-back-of-the-envelope-estimation.md | - | 58 |
+content/00-foundations/44-vertical-vs-horizontal-scaling.md | - | 58 |
+content/00-foundations/45-load-balancing.md | - | 58 |
+content/00-foundations/46-proxies-and-reverse-proxies.md | - | 58 |
+content/00-foundations/47-single-point-of-failure.md | - | 58 |
+content/00-foundations/48-availability-and-the-nines.md | - | 58 |
+content/00-foundations/49-latency-vs-throughput.md | - | 58 |
+content/00-foundations/50-cap-theorem.md | - | 58 |
+content/00-foundations/51-capstone-design-a-url-shortener.md | - | 58 |
+frontend/bun.lock | - | 463 |
+frontend/index.html | - | 12 |
+frontend/package.json | - | 27 |
+frontend/src/api/client.ts | typescript | 15 | fetchCurriculum:5 fetchChapter:11
+frontend/src/api/types.ts | typescript | 26 | ChapterMeta:1 Chapter:14 ModuleNode:18 LevelNode:23
+frontend/src/app.tsx | typescript | 47 | App:8
+frontend/src/components/markdown.tsx | typescript | 55 | langOf:7 renderInteraction:12 Markdown:29
+frontend/src/components/sidebar.tsx | typescript | 46 | Sidebar:15
+frontend/src/components/use-curriculum.ts | typescript | 19 | useCurriculum:6
+frontend/src/index.css | - | 433 |
+frontend/src/interactions/compare.tsx | typescript | 37 | CompareOption:3 CompareProps:8 Compare:14
+frontend/src/interactions/index.tsx | typescript | 24 | isInteraction:22
+frontend/src/interactions/match.tsx | typescript | 93 | Pair:4 MatchProps:9 Match:17 pickRight:30
+frontend/src/interactions/quiz.tsx | typescript | 55 | QuizProps:4 Quiz:13
+frontend/src/interactions/reveal.tsx | typescript | 25 | RevealProps:8 Reveal:14
+frontend/src/interactions/stepper.tsx | typescript | 51 | StepperStep:4 StepperProps:9 StepperWalkthrough:16
+frontend/src/main.tsx | typescript | 16 |
+frontend/src/pages/chapter.tsx | typescript | 50 | Chapter:9
+frontend/src/pages/home.tsx | typescript | 39 | Home:5
+frontend/src/store/use-app-store.ts | typescript | 31 | AppState:6
+frontend/tsconfig.json | - | 29 |
+frontend/vite.config.ts | typescript | 31 |
+meta/concept-map.md | - | 13 |
+meta/glossary.md | - | 15 |
+meta/style-guide.md | - | 135 |
+plan.md | - | 475 |
+use-cases/readme.md | - | 7 |

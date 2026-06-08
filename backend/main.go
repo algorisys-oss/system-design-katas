@@ -1,0 +1,204 @@
+// System Design course backend.
+//
+// A thin reader over the Markdown content tree (../content). No database:
+// chapters are read from disk and cached in memory at startup.
+//
+//   GET /api/curriculum     -> levels -> modules -> chapters (metadata, ordered)
+//   GET /api/chapters/:slug -> one chapter (metadata + raw markdown body)
+//   GET /healthz            -> liveness
+//
+// Env:
+//   CONTENT_DIR    path to the content tree   (default: ../content)
+//   FRONTEND_DIST  if set, serve this static dir (built frontend) at /
+//   PORT           listen port                (default: 8080)
+//   CORS_ORIGINS   comma list for dev         (default: http://localhost:5173)
+package main
+
+import (
+	"log"
+	"os"
+	"path/filepath"
+	"sort"
+	"strings"
+
+	"github.com/gofiber/fiber/v2"
+	"github.com/gofiber/fiber/v2/middleware/cors"
+	"gopkg.in/yaml.v3"
+)
+
+// ChapterMeta is the frontmatter we expose to the app.
+type ChapterMeta struct {
+	Title         string   `yaml:"title" json:"title"`
+	Slug          string   `yaml:"slug" json:"slug"`
+	Level         string   `yaml:"level" json:"level"`
+	Module        string   `yaml:"module" json:"module"`
+	Order         int      `yaml:"order" json:"order"`
+	ReadingMinute int      `yaml:"reading_time_min" json:"readingTimeMin"`
+	Concepts      []string `yaml:"concepts" json:"concepts"`
+	UseCases      []string `yaml:"use_cases" json:"useCases"`
+	Prerequisites []string `yaml:"prerequisites" json:"prerequisites"`
+	Status        string   `yaml:"status" json:"status"`
+}
+
+// Chapter is metadata plus the raw markdown body.
+type Chapter struct {
+	ChapterMeta
+	Body string `json:"body"`
+}
+
+// store is the in-memory cache built once at startup.
+type store struct {
+	bySlug   map[string]Chapter
+	ordered  []Chapter // sorted by level then order
+}
+
+func main() {
+	contentDir := env("CONTENT_DIR", "../content")
+	st, err := loadContent(contentDir)
+	if err != nil {
+		log.Fatalf("load content: %v", err)
+	}
+	log.Printf("loaded %d chapters from %s", len(st.ordered), contentDir)
+
+	app := fiber.New(fiber.Config{AppName: "system-design"})
+	app.Use(cors.New(cors.Config{
+		AllowOrigins: env("CORS_ORIGINS", "http://localhost:5173"),
+	}))
+
+	app.Get("/healthz", func(c *fiber.Ctx) error {
+		return c.JSON(fiber.Map{"status": "ok", "chapters": len(st.ordered)})
+	})
+
+	app.Get("/api/curriculum", func(c *fiber.Ctx) error {
+		return c.JSON(st.curriculum())
+	})
+
+	app.Get("/api/chapters/:slug", func(c *fiber.Ctx) error {
+		ch, ok := st.bySlug[c.Params("slug")]
+		if !ok {
+			return c.Status(fiber.StatusNotFound).JSON(fiber.Map{"error": "chapter not found"})
+		}
+		return c.JSON(ch)
+	})
+
+	if dist := os.Getenv("FRONTEND_DIST"); dist != "" {
+		app.Static("/", dist)
+	}
+
+	addr := ":" + env("PORT", "8080")
+	log.Printf("listening on %s", addr)
+	log.Fatal(app.Listen(addr))
+}
+
+// --- curriculum shaping -----------------------------------------------------
+
+type moduleNode struct {
+	Module   string        `json:"module"`
+	Chapters []ChapterMeta `json:"chapters"`
+}
+
+type levelNode struct {
+	Level   string       `json:"level"`
+	Modules []moduleNode `json:"modules"`
+}
+
+func (s *store) curriculum() []levelNode {
+	// preserve first-seen order of levels and modules from the ordered slice
+	levelOrder := []string{}
+	levels := map[string]map[string]*moduleNode{}
+	moduleOrder := map[string][]string{}
+
+	for _, ch := range s.ordered {
+		if _, ok := levels[ch.Level]; !ok {
+			levels[ch.Level] = map[string]*moduleNode{}
+			levelOrder = append(levelOrder, ch.Level)
+		}
+		if _, ok := levels[ch.Level][ch.Module]; !ok {
+			levels[ch.Level][ch.Module] = &moduleNode{Module: ch.Module}
+			moduleOrder[ch.Level] = append(moduleOrder[ch.Level], ch.Module)
+		}
+		mn := levels[ch.Level][ch.Module]
+		mn.Chapters = append(mn.Chapters, ch.ChapterMeta)
+	}
+
+	out := []levelNode{}
+	for _, lvl := range levelOrder {
+		ln := levelNode{Level: lvl}
+		for _, mod := range moduleOrder[lvl] {
+			ln.Modules = append(ln.Modules, *levels[lvl][mod])
+		}
+		out = append(out, ln)
+	}
+	return out
+}
+
+// --- loading ----------------------------------------------------------------
+
+func loadContent(dir string) (*store, error) {
+	st := &store{bySlug: map[string]Chapter{}}
+	err := filepath.WalkDir(dir, func(path string, d os.DirEntry, err error) error {
+		if err != nil {
+			return err
+		}
+		if d.IsDir() || !strings.HasSuffix(path, ".md") {
+			return nil
+		}
+		base := strings.ToLower(filepath.Base(path))
+		if base == "readme.md" {
+			return nil
+		}
+		raw, err := os.ReadFile(path)
+		if err != nil {
+			return err
+		}
+		meta, body, ok := parseFrontmatter(raw)
+		if !ok || meta.Slug == "" {
+			log.Printf("skip %s: missing/invalid frontmatter", path)
+			return nil
+		}
+		st.bySlug[meta.Slug] = Chapter{ChapterMeta: meta, Body: body}
+		return nil
+	})
+	if err != nil {
+		return nil, err
+	}
+	for _, ch := range st.bySlug {
+		st.ordered = append(st.ordered, ch)
+	}
+	sort.Slice(st.ordered, func(i, j int) bool {
+		if st.ordered[i].Level != st.ordered[j].Level {
+			return st.ordered[i].Level < st.ordered[j].Level
+		}
+		return st.ordered[i].Order < st.ordered[j].Order
+	})
+	return st, nil
+}
+
+// parseFrontmatter splits a `--- yaml --- body` document.
+func parseFrontmatter(raw []byte) (ChapterMeta, string, bool) {
+	s := string(raw)
+	if !strings.HasPrefix(s, "---") {
+		return ChapterMeta{}, "", false
+	}
+	rest := s[3:]
+	end := strings.Index(rest, "\n---")
+	if end < 0 {
+		return ChapterMeta{}, "", false
+	}
+	fm := rest[:end]
+	body := rest[end+len("\n---"):]
+	body = strings.TrimPrefix(body, "\n")
+
+	var meta ChapterMeta
+	if err := yaml.Unmarshal([]byte(fm), &meta); err != nil {
+		return ChapterMeta{}, "", false
+	}
+	return meta, strings.TrimLeft(body, "\n"), true
+}
+
+func env(k, def string) string {
+	if v := os.Getenv(k); v != "" {
+		return v
+	}
+	return def
+}
