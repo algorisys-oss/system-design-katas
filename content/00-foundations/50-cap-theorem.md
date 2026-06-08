@@ -84,6 +84,21 @@ systems use multiple datastores (polyglot persistence).
 }
 ```
 
+Drag the dial to see what you give up **during a network partition** — and that the real choice is
+*per data*, not one switch for the whole system:
+
+```tradeoff
+{
+  "title": "During a partition: what do you give up?",
+  "axis": { "left": "Consistency", "right": "Availability" },
+  "steps": [
+    { "label": "Consistency (CP)", "detail": "Refuse operations that can't be kept correct — reads never go stale, but some requests fail (unavailable) until the partition heals. Right for the money path: payments, inventory, a bank balance." },
+    { "label": "Per-data mix", "detail": "Pick per use case within ONE app — CP for the order/charge path, AP for the feed/cart. Real systems do both (polyglot persistence). The point of the chapter." },
+    { "label": "Availability (AP)", "detail": "Always respond — stay up, but reads may be briefly stale (eventual consistency: available now, consistent soon). Right for like counts, feeds, recommendations." }
+  ]
+}
+```
+
 ## In the wild
 
 - **CP stores:** ZooKeeper, etcd, traditional relational DBs in strict modes — for coordination,

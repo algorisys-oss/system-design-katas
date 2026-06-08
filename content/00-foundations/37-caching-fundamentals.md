@@ -126,6 +126,23 @@ serves wrong data.
 }
 ```
 
+## Recap — key terms
+
+Flip each card to check yourself, then move through the deck:
+
+```flashcards
+{
+  "title": "Caching fundamentals — key terms",
+  "cards": [
+    { "front": "Cache", "back": "A copy of hot data kept in a faster store to avoid slow recompute/refetch — built on locality." },
+    { "front": "Cache hit / miss", "back": "Hit: the data was in the cache (fast). Miss: it wasn't, so you fall back to the source and (usually) populate the cache." },
+    { "front": "Hit ratio", "back": "Fraction of reads served from cache. The lever that decides whether a cache actually helps — a low hit ratio adds overhead for little gain." },
+    { "front": "TTL (time-to-live)", "back": "How long a cached entry stays valid before it expires — the simplest way to bound staleness." },
+    { "front": "Staleness", "back": "A cached copy drifting from the source of truth. The core cost of caching: you trade freshness for speed and must manage invalidation." }
+  ]
+}
+```
+
 ## Key takeaways
 
 - A **cache** keeps copies of hot data in a fast store to avoid slow recompute/refetch — built on
