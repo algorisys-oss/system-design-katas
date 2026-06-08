@@ -46,8 +46,11 @@ reaching your origin region. It's the far end of the proximity spectrum you've b
 - **Edge functions** (Cloudflare Workers, Lambda@Edge, Fastly Compute): auth/token checks, redirects,
   request rewriting, A/B routing, personalization, header/geolocation logic, simple API responses,
   bot/WAF filtering — executed at the PoP.
-- **Edge key-value / state** (Workers KV, Durable Objects): small, mostly-read, eventually-consistent
-  data (config, feature flags, sessions) replicated to the edge.
+- **Edge key-value / state** (e.g. Workers KV): small, mostly-read, **eventually-consistent** data
+  (config, feature flags, sessions) replicated to the edge. (Some platforms also offer single-home
+  **strongly-consistent** edge primitives — e.g. Cloudflare **Durable Objects** — where each object is
+  pinned to one location for serialized, consistent access; that's a coordination point, not the
+  eventually-consistent replicated model.)
 
 **Not suited to the edge:** heavy computation, large datasets, and anything needing **strong
 consistency / transactions** — edge state is distributed across hundreds of locations, so it's

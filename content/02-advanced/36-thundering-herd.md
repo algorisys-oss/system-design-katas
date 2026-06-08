@@ -91,7 +91,7 @@ In practice you layer them:
 ## In the wild
 
 - **Caching layers** combat stampedes with **randomized TTLs, single-flight/coalescing
-  (`golang/x/sync/singleflight`, Go's `singleflight`), and stale-while-revalidate** (CDNs, Redis
+  (Go's `golang.org/x/sync/singleflight`), and stale-while-revalidate** (CDNs, Redis
   patterns — recall caching chapters).
 - **Client SDKs / retry libraries** use **exponential backoff + jitter** (AWS SDK default) and circuit
   breakers to avoid retry storms.

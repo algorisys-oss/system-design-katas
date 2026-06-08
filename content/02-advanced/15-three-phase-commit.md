@@ -33,7 +33,8 @@ lesson in the limits of distributed agreement.
 The point of the extra phase: **pre-commit signals that everyone agreed to commit**. So if the
 coordinator dies, a participant that reached **pre-commit can safely commit on timeout** (it knows all
 voted YES); one that's still in the voting phase can safely **abort on timeout**. This makes 3PC
-**non-blocking** under a coordinator crash — the fix 2PC lacked.
+**non-blocking** under a clean coordinator crash (in a **fail-stop, partition-free** model) — the fix
+2PC lacked.
 
 ```sequence
 {

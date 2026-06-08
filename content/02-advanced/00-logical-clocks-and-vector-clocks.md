@@ -88,8 +88,9 @@ So vector clocks can **distinguish causal from concurrent** — the thing Lampor
   version vectors)** to detect concurrent writes and surface conflicts/siblings for resolution (recall
   leaderless replication + conflict resolution).
 - **CRDTs** (a later chapter) build on causality tracking to merge automatically.
-- **Lamport clocks** underpin many algorithms needing a consistent total order (and inspired Spanner's
-  TrueTime approach of *bounding* clock uncertainty rather than trusting raw timestamps).
+- **Lamport clocks** underpin many algorithms needing a consistent total order; a *contrasting*
+  approach is Spanner's **TrueTime**, which instead **bounds physical-clock uncertainty** (GPS + atomic
+  clocks) rather than tracking causality — different tool, same goal of safe ordering.
 - **Last-Write-Wins** by wall-clock timestamp (recall multi-leader) is exactly the unreliable approach
   these fix — LWW silently loses data under clock skew.
 

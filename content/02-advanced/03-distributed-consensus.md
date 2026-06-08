@@ -85,8 +85,9 @@ gather a majority — that overlap is what guarantees safety. (5 nodes → need 
 
 ## In the wild
 
-- **Consensus systems:** etcd and Consul (Raft), ZooKeeper (Zab, a Raft-like protocol), Google Chubby
-  (Paxos) — used for **config, service discovery, leader election, and distributed locks**.
+- **Consensus systems:** etcd and Consul (Raft), ZooKeeper (Zab, a leader-based atomic-broadcast
+  protocol in the same family — and predating Raft), Google Chubby (Paxos) — used for **config, service
+  discovery, leader election, and distributed locks**.
 - **NewSQL databases** (Spanner, CockroachDB, YugabyteDB) use Paxos/Raft per shard to keep replicas
   strongly consistent (recall distributed databases).
 - Consensus is **expensive** (a majority round trip per decision), so it's used for **metadata/control

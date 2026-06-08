@@ -7,7 +7,7 @@ order: 21
 reading_time_min: 16
 concepts: [lsm-tree, memtable, sstable, compaction, write-amplification, b-tree, write-optimized]
 use_cases: []
-prerequisites: [database-indexing, memory-vs-disk, bloom-filters]
+prerequisites: [database-indexing, memory-vs-disk]
 status: published
 ---
 
