@@ -13,3 +13,6 @@ HANDOFF.md
 # --- Internal publishing tooling (not needed downstream) ---
 .ossignore
 scripts/publish-oss.sh
+
+# --- Internal QA / review notes ---
+meta/content-review-2026-06-10.md
