@@ -1,5 +1,6 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
+import { notifyCompletion } from "./skillzengine-bridge";
 
 // Global app state. No backend persistence yet (no DB) — reader progress and
 // theme live in localStorage. When users/sessions land, sync this server-side.
@@ -27,11 +28,23 @@ export const useAppStore = create<AppState>()(
     (set, get) => ({
       completed: {},
       markComplete: (slug) =>
-        set((s) => ({ completed: { ...s.completed, [slug]: true } })),
+        set((s) => {
+          if (!s.completed[slug]) {
+            notifyCompletion(slug);
+            return { completed: { ...s.completed, [slug]: true } };
+          }
+          return s;
+        }),
       toggleComplete: (slug) =>
-        set((s) => ({
-          completed: { ...s.completed, [slug]: !s.completed[slug] },
-        })),
+        set((s) => {
+          const nextVal = !s.completed[slug];
+          if (nextVal) {
+            notifyCompletion(slug);
+          }
+          return {
+            completed: { ...s.completed, [slug]: nextVal },
+          };
+        }),
       isComplete: (slug) => !!get().completed[slug],
       sidebarOpen: true,
       toggleSidebar: () => set((s) => ({ sidebarOpen: !s.sidebarOpen })),
