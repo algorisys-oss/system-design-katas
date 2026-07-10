@@ -10,7 +10,6 @@
     "lint": "eslint src"
   },
   "dependencies": {
-    "@algorisys/zen-ui-react": "file:/home/algo78/Desktop/Projects/zen-ui/packages/react",
     "react": "^19.1.1",
     "react-dom": "^19.1.1",
     "react-markdown": "^9.0.1",
