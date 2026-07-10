@@ -9,7 +9,7 @@ import { resolve } from "node:path";
 // (below) keeps a single React instance. See plan.md §11.4.
 const ZEN_DIST =
   process.env.ZEN_UI_DIST ??
-  resolve(import.meta.dirname, "../../../zen-ui/packages/react/dist");
+  resolve(import.meta.dirname, " ../../../../work/algo/zen-ui/packages/react/dist");
 
 export default defineConfig({
   // Default "/" for dev and real-server deploys. For GitHub Pages (project

@@ -2,7 +2,11 @@
   "compilerOptions": {
     "target": "ES2022",
     "useDefineForClassFields": true,
-    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "lib": [
+      "ES2022",
+      "DOM",
+      "DOM.Iterable"
+    ],
     "module": "ESNext",
     "skipLibCheck": true,
     "moduleResolution": "bundler",
@@ -14,10 +18,10 @@
     "jsx": "react-jsx",
     "paths": {
       "@algorisys/zen-ui-react": [
-        "../../../zen-ui/packages/react/dist/index.d.ts"
+        " ../../../../work/algo/zen-ui/packages/react/dist/index.d.ts"
       ],
       "@algorisys/zen-ui-react/styles": [
-        "../../../zen-ui/packages/react/dist/styles.d.ts"
+        " ../../../../work/algo/zen-ui/packages/react/dist/styles.d.ts"
       ]
     },
     "strict": true,
@@ -25,5 +29,7 @@
     "noUnusedParameters": true,
     "noFallthroughCasesInSwitch": true
   },
-  "include": ["src"]
+  "include": [
+    "src"
+  ]
 }
