@@ -18,10 +18,10 @@
     "jsx": "react-jsx",
     "paths": {
       "@algorisys/zen-ui-react": [
-        " ../../../../work/algo/zen-ui/packages/react/dist/index.d.ts"
+        "../../../../work/algo/zen-ui/packages/react/dist/index.d.ts"
       ],
       "@algorisys/zen-ui-react/styles": [
-        " ../../../../work/algo/zen-ui/packages/react/dist/styles.d.ts"
+        "../../../../work/algo/zen-ui/packages/react/dist/styles.d.ts"
       ]
     },
     "strict": true,
