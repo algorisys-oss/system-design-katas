@@ -333,22 +333,29 @@ rebuilt or replaced without touching a single chapter.
 ### 11.4 zen-ui consumption & change workflow
 - zen-ui is the in-house UI library. **Source of truth: GitHub `main` branch —
   https://github.com/Algorisys-Technologies/zen-ui.**
-- **Consumption (decided & working): alias to the local clone's built `dist/`.**
-  - The clone at `/home/rajesh/work/algo/zen-ui` is the working repo (currently on `dev`, which is
-    even with `main`). We consume its `packages/react/dist`. Its sibling `node_modules` is what lets
-    the consumer's `tsc` resolve the library's type-only deps (cva, radix) — a vendored copy can't,
-    which is why we alias the clone rather than copy the `dist`.
+- **Consumption (decided & working): alias to a git submodule's built `dist/`.**
+  - zen-ui is vendored as a git submodule at `vendor/zen-ui`, tracking the GitHub `main` branch
+    (URL recorded in `.gitmodules` — no machine-specific path). We consume its
+    `packages/react/dist`. Building inside the submodule (`bun install`) also gives it the sibling
+    `node_modules` that lets the consumer's `tsc` resolve the library's type-only deps (cva, radix)
+    — a bare vendored `dist` copy can't, which is why we alias the submodule rather than copy it.
   - `frontend/vite.config.ts` aliases `@algorisys/zen-ui-react` →
-    `…/zen-ui/packages/react/dist/index.js` and `…/styles` → `…/dist/style.css` (override the base
-    path with `ZEN_UI_DIST`); `frontend/tsconfig.json` maps the same `dist/*.d.ts`.
+    `../vendor/zen-ui/packages/react/dist/index.js` and `…/styles` → `…/dist/style.css` (override
+    the base path with `ZEN_UI_DIST` to point at a local dev clone); `frontend/tsconfig.json` maps
+    the same `dist/*.d.ts`.
   - **`resolve.dedupe: ["react","react-dom"]`** in vite.config is required — without it the
     production bundle hits `Cannot read properties of null (reading 'useRef')` (two React copies).
-  - We do **not** npm-install/link the package — its manifest uses `workspace:*` deps that break a
-    normal install. The lib externalizes only React and bundles the rest into `dist/index.js`.
-  - `dist/` is gitignored upstream, so build it once: `cd …/zen-ui && bun install && bun run build:lib`.
-- **Changing a zen-ui component (the workflow):** implement on a **`dev`** branch → test → **merge
-  `main`** → **push**. Then in the clone `bun run build:lib` and restart Vite — the new build flows
-  into the app. **Always fix both React and Solid bindings** (build:lib + build:lib:solid).
+  - We do **not** npm-install the package — its manifest uses `workspace:*` deps that break a
+    normal install, the repo ships no committed `dist/`, and a `github:` dep can't address the
+    `packages/react` subdirectory. The lib externalizes only React and bundles the rest into
+    `dist/index.js`.
+  - `dist/` is gitignored upstream, so build it once after checkout:
+    `git submodule update --init vendor/zen-ui && cd vendor/zen-ui && bun install && bun run build:lib`.
+- **Changing a zen-ui component (the workflow):** implement on a **`dev`** branch in a local dev
+  clone → test → **merge `main`** → **push**. Then bump the consumed submodule
+  (`git submodule update --remote vendor/zen-ui`), rebuild (`cd vendor/zen-ui && bun run build:lib`),
+  restart Vite, and commit the bumped submodule pointer here. **Always fix both React and Solid
+  bindings** (build:lib + build:lib:solid).
 - The backend serves the built SPA when `FRONTEND_DIST` is set (with an index.html fallback for
   client-side routes), so `go run .` alone can serve the whole app in one binary.
 - zen-ui peer-deps React 18/19; we use React 19. Import styles once:

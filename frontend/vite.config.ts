@@ -2,14 +2,15 @@ import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import { resolve } from "node:path";
 
-// We consume the in-house zen-ui library from the local clone's built `dist/`
-// (its sibling node_modules resolves the library's type deps). The clone tracks
-// the workflow dev -> test -> merge main -> push; run `bun run build:lib` in the
-// clone after a change. The clone path is overridable via ZEN_UI_DIST. dedupe
-// (below) keeps a single React instance. See plan.md §11.4.
+// We consume the in-house zen-ui library from the `vendor/zen-ui` git submodule
+// (https://github.com/Algorisys-Technologies/zen-ui, pinned to `main`), building
+// its `dist/` locally: `git submodule update --init`, then in vendor/zen-ui run
+// `bun install && bun run build:lib`. The path is overridable via ZEN_UI_DIST
+// (e.g. to point at a local dev clone). dedupe (below) keeps a single React
+// instance. See plan.md §11.4.
 const ZEN_DIST =
   process.env.ZEN_UI_DIST ??
-  resolve(import.meta.dirname, "../../../../work/algo/zen-ui/packages/react/dist");
+  resolve(import.meta.dirname, "../vendor/zen-ui/packages/react/dist");
 
 export default defineConfig({
   // Default "/" for dev and real-server deploys. For GitHub Pages (project

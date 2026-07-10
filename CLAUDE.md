@@ -127,19 +127,23 @@ system-design/
 
 - **Source of truth:** GitHub `main` branch — https://github.com/Algorisys-Technologies/zen-ui.
   We always consume `main`.
-- **Local clones:** `/home/rajesh/work/algo/zen-ui` (on `dev`, active work — do **not** consume)
-  and a `main`-tracking worktree `/home/rajesh/work/algo/zen-ui-main` (what we consume). The
-  React binding is
+- **Vendored as a git submodule:** `vendor/zen-ui` tracks the GitHub `main` branch (URL in
+  `.gitmodules`, no machine-specific path). Init/refresh with
+  `git submodule update --init --remote vendor/zen-ui`, then build its `dist/` from inside it:
+  `cd vendor/zen-ui && bun install && bun run build:lib`. The React binding is
   `packages/react` → `@algorisys/zen-ui-react` (shadcn-style primitives on Radix, themed via
   `--zen-*` CSS variables). ~21 primitives + higher-level `Form` (RHF+Zod), `DataTable`
   (TanStack), `Combobox` (cmdk), `Stepper`, `Tabs`, `Card`, `Dialog`, etc.
 - **Use `main` branch, React components only** (the repo also ships a Solid binding — ignore it).
-- **Consumption:** the frontend aliases `@algorisys/zen-ui-react` directly to the built
-  `dist/` (Vite alias + tsconfig path). We do **not** install/link it — its `workspace:*` deps
-  break a normal install, and the lib bundles everything except React. See plan.md §11.4.
-- **Fixing components (workflow):** make the change on a `dev` branch in the dev clone
-  (`/home/rajesh/work/algo/zen-ui`), test, **merge to `main`, push**. Then in the consumed
-  worktree: `git -C /home/rajesh/work/algo/zen-ui-main pull && bun run build:lib`, restart Vite.
+- **Consumption:** the frontend aliases `@algorisys/zen-ui-react` directly to the submodule's
+  built `dist/` (Vite alias + tsconfig path, both under `../vendor/zen-ui/packages/react/dist`;
+  overridable via `ZEN_UI_DIST` to point at a local dev clone). We do **not** install it as an
+  npm dep — its `workspace:*` deps break a normal install, the repo ships no committed `dist/`,
+  and `github:` can't address the `packages/react` subdirectory. See plan.md §11.4.
+- **Fixing components (workflow):** make the change on a `dev` branch in a local dev clone, test,
+  **merge to `main`, push**. Then update the consumed submodule:
+  `git submodule update --remote vendor/zen-ui && cd vendor/zen-ui && bun run build:lib`, restart
+  Vite. Commit the bumped submodule pointer in this repo.
 - **Always fix BOTH bindings:** zen-ui ships React *and* Solid (`packages/react` + `packages/solid`,
   same cva variants). Any component fix must be applied to both for parity, and built/tested with
   `bun run build:lib` **and** `bun run build:lib:solid`, so Solid consumers aren't left broken.
