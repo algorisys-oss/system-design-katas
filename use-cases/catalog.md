@@ -7,10 +7,11 @@ requirements → estimation → API → architecture → deep dives → trade-of
 recap → concepts exercised. See [../plan.md](../plan.md) §4 for the use-case-driven philosophy.
 
 > Status legend: ✅ authored · 🔗 already covered as a capstone in `content/` (linked, not duplicated).
-> **23 standalone walkthroughs authored** + 5 linked capstones.
+> **24 standalone walkthroughs authored** + 5 linked capstones.
 
 ## Already covered (capstones in content/)
-- 🔗 **URL shortener** — `content/00-foundations/51-capstone-design-a-url-shortener.md`
+- 🔗 **URL shortener (base design)** — `content/00-foundations/51-capstone-design-a-url-shortener.md`
+  (from-scratch design; the standalone **23 · url-shortener** below extends it to the viral/hot-key scaling incident)
 - 🔗 **News feed** — `content/01-intermediate/38-capstone-design-a-news-feed.md`
 - 🔗 **Chat / messaging** — `content/01-intermediate/39-capstone-design-a-chat-system.md`
 - 🔗 **Distributed key-value store (Dynamo)** — `content/02-advanced/48-capstone-distributed-key-value-store.md`
@@ -31,6 +32,7 @@ recap → concepts exercised. See [../plan.md](../plan.md) §4 for the use-case-
 - ✅ **09 · web-crawler** — Google-scale crawl + index; frontier, politeness, dedup, inverted index.
 - ✅ **10 · proximity-service** — Yelp/nearby; geohash/quadtree/S2, range queries, read-heavy.
 - ✅ **11 · e-commerce-flash-sale** — Amazon + flash sale; inventory concurrency, oversell, thundering herd.
+- ✅ **23 · url-shortener** — bit.ly under a viral spike; hot keys, CDN edge caching, local cache, coalescing, stateless scaling.
 
 ## Module C — Real-time & data-intensive (`real-time-and-data-intensive`)
 - ✅ **12 · collaborative-editor** — Google Docs; OT vs CRDT, presence.
@@ -80,3 +82,4 @@ several systems. Authoritative per-file list is each walkthrough's "Concepts exe
 | rag-vector-search | database-sharding · caching-patterns · replication-strategies · high-cardinality-data · lambda-vs-kappa |
 | recommendation-system | stream-processing-patterns · cqrs · caching-patterns · lambda-vs-kappa |
 | feature-store | cqrs · time-series-databases · caching-patterns · event-sourcing · polyglot-persistence |
+| url-shortener | caching-fundamentals · hot-partitions · cdn/edge-caching · thundering-herd · consistent-hashing · database-replication · horizontal-scaling |
