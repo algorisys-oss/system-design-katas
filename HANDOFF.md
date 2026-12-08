@@ -6,8 +6,7 @@
 Build a public, highly-interactive **system design course**. **All content is DONE** — Foundations
 (52), Intermediate (40), Advanced (50) = **142 chapters**, plus **23 "Design X" use-case
 walkthroughs** (`use-cases/`, a 4th "Use Cases" section). Everything authored, validated,
-accuracy-reviewed, and pushed. Remaining optional work: **deploy**, and a public OSS mirror (see
-`scripts/publish-oss.sh` — LLM-free clean copy to github.com/algorisys-oss/system-design-katas).
+accuracy-reviewed, and pushed. Remaining optional work: **deploy**. The public repo is github.com/algorisys-oss/system-design-katas.
 
 ## Status / where we stopped
 - **Foundations (52):** complete, accuracy-reviewed, UX-polished, pushed.
