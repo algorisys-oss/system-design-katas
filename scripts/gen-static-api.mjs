@@ -4,6 +4,8 @@
 // with no server. Produces:
 //   <outDir>/curriculum.json            (LevelNode[])
 //   <outDir>/chapters/<slug>.json       (Chapter = meta + body)
+// and, one level up (the site root), the files SkillzEngine reads:
+//   kata-catalog.json, learning-path-metadata.json
 //
 // Usage: node scripts/gen-static-api.mjs [outDir]
 //   outDir defaults to frontend/dist/api
@@ -15,6 +17,7 @@
 import { readdirSync, readFileSync, mkdirSync, writeFileSync, rmSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, resolve, join } from "node:path";
+import { buildKataCatalog, buildLearningPathMetadata } from "./skillzengine-catalog.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(__dirname, "..");
@@ -26,6 +29,9 @@ const USE_CASES_DIR = resolve(ROOT, "use-cases"); // sibling of content/
 function levelRank(level) {
   return { foundations: 0, intermediate: 1, advanced: 2, "use-cases": 3 }[level] ?? 99;
 }
+
+// Windows checkouts may have CRLF endings; the parser and the output use LF.
+const readText = (path) => readFileSync(path, "utf8").replace(/\r\n/g, "\n");
 
 // --- minimal frontmatter parser (matches our simple, hand-authored YAML) -----
 function parseFrontmatter(raw, file) {
@@ -80,8 +86,7 @@ for (const dir of LEVEL_DIRS) {
   for (const f of files) {
     if (!f.endsWith(".md") || f.toLowerCase() === "readme.md") continue;
     const path = join(CONTENT, dir, f);
-    const raw = readFileSync(path, "utf8");
-    const { fm, body } = parseFrontmatter(raw, path);
+    const { fm, body } = parseFrontmatter(readText(path), path);
     const meta = toMeta(fm);
     if (!meta.slug) throw new Error(`${path}: missing slug`);
     chapters.push({ ...meta, body });
@@ -93,7 +98,7 @@ try {
     const lc = f.toLowerCase();
     if (!f.endsWith(".md") || lc === "readme.md" || lc === "catalog.md") continue;
     const path = join(USE_CASES_DIR, f);
-    const { fm, body } = parseFrontmatter(readFileSync(path, "utf8"), path);
+    const { fm, body } = parseFrontmatter(readText(path), path);
     const meta = toMeta(fm);
     if (!meta.slug) throw new Error(`${path}: missing slug`);
     chapters.push({ ...meta, body });
@@ -133,6 +138,16 @@ mkdirSync(join(OUT, "chapters"), { recursive: true });
 writeFileSync(join(OUT, "curriculum.json"), JSON.stringify(curriculum));
 for (const ch of chapters) {
   writeFileSync(join(OUT, "chapters", `${ch.slug}.json`), JSON.stringify(ch));
+}
+
+// --- SkillzEngine files (site root, next to index.html) -----------------------
+const labels = JSON.parse(readText(resolve(ROOT, "frontend/src/api/labels.json")));
+const kataAppUrl = process.env.KATA_APP_URL || undefined;
+for (const [name, value] of Object.entries({
+  "kata-catalog.json": buildKataCatalog(curriculum, labels),
+  "learning-path-metadata.json": buildLearningPathMetadata(curriculum, labels, kataAppUrl),
+})) {
+  writeFileSync(join(dirname(OUT), name), JSON.stringify(value, null, 2) + "\n");
 }
 
 console.log(

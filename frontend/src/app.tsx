@@ -1,10 +1,11 @@
-import { useEffect, useMemo } from "react";
-import { BrowserRouter, Routes, Route } from "react-router";
+import { useEffect, useMemo, useRef } from "react";
+import { BrowserRouter, Routes, Route, useMatch, useNavigate } from "react-router";
 import { Sidebar } from "./components/sidebar";
 import { useCurriculum } from "./components/use-curriculum";
 import { useAppStore, type FlatChapter } from "./store/use-app-store";
 import { Home } from "./pages/home";
 import { Chapter } from "./pages/chapter";
+import { isEmbedded, reportOpened, startBridge } from "./skillzengine/bridge";
 
 export function App() {
   const { curriculum, error, loading } = useCurriculum();
@@ -38,6 +39,13 @@ export function App() {
       </div>
     );
 
+  if (isEmbedded)
+    return (
+      <BrowserRouter basename={import.meta.env.BASE_URL.replace(/\/$/, "")}>
+        <EmbeddedApp slugs={flat.map((c) => c.slug)} />
+      </BrowserRouter>
+    );
+
   return (
     <BrowserRouter basename={import.meta.env.BASE_URL.replace(/\/$/, "")}>
       <div className={`shell${sidebarOpen ? "" : " closed"}`}>
@@ -62,6 +70,36 @@ export function App() {
         </main>
       </div>
     </BrowserRouter>
+  );
+}
+
+// Inside SkillzEngine: just the chapter. SkillzEngine's own sidebar is the navigation.
+function EmbeddedApp({ slugs }: { slugs: string[] }) {
+  const navigate = useNavigate();
+  const slug = useMatch("/learn/:slug")?.params.slug;
+  const current = slug && slugs.includes(slug) ? slug : null;
+
+  // The listener starts once and always sees the latest values.
+  const open = (next: string) => {
+    if (next !== current && slugs.includes(next)) navigate(`/learn/${next}`);
+  };
+  const openRef = useRef(open);
+  useEffect(() => {
+    openRef.current = open;
+  });
+  useEffect(() => startBridge((next) => openRef.current(next)), []);
+  useEffect(() => reportOpened(current), [current]);
+
+  return (
+    <main className="main-col">
+      {current ? (
+        <Routes>
+          <Route path="/learn/:slug" element={<Chapter />} />
+        </Routes>
+      ) : (
+        <div className="content">Choose a kata from your learning path to begin.</div>
+      )}
+    </main>
   );
 }
 

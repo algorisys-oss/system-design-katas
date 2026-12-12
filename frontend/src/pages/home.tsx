@@ -7,44 +7,11 @@ import {
   Button,
 } from "@algorisys/zen-ui-react";
 import type { LevelNode } from "../api/types";
+import labels from "../api/labels.json";
 import { useAppStore } from "../store/use-app-store";
 
-const LEVEL_LABELS: Record<string, string> = {
-  foundations: "Foundations",
-  intermediate: "Intermediate",
-  advanced: "Advanced",
-  "use-cases": "Use Cases",
-};
-
-const MODULE_LABELS: Record<string, string> = {
-  "computing-fundamentals": "Computing Fundamentals",
-  "networking-fundamentals": "Networking Fundamentals",
-  "storage-fundamentals": "Storage Fundamentals",
-  "apis-and-the-web": "APIs & the Web",
-  "database-fundamentals": "Database Fundamentals",
-  "caching-fundamentals": "Caching Fundamentals",
-  "foundations-of-system-design": "Foundations of System Design",
-  "architecture-and-services": "Architecture & Services",
-  "replication-and-partitioning": "Replication & Partitioning",
-  "caching-patterns": "Caching Patterns",
-  "messaging-and-streaming": "Messaging & Streaming",
-  observability: "Observability",
-  "reliability-and-testing": "Reliability & Testing",
-  "intermediate-capstones": "Capstones",
-  "correctness-and-consensus": "Distributed Correctness & Consensus",
-  "replication-and-anti-entropy": "Replication & Anti-Entropy",
-  "distributed-transactions": "Distributed Transactions & Eventing",
-  "storage-internals": "Storage Internals & Data Architecture",
-  "global-scale": "Global Scale & Topology",
-  resilience: "Resilience & Failure at Scale",
-  "operability-and-patterns": "Operability & Architecture Patterns",
-  "advanced-capstones": "Capstones",
-  "core-building-blocks": "Core Building Blocks",
-  "large-scale-systems": "Large-Scale Systems",
-  "real-time-and-data-intensive": "Real-Time & Data-Intensive",
-  "correctness-and-booking": "Correctness & Booking",
-  "ai-systems": "Modern AI Systems",
-};
+const LEVEL_LABELS: Record<string, string> = labels.levels;
+const MODULE_LABELS: Record<string, string> = labels.modules;
 
 export function Home({ curriculum }: { curriculum: LevelNode[] }) {
   const completed = useAppStore((s) => s.completed);

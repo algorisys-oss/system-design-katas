@@ -5,6 +5,7 @@ import { fetchChapter } from "../api/client";
 import type { Chapter as ChapterType } from "../api/types";
 import { Markdown } from "../components/markdown";
 import { useAppStore } from "../store/use-app-store";
+import { isEmbedded } from "../skillzengine/bridge";
 
 export function Chapter() {
   const { slug = "" } = useParams();
@@ -18,7 +19,8 @@ export function Chapter() {
   const markComplete = useAppStore((s) => s.markComplete);
   const flat = useAppStore((s) => s.flatChapters);
 
-  const idx = flat.findIndex((c) => c.slug === slug);
+  // Inside SkillzEngine its sidebar is the navigation: no prev/next or arrow keys.
+  const idx = isEmbedded ? -1 : flat.findIndex((c) => c.slug === slug);
   const prev = idx > 0 ? flat[idx - 1] : null;
   const next = idx >= 0 && idx < flat.length - 1 ? flat[idx + 1] : null;
 
@@ -34,13 +36,15 @@ export function Chapter() {
   }, [slug]);
 
   // Track scroll progress; auto-mark complete when the reader reaches the end.
+  // Not inside SkillzEngine: there, completing counts towards a tracked path, so
+  // it takes a deliberate click.
   useEffect(() => {
     function onScroll() {
       const h = document.documentElement;
       const max = h.scrollHeight - h.clientHeight;
       const pct = max > 0 ? Math.min(100, Math.round((h.scrollTop / max) * 100)) : 100;
       setProgress(pct);
-      if (pct >= 96 && slug) markComplete(slug);
+      if (!isEmbedded && pct >= 96 && slug) markComplete(slug);
     }
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
@@ -82,11 +86,13 @@ export function Chapter() {
             color={isComplete ? "success" : "primary"}
             variant={isComplete ? "soft" : "solid"}
             onClick={() => toggleComplete(slug)}
+            disabled={isEmbedded && isComplete}
           >
             {isComplete ? "✓ Completed" : "Mark complete"}
           </Button>
         </div>
 
+        {!isEmbedded && (
         <nav className="chapter-nav">
           {prev ? (
             <Link to={`/learn/${prev.slug}`} className="chapter-nav-link prev">
@@ -105,6 +111,7 @@ export function Chapter() {
             <span />
           )}
         </nav>
+        )}
       </div>
     </>
   );
