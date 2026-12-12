@@ -1,0 +1,423 @@
+{
+  "name": "System Design Path",
+  "description": "System design through concrete use cases: computing, networking, storage and API foundations, then replication, caching, messaging and reliability, then consensus and global scale, with end-to-end design walkthroughs.",
+  "role": "software-engineer",
+  "tech_stack": [
+    "System Design",
+    "Distributed Systems",
+    "Software Architecture"
+  ],
+  "kata_app_url": "https://algorisys-oss.github.io/system-design-katas/",
+  "is_active": true,
+  "phases": [
+    {
+      "id": "system-design-phase-1-computing-fundamentals",
+      "name": "Phase 1: Computing Fundamentals (Foundations)",
+      "description": "6 chapters, from \"How Computers Work\" to \"Latency Numbers Every Engineer Should Know\".",
+      "kata_ids": [
+        "how-computers-work",
+        "binary-and-data-representation",
+        "memory-hierarchy",
+        "cpu-basics",
+        "processes-threads-concurrency",
+        "latency-numbers"
+      ],
+      "passing_score": 60,
+      "order": 1
+    },
+    {
+      "id": "system-design-phase-2-networking-fundamentals",
+      "name": "Phase 2: Networking Fundamentals (Foundations)",
+      "description": "8 chapters, from \"How the Internet Works & Protocol Layers\" to \"HTTP Fundamentals\".",
+      "kata_ids": [
+        "how-the-internet-works",
+        "ip-addressing",
+        "tcp",
+        "udp",
+        "tcp-vs-udp",
+        "dns",
+        "tls-https",
+        "http-fundamentals"
+      ],
+      "passing_score": 60,
+      "order": 2
+    },
+    {
+      "id": "system-design-phase-3-storage-fundamentals",
+      "name": "Phase 3: Storage Fundamentals (Foundations)",
+      "description": "4 chapters, from \"Where Your Data Lives\" to \"Data Serialization Formats\".",
+      "kata_ids": [
+        "where-your-data-lives",
+        "memory-vs-disk",
+        "hot-warm-cold-data",
+        "data-serialization"
+      ],
+      "passing_score": 60,
+      "order": 3
+    },
+    {
+      "id": "system-design-phase-4-apis-and-the-web",
+      "name": "Phase 4: APIs & the Web (Foundations)",
+      "description": "10 chapters, from \"Client–Server Model & Anatomy of a Web Request\" to \"Rate Limiting\".",
+      "kata_ids": [
+        "client-server-and-anatomy-of-a-request",
+        "rest-api-fundamentals",
+        "http-status-codes",
+        "api-path-and-query-params",
+        "api-pagination",
+        "api-versioning",
+        "authentication-vs-authorization",
+        "idempotency-and-safe-methods",
+        "api-gateway",
+        "rate-limiting"
+      ],
+      "passing_score": 60,
+      "order": 4
+    },
+    {
+      "id": "system-design-phase-5-database-fundamentals",
+      "name": "Phase 5: Database Fundamentals (Foundations)",
+      "description": "9 chapters, from \"SQL vs NoSQL\" to \"Database Backups\".",
+      "kata_ids": [
+        "sql-vs-nosql",
+        "crud-operations",
+        "acid-properties",
+        "primary-and-foreign-keys",
+        "schema-design-and-normalization",
+        "database-transactions",
+        "database-indexing",
+        "database-reads-vs-writes",
+        "database-backups"
+      ],
+      "passing_score": 60,
+      "order": 5
+    },
+    {
+      "id": "system-design-phase-6-caching-fundamentals",
+      "name": "Phase 6: Caching Fundamentals (Foundations)",
+      "description": "5 chapters, from \"Caching Fundamentals\" to \"Browser Cache vs Server Cache\".",
+      "kata_ids": [
+        "caching-fundamentals",
+        "cache-hits-vs-misses",
+        "cache-eviction-policies",
+        "cdn",
+        "browser-cache-vs-server-cache"
+      ],
+      "passing_score": 60,
+      "order": 6
+    },
+    {
+      "id": "system-design-phase-7-foundations-of-system-design",
+      "name": "Phase 7: Foundations of System Design (Foundations)",
+      "description": "10 chapters, from \"HLD vs LLD\" to \"Capstone — Design a URL Shortener\".",
+      "kata_ids": [
+        "hld-vs-lld",
+        "back-of-the-envelope-estimation",
+        "vertical-vs-horizontal-scaling",
+        "load-balancing",
+        "proxies-and-reverse-proxies",
+        "single-point-of-failure",
+        "availability-and-the-nines",
+        "latency-vs-throughput",
+        "cap-theorem",
+        "capstone-design-a-url-shortener"
+      ],
+      "passing_score": 60,
+      "order": 7
+    },
+    {
+      "id": "system-design-phase-8-architecture-and-services",
+      "name": "Phase 8: Architecture & Services (Intermediate)",
+      "description": "7 chapters, from \"Monoliths vs Microservices\" to \"Webhooks\".",
+      "kata_ids": [
+        "monoliths-vs-microservices",
+        "stateful-vs-stateless-services",
+        "synchronous-vs-asynchronous-communication",
+        "api-styles-rest-rpc-graphql",
+        "grpc-and-protocol-buffers",
+        "graphql",
+        "webhooks"
+      ],
+      "passing_score": 60,
+      "order": 8
+    },
+    {
+      "id": "system-design-phase-9-replication-and-partitioning",
+      "name": "Phase 9: Replication & Partitioning (Intermediate)",
+      "description": "6 chapters, from \"Database Replication\" to \"Distributed Databases\".",
+      "kata_ids": [
+        "database-replication",
+        "replication-strategies",
+        "database-sharding",
+        "consistent-hashing",
+        "partitioning-strategies",
+        "distributed-databases"
+      ],
+      "passing_score": 60,
+      "order": 9
+    },
+    {
+      "id": "system-design-phase-10-caching-patterns",
+      "name": "Phase 10: Caching Patterns (Intermediate)",
+      "description": "6 chapters, from \"Caching Patterns Overview\" to \"Cache Invalidation Strategies\".",
+      "kata_ids": [
+        "caching-patterns-overview",
+        "cache-aside",
+        "read-through-cache",
+        "write-through-cache",
+        "write-behind-cache",
+        "cache-invalidation-strategies"
+      ],
+      "passing_score": 60,
+      "order": 10
+    },
+    {
+      "id": "system-design-phase-11-messaging-and-streaming",
+      "name": "Phase 11: Messaging & Streaming (Intermediate)",
+      "description": "9 chapters, from \"Message Queues\" to \"Real-Time Communication\".",
+      "kata_ids": [
+        "message-queues",
+        "publish-subscribe",
+        "dead-letter-queues",
+        "event-streaming-and-kafka",
+        "messaging-vs-streaming",
+        "stream-processing-patterns",
+        "rabbitmq-vs-kafka",
+        "mqtt",
+        "realtime-communication"
+      ],
+      "passing_score": 60,
+      "order": 11
+    },
+    {
+      "id": "system-design-phase-12-observability",
+      "name": "Phase 12: Observability (Intermediate)",
+      "description": "5 chapters, from \"Observability Fundamentals\" to \"Distributed Tracing\".",
+      "kata_ids": [
+        "observability-fundamentals",
+        "logging",
+        "metrics-and-key-system-metrics",
+        "health-checks-and-heartbeats",
+        "distributed-tracing"
+      ],
+      "passing_score": 60,
+      "order": 12
+    },
+    {
+      "id": "system-design-phase-13-reliability-and-testing",
+      "name": "Phase 13: Reliability & Testing (Intermediate)",
+      "description": "5 chapters, from \"Testing Fundamentals for Systems\" to \"Chaos Testing\".",
+      "kata_ids": [
+        "testing-fundamentals-for-systems",
+        "integration-testing",
+        "end-to-end-testing",
+        "load-and-stress-testing",
+        "chaos-testing"
+      ],
+      "passing_score": 60,
+      "order": 13
+    },
+    {
+      "id": "system-design-phase-14-intermediate-capstones",
+      "name": "Phase 14: Capstones (Intermediate)",
+      "description": "2 chapters, from \"Capstone — Design a News Feed\" to \"Capstone — Design a Chat System\".",
+      "kata_ids": [
+        "capstone-design-a-news-feed",
+        "capstone-design-a-chat-system"
+      ],
+      "passing_score": 60,
+      "order": 14
+    },
+    {
+      "id": "system-design-phase-15-correctness-and-consensus",
+      "name": "Phase 15: Distributed Correctness & Consensus (Advanced)",
+      "description": "8 chapters, from \"Logical Clocks & Vector Clocks\" to \"Optimistic vs Pessimistic Locking\".",
+      "kata_ids": [
+        "logical-clocks-and-vector-clocks",
+        "consistency-models",
+        "causal-consistency",
+        "distributed-consensus",
+        "leader-election",
+        "distributed-locks",
+        "multi-version-concurrency-control",
+        "optimistic-vs-pessimistic-locking"
+      ],
+      "passing_score": 60,
+      "order": 15
+    },
+    {
+      "id": "system-design-phase-16-replication-and-anti-entropy",
+      "name": "Phase 16: Replication & Anti-Entropy (Advanced)",
+      "description": "6 chapters, from \"Quorums & Sloppy Quorums\" to \"Gossip Protocols\".",
+      "kata_ids": [
+        "quorums-and-sloppy-quorums",
+        "hinted-handoff",
+        "anti-entropy-and-read-repair",
+        "merkle-trees",
+        "crdts",
+        "gossip-protocols"
+      ],
+      "passing_score": 60,
+      "order": 16
+    },
+    {
+      "id": "system-design-phase-17-distributed-transactions",
+      "name": "Phase 17: Distributed Transactions & Eventing (Advanced)",
+      "description": "7 chapters, from \"Two-Phase Commit\" to \"CQRS\".",
+      "kata_ids": [
+        "two-phase-commit",
+        "three-phase-commit",
+        "saga-pattern",
+        "transactional-outbox",
+        "transactional-inbox",
+        "event-sourcing",
+        "cqrs"
+      ],
+      "passing_score": 60,
+      "order": 17
+    },
+    {
+      "id": "system-design-phase-18-storage-internals",
+      "name": "Phase 18: Storage Internals & Data Architecture (Advanced)",
+      "description": "7 chapters, from \"LSM Trees & Compaction\" to \"Lambda vs Kappa Architecture\".",
+      "kata_ids": [
+        "lsm-trees-and-compaction",
+        "bloom-filters",
+        "time-series-databases",
+        "high-cardinality-data",
+        "polyglot-persistence",
+        "database-federation",
+        "lambda-vs-kappa-architecture"
+      ],
+      "passing_score": 60,
+      "order": 18
+    },
+    {
+      "id": "system-design-phase-19-global-scale",
+      "name": "Phase 19: Global Scale & Topology (Advanced)",
+      "description": "6 chapters, from \"Global Load Balancing\" to \"API Gateway vs Service Mesh\".",
+      "kata_ids": [
+        "global-load-balancing",
+        "multi-region-active-active",
+        "multi-region-consistency",
+        "edge-computing-and-caching",
+        "multi-tenancy",
+        "api-gateway-vs-service-mesh"
+      ],
+      "passing_score": 60,
+      "order": 19
+    },
+    {
+      "id": "system-design-phase-20-resilience",
+      "name": "Phase 20: Resilience & Failure at Scale (Advanced)",
+      "description": "7 chapters, from \"Cascading Failure Prevention\" to \"Zero-Downtime Migration\".",
+      "kata_ids": [
+        "cascading-failure-prevention",
+        "blast-radius-and-failure-domains",
+        "thundering-herd",
+        "hot-partitions",
+        "split-brain",
+        "backpressure-and-load-shedding",
+        "zero-downtime-migration"
+      ],
+      "passing_score": 60,
+      "order": 20
+    },
+    {
+      "id": "system-design-phase-21-operability-and-patterns",
+      "name": "Phase 21: Operability & Architecture Patterns (Advanced)",
+      "description": "7 chapters, from \"SLIs, SLOs & Error Budgets\" to \"Backend for Frontend (BFF)\".",
+      "kata_ids": [
+        "slis-slos-error-budgets",
+        "distributed-tracing-at-scale",
+        "tail-based-sampling",
+        "observability-driven-development",
+        "strangler-fig-pattern",
+        "hexagonal-architecture",
+        "backend-for-frontend"
+      ],
+      "passing_score": 60,
+      "order": 21
+    },
+    {
+      "id": "system-design-phase-22-advanced-capstones",
+      "name": "Phase 22: Capstones (Advanced)",
+      "description": "2 chapters, from \"Capstone — Design a Distributed Key-Value Store\" to \"Capstone — Design a Payment System\".",
+      "kata_ids": [
+        "capstone-distributed-key-value-store",
+        "capstone-payment-system"
+      ],
+      "passing_score": 60,
+      "order": 22
+    },
+    {
+      "id": "system-design-phase-23-core-building-blocks",
+      "name": "Phase 23: Core Building Blocks (Use Cases)",
+      "description": "6 chapters, from \"Design a Rate Limiter\" to \"Design a Distributed Message Queue (Kafka-like)\".",
+      "kata_ids": [
+        "rate-limiter",
+        "distributed-unique-id-generator",
+        "notification-system",
+        "typeahead-autocomplete",
+        "distributed-cache",
+        "distributed-message-queue"
+      ],
+      "passing_score": 60,
+      "order": 23
+    },
+    {
+      "id": "system-design-phase-24-large-scale-systems",
+      "name": "Phase 24: Large-Scale Systems (Use Cases)",
+      "description": "7 chapters, from \"Design a Video Streaming Service (YouTube/Netflix)\" to \"Design a URL Shortener (that survives going viral)\".",
+      "kata_ids": [
+        "video-streaming",
+        "ride-hailing",
+        "file-storage-and-sync",
+        "web-crawler",
+        "proximity-service",
+        "e-commerce-flash-sale",
+        "url-shortener"
+      ],
+      "passing_score": 60,
+      "order": 24
+    },
+    {
+      "id": "system-design-phase-25-real-time-and-data-intensive",
+      "name": "Phase 25: Real-Time & Data-Intensive (Use Cases)",
+      "description": "5 chapters, from \"Design a Collaborative Document Editor (Google Docs)\" to \"Design a Metrics & Monitoring System (Prometheus-like)\".",
+      "kata_ids": [
+        "collaborative-editor",
+        "leaderboard",
+        "ad-click-aggregator",
+        "distributed-job-scheduler",
+        "metrics-monitoring-system"
+      ],
+      "passing_score": 60,
+      "order": 25
+    },
+    {
+      "id": "system-design-phase-26-correctness-and-booking",
+      "name": "Phase 26: Correctness & Booking (Use Cases)",
+      "description": "2 chapters, from \"Design a Ticketing System (Ticketmaster)\" to \"Design a Hotel/Flight Booking System (Booking.com)\".",
+      "kata_ids": [
+        "ticketing-system",
+        "hotel-flight-booking"
+      ],
+      "passing_score": 60,
+      "order": 26
+    },
+    {
+      "id": "system-design-phase-27-ai-systems",
+      "name": "Phase 27: Modern AI Systems (Use Cases)",
+      "description": "4 chapters, from \"Design an LLM Inference Serving System (ChatGPT backend)\" to \"Design a Feature Store (Real-Time Personalization)\".",
+      "kata_ids": [
+        "llm-inference-serving",
+        "rag-vector-search",
+        "recommendation-system",
+        "feature-store"
+      ],
+      "passing_score": 60,
+      "order": 27
+    }
+  ]
+}

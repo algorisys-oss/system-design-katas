@@ -1,0 +1,1525 @@
+{
+  "version": 1,
+  "app": "system-design-katas",
+  "capabilities": {
+    "needs_token": false
+  },
+  "tracks": [
+    {
+      "key": "foundations",
+      "name": "Foundations",
+      "prefix": "/learn"
+    },
+    {
+      "key": "intermediate",
+      "name": "Intermediate",
+      "prefix": "/learn"
+    },
+    {
+      "key": "advanced",
+      "name": "Advanced",
+      "prefix": "/learn"
+    },
+    {
+      "key": "use-cases",
+      "name": "Use Cases",
+      "prefix": "/learn"
+    }
+  ],
+  "katas": [
+    {
+      "id": "how-computers-work",
+      "title": "How Computers Work",
+      "track": "foundations",
+      "track_name": "Foundations",
+      "section": "1. Computing Fundamentals",
+      "path": "/learn/how-computers-work",
+      "description": "cpu, ram, storage, io, von-neumann, bottlenecks"
+    },
+    {
+      "id": "binary-and-data-representation",
+      "title": "Binary & Data Representation",
+      "track": "foundations",
+      "track_name": "Foundations",
+      "section": "1. Computing Fundamentals",
+      "path": "/learn/binary-and-data-representation",
+      "description": "binary, bits, bytes, encoding, ascii, unicode, integer-overflow, units"
+    },
+    {
+      "id": "memory-hierarchy",
+      "title": "Memory Hierarchy",
+      "track": "foundations",
+      "track_name": "Foundations",
+      "section": "1. Computing Fundamentals",
+      "path": "/learn/memory-hierarchy",
+      "description": "registers, cache, ram, disk, locality, cache-line, latency-tiers"
+    },
+    {
+      "id": "cpu-basics",
+      "title": "CPU Basics",
+      "track": "foundations",
+      "track_name": "Foundations",
+      "section": "1. Computing Fundamentals",
+      "path": "/learn/cpu-basics",
+      "description": "fetch-decode-execute, clock, cores, ipc, pipelining, throughput"
+    },
+    {
+      "id": "processes-threads-concurrency",
+      "title": "Processes, Threads & Concurrency vs Parallelism",
+      "track": "foundations",
+      "track_name": "Foundations",
+      "section": "1. Computing Fundamentals",
+      "path": "/learn/processes-threads-concurrency",
+      "description": "process, thread, concurrency, parallelism, context-switch, blocking, async"
+    },
+    {
+      "id": "latency-numbers",
+      "title": "Latency Numbers Every Engineer Should Know",
+      "track": "foundations",
+      "track_name": "Foundations",
+      "section": "1. Computing Fundamentals",
+      "path": "/learn/latency-numbers",
+      "description": "latency, orders-of-magnitude, memory-vs-disk-vs-network, estimation"
+    },
+    {
+      "id": "how-the-internet-works",
+      "title": "How the Internet Works & Protocol Layers",
+      "track": "foundations",
+      "track_name": "Foundations",
+      "section": "2. Networking Fundamentals",
+      "path": "/learn/how-the-internet-works",
+      "description": "osi, tcp-ip, layers, packets, encapsulation, protocols"
+    },
+    {
+      "id": "ip-addressing",
+      "title": "IP Addressing",
+      "track": "foundations",
+      "track_name": "Foundations",
+      "section": "2. Networking Fundamentals",
+      "path": "/learn/ip-addressing",
+      "description": "ipv4, ipv6, ports, public-private-ip, nat, cidr"
+    },
+    {
+      "id": "tcp",
+      "title": "TCP — Transmission Control Protocol",
+      "track": "foundations",
+      "track_name": "Foundations",
+      "section": "2. Networking Fundamentals",
+      "path": "/learn/tcp",
+      "description": "tcp, handshake, reliability, ordering, flow-control, congestion-control"
+    },
+    {
+      "id": "udp",
+      "title": "UDP — User Datagram Protocol",
+      "track": "foundations",
+      "track_name": "Foundations",
+      "section": "2. Networking Fundamentals",
+      "path": "/learn/udp",
+      "description": "udp, datagram, connectionless, best-effort, real-time, quic"
+    },
+    {
+      "id": "tcp-vs-udp",
+      "title": "TCP vs UDP",
+      "track": "foundations",
+      "track_name": "Foundations",
+      "section": "2. Networking Fundamentals",
+      "path": "/learn/tcp-vs-udp",
+      "description": "tcp, udp, trade-offs, protocol-selection"
+    },
+    {
+      "id": "dns",
+      "title": "DNS — Domain Name System",
+      "track": "foundations",
+      "track_name": "Foundations",
+      "section": "2. Networking Fundamentals",
+      "path": "/learn/dns",
+      "description": "dns, resolution, caching, ttl, records, recursive-resolver"
+    },
+    {
+      "id": "tls-https",
+      "title": "TLS & HTTPS",
+      "track": "foundations",
+      "track_name": "Foundations",
+      "section": "2. Networking Fundamentals",
+      "path": "/learn/tls-https",
+      "description": "tls, https, encryption, certificates, public-key, handshake, mitm"
+    },
+    {
+      "id": "http-fundamentals",
+      "title": "HTTP Fundamentals",
+      "track": "foundations",
+      "track_name": "Foundations",
+      "section": "2. Networking Fundamentals",
+      "path": "/learn/http-fundamentals",
+      "description": "http, methods, headers, request-response, statelessness, http2-http3"
+    },
+    {
+      "id": "where-your-data-lives",
+      "title": "Where Your Data Lives",
+      "track": "foundations",
+      "track_name": "Foundations",
+      "section": "3. Storage Fundamentals",
+      "path": "/learn/where-your-data-lives",
+      "description": "storage, persistence, volatility, blob-storage, durability, tiers"
+    },
+    {
+      "id": "memory-vs-disk",
+      "title": "Memory vs Disk",
+      "track": "foundations",
+      "track_name": "Foundations",
+      "section": "3. Storage Fundamentals",
+      "path": "/learn/memory-vs-disk",
+      "description": "ram, disk, ssd, volatility, durability, persistence, write-durability"
+    },
+    {
+      "id": "hot-warm-cold-data",
+      "title": "Hot, Warm & Cold Data Tiering",
+      "track": "foundations",
+      "track_name": "Foundations",
+      "section": "3. Storage Fundamentals",
+      "path": "/learn/hot-warm-cold-data",
+      "description": "data-tiering, hot-warm-cold, lifecycle, cost-optimization, archival"
+    },
+    {
+      "id": "data-serialization",
+      "title": "Data Serialization Formats",
+      "track": "foundations",
+      "track_name": "Foundations",
+      "section": "3. Storage Fundamentals",
+      "path": "/learn/data-serialization",
+      "description": "serialization, json, protobuf, binary-formats, schema, compatibility"
+    },
+    {
+      "id": "client-server-and-anatomy-of-a-request",
+      "title": "Client–Server Model & Anatomy of a Web Request",
+      "track": "foundations",
+      "track_name": "Foundations",
+      "section": "4. APIs & the Web",
+      "path": "/learn/client-server-and-anatomy-of-a-request",
+      "description": "client-server, request-lifecycle, dns, tcp, tls, load-balancer, response"
+    },
+    {
+      "id": "rest-api-fundamentals",
+      "title": "REST API Fundamentals",
+      "track": "foundations",
+      "track_name": "Foundations",
+      "section": "4. APIs & the Web",
+      "path": "/learn/rest-api-fundamentals",
+      "description": "rest, resources, http-methods, statelessness, api-design, crud"
+    },
+    {
+      "id": "http-status-codes",
+      "title": "HTTP Status Codes",
+      "track": "foundations",
+      "track_name": "Foundations",
+      "section": "4. APIs & the Web",
+      "path": "/learn/http-status-codes",
+      "description": "status-codes, http, error-handling, api-design, idempotency-hint"
+    },
+    {
+      "id": "api-path-and-query-params",
+      "title": "API Path & Query Parameters",
+      "track": "foundations",
+      "track_name": "Foundations",
+      "section": "4. APIs & the Web",
+      "path": "/learn/api-path-and-query-params",
+      "description": "path-params, query-params, filtering, encoding, api-design"
+    },
+    {
+      "id": "api-pagination",
+      "title": "API Pagination",
+      "track": "foundations",
+      "track_name": "Foundations",
+      "section": "4. APIs & the Web",
+      "path": "/learn/api-pagination",
+      "description": "pagination, offset, cursor, keyset, performance, consistency"
+    },
+    {
+      "id": "api-versioning",
+      "title": "API Versioning",
+      "track": "foundations",
+      "track_name": "Foundations",
+      "section": "4. APIs & the Web",
+      "path": "/learn/api-versioning",
+      "description": "versioning, breaking-changes, backward-compatibility, deprecation, api-evolution"
+    },
+    {
+      "id": "authentication-vs-authorization",
+      "title": "Authentication vs Authorization",
+      "track": "foundations",
+      "track_name": "Foundations",
+      "section": "4. APIs & the Web",
+      "path": "/learn/authentication-vs-authorization",
+      "description": "authentication, authorization, sessions, tokens, jwt, oauth, rbac"
+    },
+    {
+      "id": "idempotency-and-safe-methods",
+      "title": "Idempotency & Safe Methods",
+      "track": "foundations",
+      "track_name": "Foundations",
+      "section": "4. APIs & the Web",
+      "path": "/learn/idempotency-and-safe-methods",
+      "description": "idempotency, safe-methods, retries, idempotency-key, exactly-once, http-semantics"
+    },
+    {
+      "id": "api-gateway",
+      "title": "API Gateway",
+      "track": "foundations",
+      "track_name": "Foundations",
+      "section": "4. APIs & the Web",
+      "path": "/learn/api-gateway",
+      "description": "api-gateway, reverse-proxy, cross-cutting-concerns, routing, microservices"
+    },
+    {
+      "id": "rate-limiting",
+      "title": "Rate Limiting",
+      "track": "foundations",
+      "track_name": "Foundations",
+      "section": "4. APIs & the Web",
+      "path": "/learn/rate-limiting",
+      "description": "rate-limiting, token-bucket, sliding-window, throttling, 429, fairness"
+    },
+    {
+      "id": "sql-vs-nosql",
+      "title": "SQL vs NoSQL",
+      "track": "foundations",
+      "track_name": "Foundations",
+      "section": "5. Database Fundamentals",
+      "path": "/learn/sql-vs-nosql",
+      "description": "sql, nosql, relational, document, key-value, schema, scaling, joins"
+    },
+    {
+      "id": "crud-operations",
+      "title": "CRUD Operations",
+      "track": "foundations",
+      "track_name": "Foundations",
+      "section": "5. Database Fundamentals",
+      "path": "/learn/crud-operations",
+      "description": "crud, create, read, update, delete, sql, soft-delete"
+    },
+    {
+      "id": "acid-properties",
+      "title": "ACID Properties",
+      "track": "foundations",
+      "track_name": "Foundations",
+      "section": "5. Database Fundamentals",
+      "path": "/learn/acid-properties",
+      "description": "acid, atomicity, consistency, isolation, durability, transactions"
+    },
+    {
+      "id": "primary-and-foreign-keys",
+      "title": "Primary & Foreign Keys",
+      "track": "foundations",
+      "track_name": "Foundations",
+      "section": "5. Database Fundamentals",
+      "path": "/learn/primary-and-foreign-keys",
+      "description": "primary-key, foreign-key, referential-integrity, relationships, surrogate-key"
+    },
+    {
+      "id": "schema-design-and-normalization",
+      "title": "Schema Design & Normalization",
+      "track": "foundations",
+      "track_name": "Foundations",
+      "section": "5. Database Fundamentals",
+      "path": "/learn/schema-design-and-normalization",
+      "description": "normalization, denormalization, redundancy, anomalies, joins, schema-design"
+    },
+    {
+      "id": "database-transactions",
+      "title": "Database Transactions",
+      "track": "foundations",
+      "track_name": "Foundations",
+      "section": "5. Database Fundamentals",
+      "path": "/learn/database-transactions",
+      "description": "transactions, commit, rollback, begin, locking, optimistic-concurrency"
+    },
+    {
+      "id": "database-indexing",
+      "title": "Database Indexing",
+      "track": "foundations",
+      "track_name": "Foundations",
+      "section": "5. Database Fundamentals",
+      "path": "/learn/database-indexing",
+      "description": "index, b-tree, full-table-scan, composite-index, write-cost, query-performance"
+    },
+    {
+      "id": "database-reads-vs-writes",
+      "title": "Database Reads vs Writes",
+      "track": "foundations",
+      "track_name": "Foundations",
+      "section": "5. Database Fundamentals",
+      "path": "/learn/database-reads-vs-writes",
+      "description": "read-write-ratio, read-replicas, write-bottleneck, caching, scaling"
+    },
+    {
+      "id": "database-backups",
+      "title": "Database Backups",
+      "track": "foundations",
+      "track_name": "Foundations",
+      "section": "5. Database Fundamentals",
+      "path": "/learn/database-backups",
+      "description": "backups, rpo, rto, point-in-time-recovery, replication-vs-backup, restore-testing"
+    },
+    {
+      "id": "caching-fundamentals",
+      "title": "Caching Fundamentals",
+      "track": "foundations",
+      "track_name": "Foundations",
+      "section": "6. Caching Fundamentals",
+      "path": "/learn/caching-fundamentals",
+      "description": "caching, latency, locality, ttl, staleness, invalidation"
+    },
+    {
+      "id": "cache-hits-vs-misses",
+      "title": "Cache Hits vs Misses",
+      "track": "foundations",
+      "track_name": "Foundations",
+      "section": "6. Caching Fundamentals",
+      "path": "/learn/cache-hits-vs-misses",
+      "description": "cache-hit, cache-miss, hit-rate, cold-cache, thundering-herd, miss-penalty"
+    },
+    {
+      "id": "cache-eviction-policies",
+      "title": "Cache Eviction Policies",
+      "track": "foundations",
+      "track_name": "Foundations",
+      "section": "6. Caching Fundamentals",
+      "path": "/learn/cache-eviction-policies",
+      "description": "eviction, lru, lfu, fifo, ttl, working-set"
+    },
+    {
+      "id": "cdn",
+      "title": "CDN — Content Delivery Network",
+      "track": "foundations",
+      "track_name": "Foundations",
+      "section": "6. Caching Fundamentals",
+      "path": "/learn/cdn",
+      "description": "cdn, edge, geo-distribution, static-content, origin, cache-headers"
+    },
+    {
+      "id": "browser-cache-vs-server-cache",
+      "title": "Browser Cache vs Server Cache",
+      "track": "foundations",
+      "track_name": "Foundations",
+      "section": "6. Caching Fundamentals",
+      "path": "/learn/browser-cache-vs-server-cache",
+      "description": "browser-cache, server-cache, private-vs-shared, cache-control, layers"
+    },
+    {
+      "id": "hld-vs-lld",
+      "title": "HLD vs LLD",
+      "track": "foundations",
+      "track_name": "Foundations",
+      "section": "7. Foundations of System Design",
+      "path": "/learn/hld-vs-lld",
+      "description": "high-level-design, low-level-design, abstraction, components, interfaces"
+    },
+    {
+      "id": "back-of-the-envelope-estimation",
+      "title": "Back-of-the-Envelope Estimation",
+      "track": "foundations",
+      "track_name": "Foundations",
+      "section": "7. Foundations of System Design",
+      "path": "/learn/back-of-the-envelope-estimation",
+      "description": "estimation, qps, storage-sizing, bandwidth, powers-of-ten, capacity-planning"
+    },
+    {
+      "id": "vertical-vs-horizontal-scaling",
+      "title": "Vertical vs Horizontal Scaling",
+      "track": "foundations",
+      "track_name": "Foundations",
+      "section": "7. Foundations of System Design",
+      "path": "/learn/vertical-vs-horizontal-scaling",
+      "description": "vertical-scaling, horizontal-scaling, stateless, elasticity, single-point-of-failure"
+    },
+    {
+      "id": "load-balancing",
+      "title": "Load Balancing",
+      "track": "foundations",
+      "track_name": "Foundations",
+      "section": "7. Foundations of System Design",
+      "path": "/learn/load-balancing",
+      "description": "load-balancer, round-robin, health-checks, l4-l7, sticky-sessions, distribution"
+    },
+    {
+      "id": "proxies-and-reverse-proxies",
+      "title": "Proxies & Reverse Proxies",
+      "track": "foundations",
+      "track_name": "Foundations",
+      "section": "7. Foundations of System Design",
+      "path": "/learn/proxies-and-reverse-proxies",
+      "description": "proxy, reverse-proxy, forward-proxy, tls-termination, anonymity, gateway"
+    },
+    {
+      "id": "single-point-of-failure",
+      "title": "Single Point of Failure",
+      "track": "foundations",
+      "track_name": "Foundations",
+      "section": "7. Foundations of System Design",
+      "path": "/learn/single-point-of-failure",
+      "description": "spof, redundancy, failover, high-availability, blast-radius"
+    },
+    {
+      "id": "availability-and-the-nines",
+      "title": "Availability, Reliability & the Nines",
+      "track": "foundations",
+      "track_name": "Foundations",
+      "section": "7. Foundations of System Design",
+      "path": "/learn/availability-and-the-nines",
+      "description": "availability, reliability, nines, sla, slo, downtime, redundancy-cost"
+    },
+    {
+      "id": "latency-vs-throughput",
+      "title": "Latency vs Throughput",
+      "track": "foundations",
+      "track_name": "Foundations",
+      "section": "7. Foundations of System Design",
+      "path": "/learn/latency-vs-throughput",
+      "description": "latency, throughput, percentiles, tail-latency, batching, bottleneck"
+    },
+    {
+      "id": "cap-theorem",
+      "title": "CAP Theorem",
+      "track": "foundations",
+      "track_name": "Foundations",
+      "section": "7. Foundations of System Design",
+      "path": "/learn/cap-theorem",
+      "description": "cap, consistency, availability, partition-tolerance, cp, ap, eventual-consistency"
+    },
+    {
+      "id": "capstone-design-a-url-shortener",
+      "title": "Capstone — Design a URL Shortener",
+      "track": "foundations",
+      "track_name": "Foundations",
+      "section": "7. Foundations of System Design",
+      "path": "/learn/capstone-design-a-url-shortener",
+      "description": "system-design, estimation, hld, lld, caching, scaling, cap, capstone"
+    },
+    {
+      "id": "monoliths-vs-microservices",
+      "title": "Monoliths vs Microservices",
+      "track": "intermediate",
+      "track_name": "Intermediate",
+      "section": "8. Architecture & Services",
+      "path": "/learn/monoliths-vs-microservices",
+      "description": "monolith, microservices, coupling, deployment, distributed-systems, conway"
+    },
+    {
+      "id": "stateful-vs-stateless-services",
+      "title": "Stateful vs Stateless Services",
+      "track": "intermediate",
+      "track_name": "Intermediate",
+      "section": "8. Architecture & Services",
+      "path": "/learn/stateful-vs-stateless-services",
+      "description": "stateless, stateful, session-state, externalized-state, scaling, sticky-sessions"
+    },
+    {
+      "id": "synchronous-vs-asynchronous-communication",
+      "title": "Synchronous vs Asynchronous Communication",
+      "track": "intermediate",
+      "track_name": "Intermediate",
+      "section": "8. Architecture & Services",
+      "path": "/learn/synchronous-vs-asynchronous-communication",
+      "description": "synchronous, asynchronous, blocking, message-queue, coupling, resilience"
+    },
+    {
+      "id": "api-styles-rest-rpc-graphql",
+      "title": "API Styles — REST vs RPC vs GraphQL",
+      "track": "intermediate",
+      "track_name": "Intermediate",
+      "section": "8. Architecture & Services",
+      "path": "/learn/api-styles-rest-rpc-graphql",
+      "description": "rest, rpc, graphql, over-fetching, under-fetching, api-design"
+    },
+    {
+      "id": "grpc-and-protocol-buffers",
+      "title": "gRPC & Protocol Buffers",
+      "track": "intermediate",
+      "track_name": "Intermediate",
+      "section": "8. Architecture & Services",
+      "path": "/learn/grpc-and-protocol-buffers",
+      "description": "grpc, protobuf, http2, streaming, idl, codegen"
+    },
+    {
+      "id": "graphql",
+      "title": "GraphQL",
+      "track": "intermediate",
+      "track_name": "Intermediate",
+      "section": "8. Architecture & Services",
+      "path": "/learn/graphql",
+      "description": "graphql, schema, resolvers, over-fetching, n-plus-1, query-cost"
+    },
+    {
+      "id": "webhooks",
+      "title": "Webhooks",
+      "track": "intermediate",
+      "track_name": "Intermediate",
+      "section": "8. Architecture & Services",
+      "path": "/learn/webhooks",
+      "description": "webhooks, callbacks, polling, signatures, retries, idempotency"
+    },
+    {
+      "id": "database-replication",
+      "title": "Database Replication",
+      "track": "intermediate",
+      "track_name": "Intermediate",
+      "section": "9. Replication & Partitioning",
+      "path": "/learn/database-replication",
+      "description": "replication, primary-replica, replication-lag, failover, read-scaling, durability"
+    },
+    {
+      "id": "replication-strategies",
+      "title": "Replication Strategies",
+      "track": "intermediate",
+      "track_name": "Intermediate",
+      "section": "9. Replication & Partitioning",
+      "path": "/learn/replication-strategies",
+      "description": "single-leader, multi-leader, leaderless, quorum, conflict-resolution, replication-topology"
+    },
+    {
+      "id": "database-sharding",
+      "title": "Database Sharding",
+      "track": "intermediate",
+      "track_name": "Intermediate",
+      "section": "9. Replication & Partitioning",
+      "path": "/learn/database-sharding",
+      "description": "sharding, partitioning, shard-key, cross-shard-queries, hotspots, scaling-writes"
+    },
+    {
+      "id": "consistent-hashing",
+      "title": "Consistent Hashing",
+      "track": "intermediate",
+      "track_name": "Intermediate",
+      "section": "9. Replication & Partitioning",
+      "path": "/learn/consistent-hashing",
+      "description": "consistent-hashing, hash-ring, virtual-nodes, rebalancing, modulo-hashing, partitioning"
+    },
+    {
+      "id": "partitioning-strategies",
+      "title": "Partitioning Strategies",
+      "track": "intermediate",
+      "track_name": "Intermediate",
+      "section": "9. Replication & Partitioning",
+      "path": "/learn/partitioning-strategies",
+      "description": "range-partitioning, hash-partitioning, directory-partitioning, vertical-partitioning, hotspots"
+    },
+    {
+      "id": "distributed-databases",
+      "title": "Distributed Databases",
+      "track": "intermediate",
+      "track_name": "Intermediate",
+      "section": "9. Replication & Partitioning",
+      "path": "/learn/distributed-databases",
+      "description": "distributed-databases, nodes, consistency-models, newsql, eventual-consistency, fault-tolerance"
+    },
+    {
+      "id": "caching-patterns-overview",
+      "title": "Caching Patterns Overview",
+      "track": "intermediate",
+      "track_name": "Intermediate",
+      "section": "10. Caching Patterns",
+      "path": "/learn/caching-patterns-overview",
+      "description": "cache-aside, read-through, write-through, write-behind, write-around, consistency"
+    },
+    {
+      "id": "cache-aside",
+      "title": "Cache-Aside (Lazy Loading)",
+      "track": "intermediate",
+      "track_name": "Intermediate",
+      "section": "10. Caching Patterns",
+      "path": "/learn/cache-aside",
+      "description": "cache-aside, lazy-loading, invalidation, stale-cache, ttl"
+    },
+    {
+      "id": "read-through-cache",
+      "title": "Read-Through Cache",
+      "track": "intermediate",
+      "track_name": "Intermediate",
+      "section": "10. Caching Patterns",
+      "path": "/learn/read-through-cache",
+      "description": "read-through, cache-as-data-source, centralized-caching, cache-aside-contrast"
+    },
+    {
+      "id": "write-through-cache",
+      "title": "Write-Through Cache",
+      "track": "intermediate",
+      "track_name": "Intermediate",
+      "section": "10. Caching Patterns",
+      "path": "/learn/write-through-cache",
+      "description": "write-through, consistency, write-latency, freshness, durability, write-around, write-behind"
+    },
+    {
+      "id": "write-behind-cache",
+      "title": "Write-Behind Cache",
+      "track": "intermediate",
+      "track_name": "Intermediate",
+      "section": "10. Caching Patterns",
+      "path": "/learn/write-behind-cache",
+      "description": "write-behind, write-back, async-flush, batching, durability-risk, coalescing"
+    },
+    {
+      "id": "cache-invalidation-strategies",
+      "title": "Cache Invalidation Strategies",
+      "track": "intermediate",
+      "track_name": "Intermediate",
+      "section": "10. Caching Patterns",
+      "path": "/learn/cache-invalidation-strategies",
+      "description": "invalidation, ttl, write-invalidate, versioning, event-driven-invalidation, stale-while-revalidate"
+    },
+    {
+      "id": "message-queues",
+      "title": "Message Queues",
+      "track": "intermediate",
+      "track_name": "Intermediate",
+      "section": "11. Messaging & Streaming",
+      "path": "/learn/message-queues",
+      "description": "message-queue, producer, consumer, decoupling, load-leveling, at-least-once, acknowledgement"
+    },
+    {
+      "id": "publish-subscribe",
+      "title": "Publish/Subscribe Pattern",
+      "track": "intermediate",
+      "track_name": "Intermediate",
+      "section": "11. Messaging & Streaming",
+      "path": "/learn/publish-subscribe",
+      "description": "pub-sub, fan-out, topics, decoupling, event-driven, queue-contrast"
+    },
+    {
+      "id": "dead-letter-queues",
+      "title": "Dead Letter Queues",
+      "track": "intermediate",
+      "track_name": "Intermediate",
+      "section": "11. Messaging & Streaming",
+      "path": "/learn/dead-letter-queues",
+      "description": "dead-letter-queue, poison-message, retries, redelivery, observability"
+    },
+    {
+      "id": "event-streaming-and-kafka",
+      "title": "Event Streaming & Kafka",
+      "track": "intermediate",
+      "track_name": "Intermediate",
+      "section": "11. Messaging & Streaming",
+      "path": "/learn/event-streaming-and-kafka",
+      "description": "event-streaming, kafka, log, partitions, offsets, consumer-groups, replay"
+    },
+    {
+      "id": "messaging-vs-streaming",
+      "title": "Messaging vs Streaming",
+      "track": "intermediate",
+      "track_name": "Intermediate",
+      "section": "11. Messaging & Streaming",
+      "path": "/learn/messaging-vs-streaming",
+      "description": "messaging, streaming, queue, log, replay, retention, decision"
+    },
+    {
+      "id": "stream-processing-patterns",
+      "title": "Stream Processing Patterns",
+      "track": "intermediate",
+      "track_name": "Intermediate",
+      "section": "11. Messaging & Streaming",
+      "path": "/learn/stream-processing-patterns",
+      "description": "stream-processing, windowing, stateful-processing, event-time, watermarks, batch-vs-stream"
+    },
+    {
+      "id": "rabbitmq-vs-kafka",
+      "title": "RabbitMQ vs Kafka",
+      "track": "intermediate",
+      "track_name": "Intermediate",
+      "section": "11. Messaging & Streaming",
+      "path": "/learn/rabbitmq-vs-kafka",
+      "description": "rabbitmq, kafka, broker, smart-broker, dumb-broker, routing, throughput"
+    },
+    {
+      "id": "mqtt",
+      "title": "MQTT",
+      "track": "intermediate",
+      "track_name": "Intermediate",
+      "section": "11. Messaging & Streaming",
+      "path": "/learn/mqtt",
+      "description": "mqtt, iot, pub-sub, qos, lightweight-protocol, last-will"
+    },
+    {
+      "id": "realtime-communication",
+      "title": "Real-Time Communication",
+      "track": "intermediate",
+      "track_name": "Intermediate",
+      "section": "11. Messaging & Streaming",
+      "path": "/learn/realtime-communication",
+      "description": "websockets, sse, long-polling, webrtc, push, realtime"
+    },
+    {
+      "id": "observability-fundamentals",
+      "title": "Observability Fundamentals",
+      "track": "intermediate",
+      "track_name": "Intermediate",
+      "section": "12. Observability",
+      "path": "/learn/observability-fundamentals",
+      "description": "observability, monitoring, logs, metrics, traces, three-pillars"
+    },
+    {
+      "id": "logging",
+      "title": "Logging",
+      "track": "intermediate",
+      "track_name": "Intermediate",
+      "section": "12. Observability",
+      "path": "/learn/logging",
+      "description": "structured-logging, log-levels, aggregation, correlation-id, sampling, pii"
+    },
+    {
+      "id": "metrics-and-key-system-metrics",
+      "title": "Metrics & Key System Metrics",
+      "track": "intermediate",
+      "track_name": "Intermediate",
+      "section": "12. Observability",
+      "path": "/learn/metrics-and-key-system-metrics",
+      "description": "metrics, golden-signals, latency, traffic, errors, saturation, percentiles, alerting"
+    },
+    {
+      "id": "health-checks-and-heartbeats",
+      "title": "Health Checks & Heartbeats",
+      "track": "intermediate",
+      "track_name": "Intermediate",
+      "section": "12. Observability",
+      "path": "/learn/health-checks-and-heartbeats",
+      "description": "health-check, liveness, readiness, heartbeat, failure-detection, self-healing"
+    },
+    {
+      "id": "distributed-tracing",
+      "title": "Distributed Tracing",
+      "track": "intermediate",
+      "track_name": "Intermediate",
+      "section": "12. Observability",
+      "path": "/learn/distributed-tracing",
+      "description": "distributed-tracing, trace, span, context-propagation, opentelemetry, sampling"
+    },
+    {
+      "id": "testing-fundamentals-for-systems",
+      "title": "Testing Fundamentals for Systems",
+      "track": "intermediate",
+      "track_name": "Intermediate",
+      "section": "13. Reliability & Testing",
+      "path": "/learn/testing-fundamentals-for-systems",
+      "description": "test-pyramid, unit-tests, integration-tests, e2e-tests, flakiness, confidence-vs-cost"
+    },
+    {
+      "id": "integration-testing",
+      "title": "Integration Testing",
+      "track": "intermediate",
+      "track_name": "Intermediate",
+      "section": "13. Reliability & Testing",
+      "path": "/learn/integration-testing",
+      "description": "integration-testing, real-dependencies, test-containers, contract-testing, mocks"
+    },
+    {
+      "id": "end-to-end-testing",
+      "title": "End-to-End Testing",
+      "track": "intermediate",
+      "track_name": "Intermediate",
+      "section": "13. Reliability & Testing",
+      "path": "/learn/end-to-end-testing",
+      "description": "e2e-testing, user-journeys, flakiness, smoke-tests, synthetic-monitoring"
+    },
+    {
+      "id": "load-and-stress-testing",
+      "title": "Load & Stress Testing",
+      "track": "intermediate",
+      "track_name": "Intermediate",
+      "section": "13. Reliability & Testing",
+      "path": "/learn/load-and-stress-testing",
+      "description": "load-testing, stress-testing, soak-testing, spike-testing, capacity, breaking-point"
+    },
+    {
+      "id": "chaos-testing",
+      "title": "Chaos Testing",
+      "track": "intermediate",
+      "track_name": "Intermediate",
+      "section": "13. Reliability & Testing",
+      "path": "/learn/chaos-testing",
+      "description": "chaos-engineering, fault-injection, blast-radius, hypothesis, resilience, game-days"
+    },
+    {
+      "id": "capstone-design-a-news-feed",
+      "title": "Capstone — Design a News Feed",
+      "track": "intermediate",
+      "track_name": "Intermediate",
+      "section": "14. Capstones",
+      "path": "/learn/capstone-design-a-news-feed",
+      "description": "news-feed, fan-out, fan-out-on-write, fan-out-on-read, caching, sharding, hot-key"
+    },
+    {
+      "id": "capstone-design-a-chat-system",
+      "title": "Capstone — Design a Chat System",
+      "track": "intermediate",
+      "track_name": "Intermediate",
+      "section": "14. Capstones",
+      "path": "/learn/capstone-design-a-chat-system",
+      "description": "chat, websockets, pub-sub-backplane, message-storage, delivery, presence, fan-out"
+    },
+    {
+      "id": "logical-clocks-and-vector-clocks",
+      "title": "Logical Clocks & Vector Clocks",
+      "track": "advanced",
+      "track_name": "Advanced",
+      "section": "15. Distributed Correctness & Consensus",
+      "path": "/learn/logical-clocks-and-vector-clocks",
+      "description": "logical-clocks, lamport-timestamps, vector-clocks, causality, happens-before, clock-skew"
+    },
+    {
+      "id": "consistency-models",
+      "title": "Consistency Models",
+      "track": "advanced",
+      "track_name": "Advanced",
+      "section": "15. Distributed Correctness & Consensus",
+      "path": "/learn/consistency-models",
+      "description": "linearizability, sequential-consistency, causal-consistency, eventual-consistency, read-your-writes, monotonic-reads"
+    },
+    {
+      "id": "causal-consistency",
+      "title": "Causal Consistency",
+      "track": "advanced",
+      "track_name": "Advanced",
+      "section": "15. Distributed Correctness & Consensus",
+      "path": "/learn/causal-consistency",
+      "description": "causal-consistency, happens-before, causal-order, dependencies, availability"
+    },
+    {
+      "id": "distributed-consensus",
+      "title": "Distributed Consensus (Paxos & Raft)",
+      "track": "advanced",
+      "track_name": "Advanced",
+      "section": "15. Distributed Correctness & Consensus",
+      "path": "/learn/distributed-consensus",
+      "description": "consensus, paxos, raft, replicated-log, quorum, leader, safety-liveness"
+    },
+    {
+      "id": "leader-election",
+      "title": "Leader Election",
+      "track": "advanced",
+      "track_name": "Advanced",
+      "section": "15. Distributed Correctness & Consensus",
+      "path": "/learn/leader-election",
+      "description": "leader-election, terms, fencing-tokens, split-brain, lease, failover"
+    },
+    {
+      "id": "distributed-locks",
+      "title": "Distributed Locks",
+      "track": "advanced",
+      "track_name": "Advanced",
+      "section": "15. Distributed Correctness & Consensus",
+      "path": "/learn/distributed-locks",
+      "description": "distributed-locks, mutual-exclusion, lease-ttl, fencing-tokens, redlock, correctness-vs-efficiency"
+    },
+    {
+      "id": "multi-version-concurrency-control",
+      "title": "Multi-Version Concurrency Control (MVCC)",
+      "track": "advanced",
+      "track_name": "Advanced",
+      "section": "15. Distributed Correctness & Consensus",
+      "path": "/learn/multi-version-concurrency-control",
+      "description": "mvcc, snapshots, versions, readers-writers, vacuum, isolation"
+    },
+    {
+      "id": "optimistic-vs-pessimistic-locking",
+      "title": "Optimistic vs Pessimistic Locking",
+      "track": "advanced",
+      "track_name": "Advanced",
+      "section": "15. Distributed Correctness & Consensus",
+      "path": "/learn/optimistic-vs-pessimistic-locking",
+      "description": "optimistic-locking, pessimistic-locking, version-check, conflict-rate, retries, deadlock"
+    },
+    {
+      "id": "quorums-and-sloppy-quorums",
+      "title": "Quorums & Sloppy Quorums",
+      "track": "advanced",
+      "track_name": "Advanced",
+      "section": "16. Replication & Anti-Entropy",
+      "path": "/learn/quorums-and-sloppy-quorums",
+      "description": "quorum, r-w-n, tunable-consistency, sloppy-quorum, hinted-handoff, availability"
+    },
+    {
+      "id": "hinted-handoff",
+      "title": "Hinted Handoff",
+      "track": "advanced",
+      "track_name": "Advanced",
+      "section": "16. Replication & Anti-Entropy",
+      "path": "/learn/hinted-handoff",
+      "description": "hinted-handoff, hints, temporary-failure, availability, anti-entropy"
+    },
+    {
+      "id": "anti-entropy-and-read-repair",
+      "title": "Anti-Entropy & Read Repair",
+      "track": "advanced",
+      "track_name": "Advanced",
+      "section": "16. Replication & Anti-Entropy",
+      "path": "/learn/anti-entropy-and-read-repair",
+      "description": "anti-entropy, read-repair, merkle-trees, convergence, eventual-consistency, background-repair"
+    },
+    {
+      "id": "merkle-trees",
+      "title": "Merkle Trees",
+      "track": "advanced",
+      "track_name": "Advanced",
+      "section": "16. Replication & Anti-Entropy",
+      "path": "/learn/merkle-trees",
+      "description": "merkle-tree, hash-tree, anti-entropy, efficient-comparison, data-synchronization, integrity"
+    },
+    {
+      "id": "crdts",
+      "title": "CRDTs (Conflict-Free Replicated Data Types)",
+      "track": "advanced",
+      "track_name": "Advanced",
+      "section": "16. Replication & Anti-Entropy",
+      "path": "/learn/crdts",
+      "description": "crdt, commutativity, convergence, g-counter, or-set, strong-eventual-consistency, merge"
+    },
+    {
+      "id": "gossip-protocols",
+      "title": "Gossip Protocols",
+      "track": "advanced",
+      "track_name": "Advanced",
+      "section": "16. Replication & Anti-Entropy",
+      "path": "/learn/gossip-protocols",
+      "description": "gossip, epidemic-protocol, membership, failure-detection, scalability, eventual-propagation"
+    },
+    {
+      "id": "two-phase-commit",
+      "title": "Two-Phase Commit",
+      "track": "advanced",
+      "track_name": "Advanced",
+      "section": "17. Distributed Transactions & Eventing",
+      "path": "/learn/two-phase-commit",
+      "description": "2pc, atomic-commit, coordinator, prepare-commit, blocking, distributed-transactions"
+    },
+    {
+      "id": "three-phase-commit",
+      "title": "Three-Phase Commit",
+      "track": "advanced",
+      "track_name": "Advanced",
+      "section": "17. Distributed Transactions & Eventing",
+      "path": "/learn/three-phase-commit",
+      "description": "3pc, non-blocking-commit, timeouts, pre-commit, network-partition, consensus"
+    },
+    {
+      "id": "saga-pattern",
+      "title": "Saga Pattern",
+      "track": "advanced",
+      "track_name": "Advanced",
+      "section": "17. Distributed Transactions & Eventing",
+      "path": "/learn/saga-pattern",
+      "description": "saga, compensating-transactions, orchestration, choreography, eventual-consistency, idempotency"
+    },
+    {
+      "id": "transactional-outbox",
+      "title": "Transactional Outbox",
+      "track": "advanced",
+      "track_name": "Advanced",
+      "section": "17. Distributed Transactions & Eventing",
+      "path": "/learn/transactional-outbox",
+      "description": "transactional-outbox, dual-write-problem, atomicity, cdc, relay, message-relay, idempotency, at-least-once"
+    },
+    {
+      "id": "transactional-inbox",
+      "title": "Transactional Inbox",
+      "track": "advanced",
+      "track_name": "Advanced",
+      "section": "17. Distributed Transactions & Eventing",
+      "path": "/learn/transactional-inbox",
+      "description": "transactional-inbox, idempotent-consumer, deduplication, exactly-once-processing, at-least-once"
+    },
+    {
+      "id": "event-sourcing",
+      "title": "Event Sourcing",
+      "track": "advanced",
+      "track_name": "Advanced",
+      "section": "17. Distributed Transactions & Eventing",
+      "path": "/learn/event-sourcing",
+      "description": "event-sourcing, event-store, append-only, replay, snapshots, audit-log"
+    },
+    {
+      "id": "cqrs",
+      "title": "CQRS",
+      "track": "advanced",
+      "track_name": "Advanced",
+      "section": "17. Distributed Transactions & Eventing",
+      "path": "/learn/cqrs",
+      "description": "cqrs, command-query-separation, read-model, write-model, projections, eventual-consistency"
+    },
+    {
+      "id": "lsm-trees-and-compaction",
+      "title": "LSM Trees & Compaction",
+      "track": "advanced",
+      "track_name": "Advanced",
+      "section": "18. Storage Internals & Data Architecture",
+      "path": "/learn/lsm-trees-and-compaction",
+      "description": "lsm-tree, memtable, sstable, compaction, write-amplification, b-tree, write-optimized"
+    },
+    {
+      "id": "bloom-filters",
+      "title": "Bloom Filters",
+      "track": "advanced",
+      "track_name": "Advanced",
+      "section": "18. Storage Internals & Data Architecture",
+      "path": "/learn/bloom-filters",
+      "description": "bloom-filter, probabilistic, false-positive, no-false-negative, space-efficient, membership"
+    },
+    {
+      "id": "time-series-databases",
+      "title": "Time-Series Databases",
+      "track": "advanced",
+      "track_name": "Advanced",
+      "section": "18. Storage Internals & Data Architecture",
+      "path": "/learn/time-series-databases",
+      "description": "time-series, append-only, downsampling, retention, columnar, compression"
+    },
+    {
+      "id": "high-cardinality-data",
+      "title": "High-Cardinality Data",
+      "track": "advanced",
+      "track_name": "Advanced",
+      "section": "18. Storage Internals & Data Architecture",
+      "path": "/learn/high-cardinality-data",
+      "description": "cardinality, dimensions, metrics-vs-logs, wide-events, sampling, observability"
+    },
+    {
+      "id": "polyglot-persistence",
+      "title": "Polyglot Persistence",
+      "track": "advanced",
+      "track_name": "Advanced",
+      "section": "18. Storage Internals & Data Architecture",
+      "path": "/learn/polyglot-persistence",
+      "description": "polyglot-persistence, right-tool, data-shape, operational-complexity, consistency-across-stores"
+    },
+    {
+      "id": "database-federation",
+      "title": "Database Federation",
+      "track": "advanced",
+      "track_name": "Advanced",
+      "section": "18. Storage Internals & Data Architecture",
+      "path": "/learn/database-federation",
+      "description": "federation, functional-partitioning, split-by-domain, cross-database-joins, sharding-contrast"
+    },
+    {
+      "id": "lambda-vs-kappa-architecture",
+      "title": "Lambda vs Kappa Architecture",
+      "track": "advanced",
+      "track_name": "Advanced",
+      "section": "18. Storage Internals & Data Architecture",
+      "path": "/learn/lambda-vs-kappa-architecture",
+      "description": "lambda-architecture, kappa-architecture, batch-layer, speed-layer, reprocessing, stream-first"
+    },
+    {
+      "id": "global-load-balancing",
+      "title": "Global Load Balancing",
+      "track": "advanced",
+      "track_name": "Advanced",
+      "section": "19. Global Scale & Topology",
+      "path": "/learn/global-load-balancing",
+      "description": "global-load-balancing, geo-dns, anycast, latency-routing, geo-routing, failover"
+    },
+    {
+      "id": "multi-region-active-active",
+      "title": "Multi-Region Active-Active",
+      "track": "advanced",
+      "track_name": "Advanced",
+      "section": "19. Global Scale & Topology",
+      "path": "/learn/multi-region-active-active",
+      "description": "active-active, active-passive, multi-region, write-conflicts, failover, data-residency"
+    },
+    {
+      "id": "multi-region-consistency",
+      "title": "Multi-Region Consistency",
+      "track": "advanced",
+      "track_name": "Advanced",
+      "section": "19. Global Scale & Topology",
+      "path": "/learn/multi-region-consistency",
+      "description": "multi-region-consistency, cross-region-latency, bounded-staleness, regional-quorum, pacelc, cache-coherence"
+    },
+    {
+      "id": "edge-computing-and-caching",
+      "title": "Edge Computing & Caching",
+      "track": "advanced",
+      "track_name": "Advanced",
+      "section": "19. Global Scale & Topology",
+      "path": "/learn/edge-computing-and-caching",
+      "description": "edge-computing, edge-caching, cdn, edge-functions, latency, edge-state"
+    },
+    {
+      "id": "multi-tenancy",
+      "title": "Multi-Tenancy",
+      "track": "advanced",
+      "track_name": "Advanced",
+      "section": "19. Global Scale & Topology",
+      "path": "/learn/multi-tenancy",
+      "description": "multi-tenancy, isolation, shared-vs-siloed, noisy-neighbor, tenant-id, data-isolation"
+    },
+    {
+      "id": "api-gateway-vs-service-mesh",
+      "title": "API Gateway vs Service Mesh",
+      "track": "advanced",
+      "track_name": "Advanced",
+      "section": "19. Global Scale & Topology",
+      "path": "/learn/api-gateway-vs-service-mesh",
+      "description": "api-gateway, service-mesh, north-south, east-west, sidecar, mtls"
+    },
+    {
+      "id": "cascading-failure-prevention",
+      "title": "Cascading Failure Prevention",
+      "track": "advanced",
+      "track_name": "Advanced",
+      "section": "20. Resilience & Failure at Scale",
+      "path": "/learn/cascading-failure-prevention",
+      "description": "cascading-failure, circuit-breaker, bulkhead, timeout, retry-storm, load-shedding"
+    },
+    {
+      "id": "blast-radius-and-failure-domains",
+      "title": "Blast Radius & Failure Domains",
+      "track": "advanced",
+      "track_name": "Advanced",
+      "section": "20. Resilience & Failure at Scale",
+      "path": "/learn/blast-radius-and-failure-domains",
+      "description": "blast-radius, failure-domain, cell-based-architecture, isolation, shuffle-sharding, availability-zones"
+    },
+    {
+      "id": "thundering-herd",
+      "title": "The Thundering Herd Problem",
+      "track": "advanced",
+      "track_name": "Advanced",
+      "section": "20. Resilience & Failure at Scale",
+      "path": "/learn/thundering-herd",
+      "description": "thundering-herd, cache-stampede, jitter, request-coalescing, backoff, synchronized-clients"
+    },
+    {
+      "id": "hot-partitions",
+      "title": "Hot Partitions",
+      "track": "advanced",
+      "track_name": "Advanced",
+      "section": "20. Resilience & Failure at Scale",
+      "path": "/learn/hot-partitions",
+      "description": "hot-partition, hotspot, skew, key-salting, write-sharding, celebrity-problem"
+    },
+    {
+      "id": "split-brain",
+      "title": "Split-Brain",
+      "track": "advanced",
+      "track_name": "Advanced",
+      "section": "20. Resilience & Failure at Scale",
+      "path": "/learn/split-brain",
+      "description": "split-brain, network-partition, quorum, fencing, stonith, witness"
+    },
+    {
+      "id": "backpressure-and-load-shedding",
+      "title": "Backpressure & Load Shedding",
+      "track": "advanced",
+      "track_name": "Advanced",
+      "section": "20. Resilience & Failure at Scale",
+      "path": "/learn/backpressure-and-load-shedding",
+      "description": "backpressure, load-shedding, flow-control, admission-control, bounded-queues, prioritization"
+    },
+    {
+      "id": "zero-downtime-migration",
+      "title": "Zero-Downtime Migration",
+      "track": "advanced",
+      "track_name": "Advanced",
+      "section": "20. Resilience & Failure at Scale",
+      "path": "/learn/zero-downtime-migration",
+      "description": "zero-downtime, expand-contract, dual-writes, backfill, schema-migration, rollback"
+    },
+    {
+      "id": "slis-slos-error-budgets",
+      "title": "SLIs, SLOs & Error Budgets",
+      "track": "advanced",
+      "track_name": "Advanced",
+      "section": "21. Operability & Architecture Patterns",
+      "path": "/learn/slis-slos-error-budgets",
+      "description": "sli, slo, sla, error-budget, reliability-targets, burn-rate"
+    },
+    {
+      "id": "distributed-tracing-at-scale",
+      "title": "Distributed Tracing at Scale",
+      "track": "advanced",
+      "track_name": "Advanced",
+      "section": "21. Operability & Architecture Patterns",
+      "path": "/learn/distributed-tracing-at-scale",
+      "description": "distributed-tracing, opentelemetry, context-propagation, sampling, trace-storage, span-attributes"
+    },
+    {
+      "id": "tail-based-sampling",
+      "title": "Tail-Based Sampling",
+      "track": "advanced",
+      "track_name": "Advanced",
+      "section": "21. Operability & Architecture Patterns",
+      "path": "/learn/tail-based-sampling",
+      "description": "tail-based-sampling, head-based-sampling, trace-buffering, decision-after-completion, signal-per-trace"
+    },
+    {
+      "id": "observability-driven-development",
+      "title": "Observability-Driven Development",
+      "track": "advanced",
+      "track_name": "Advanced",
+      "section": "21. Operability & Architecture Patterns",
+      "path": "/learn/observability-driven-development",
+      "description": "observability-driven-development, instrument-first, wide-events, unknown-unknowns, debugging-in-production, slos"
+    },
+    {
+      "id": "strangler-fig-pattern",
+      "title": "Strangler Fig Pattern",
+      "track": "advanced",
+      "track_name": "Advanced",
+      "section": "21. Operability & Architecture Patterns",
+      "path": "/learn/strangler-fig-pattern",
+      "description": "strangler-fig, incremental-migration, legacy-modernization, facade, routing, big-bang-rewrite"
+    },
+    {
+      "id": "hexagonal-architecture",
+      "title": "Hexagonal Architecture",
+      "track": "advanced",
+      "track_name": "Advanced",
+      "section": "21. Operability & Architecture Patterns",
+      "path": "/learn/hexagonal-architecture",
+      "description": "hexagonal-architecture, ports-and-adapters, dependency-inversion, domain-isolation, testability, clean-architecture"
+    },
+    {
+      "id": "backend-for-frontend",
+      "title": "Backend for Frontend (BFF)",
+      "track": "advanced",
+      "track_name": "Advanced",
+      "section": "21. Operability & Architecture Patterns",
+      "path": "/learn/backend-for-frontend",
+      "description": "bff, api-aggregation, client-specific-api, over-fetching, api-gateway, frontend-backend"
+    },
+    {
+      "id": "capstone-distributed-key-value-store",
+      "title": "Capstone — Design a Distributed Key-Value Store",
+      "track": "advanced",
+      "track_name": "Advanced",
+      "section": "22. Capstones",
+      "path": "/learn/capstone-distributed-key-value-store",
+      "description": "dynamo, consistent-hashing, quorums, vector-clocks, gossip, hinted-handoff, merkle-trees"
+    },
+    {
+      "id": "capstone-payment-system",
+      "title": "Capstone — Design a Payment System",
+      "track": "advanced",
+      "track_name": "Advanced",
+      "section": "22. Capstones",
+      "path": "/learn/capstone-payment-system",
+      "description": "payments, idempotency, exactly-once, saga, transactional-outbox, transactional-inbox, double-entry, reconciliation"
+    },
+    {
+      "id": "rate-limiter",
+      "title": "Design a Rate Limiter",
+      "track": "use-cases",
+      "track_name": "Use Cases",
+      "section": "23. Core Building Blocks",
+      "path": "/learn/rate-limiter",
+      "description": "rate-limiting, token-bucket, sliding-window, distributed-counters, redis, fail-open"
+    },
+    {
+      "id": "distributed-unique-id-generator",
+      "title": "Design a Unique ID Generator (Snowflake)",
+      "track": "use-cases",
+      "track_name": "Use Cases",
+      "section": "23. Core Building Blocks",
+      "path": "/learn/distributed-unique-id-generator",
+      "description": "snowflake-id, distributed-id, time-sortable, clock-skew, worker-id-assignment, bit-packing"
+    },
+    {
+      "id": "notification-system",
+      "title": "Design a Notification System",
+      "track": "use-cases",
+      "track_name": "Use Cases",
+      "section": "23. Core Building Blocks",
+      "path": "/learn/notification-system",
+      "description": "fan-out, idempotency, dead-letter-queue, retry-backoff, templating, user-preferences"
+    },
+    {
+      "id": "typeahead-autocomplete",
+      "title": "Design Search Autocomplete (Typeahead)",
+      "track": "use-cases",
+      "track_name": "Use Cases",
+      "section": "23. Core Building Blocks",
+      "path": "/learn/typeahead-autocomplete",
+      "description": "trie, top-k, precompute-vs-query-time, popularity-ranking, log-mining-pipeline, edge-caching"
+    },
+    {
+      "id": "distributed-cache",
+      "title": "Design a Distributed Cache (Redis-like)",
+      "track": "use-cases",
+      "track_name": "Use Cases",
+      "section": "23. Core Building Blocks",
+      "path": "/learn/distributed-cache",
+      "description": "consistent-hashing, replication, cache-eviction, hot-keys, smart-clients, persistence"
+    },
+    {
+      "id": "distributed-message-queue",
+      "title": "Design a Distributed Message Queue (Kafka-like)",
+      "track": "use-cases",
+      "track_name": "Use Cases",
+      "section": "23. Core Building Blocks",
+      "path": "/learn/distributed-message-queue",
+      "description": "append-only-log, partitioning, consumer-groups, replication, retention-and-compaction, producer-acks"
+    },
+    {
+      "id": "video-streaming",
+      "title": "Design a Video Streaming Service (YouTube/Netflix)",
+      "track": "use-cases",
+      "track_name": "Use Cases",
+      "section": "24. Large-Scale Systems",
+      "path": "/learn/video-streaming",
+      "description": "transcoding-pipeline, adaptive-bitrate, object-storage, cdn-delivery, hot-cold-tiering, async-processing"
+    },
+    {
+      "id": "ride-hailing",
+      "title": "Design a Ride-Hailing Service (Uber/Lyft)",
+      "track": "use-cases",
+      "track_name": "Use Cases",
+      "section": "24. Large-Scale Systems",
+      "path": "/learn/ride-hailing",
+      "description": "geospatial-indexing, location-ingest, matching-dispatch, surge-pricing, websockets, regional-sharding"
+    },
+    {
+      "id": "file-storage-and-sync",
+      "title": "Design a File Storage & Sync Service (Dropbox/Drive)",
+      "track": "use-cases",
+      "track_name": "Use Cases",
+      "section": "24. Large-Scale Systems",
+      "path": "/learn/file-storage-and-sync",
+      "description": "content-addressed-storage, file-chunking, delta-sync, merkle-trees, blob-object-store, conflict-resolution"
+    },
+    {
+      "id": "web-crawler",
+      "title": "Design a Web Crawler + Search Index (Google)",
+      "track": "use-cases",
+      "track_name": "Use Cases",
+      "section": "24. Large-Scale Systems",
+      "path": "/learn/web-crawler",
+      "description": "url-frontier, politeness, content-dedup, inverted-index, crawl-freshness, distributed-fetchers"
+    },
+    {
+      "id": "proximity-service",
+      "title": "Design a Proximity Service (Yelp / Nearby)",
+      "track": "use-cases",
+      "track_name": "Use Cases",
+      "section": "24. Large-Scale Systems",
+      "path": "/learn/proximity-service",
+      "description": "geospatial-indexing, geohash, quadtree, range-queries, read-heavy-caching, region-sharding"
+    },
+    {
+      "id": "e-commerce-flash-sale",
+      "title": "Design E-commerce Checkout & Flash Sale (Amazon)",
+      "track": "use-cases",
+      "track_name": "Use Cases",
+      "section": "24. Large-Scale Systems",
+      "path": "/learn/e-commerce-flash-sale",
+      "description": "inventory-reservation, oversell-prevention, idempotent-checkout, admission-control, cart-vs-order-consistency, payment-saga"
+    },
+    {
+      "id": "url-shortener",
+      "title": "Design a URL Shortener (that survives going viral)",
+      "track": "use-cases",
+      "track_name": "Use Cases",
+      "section": "24. Large-Scale Systems",
+      "path": "/learn/url-shortener",
+      "description": "caching, hot-keys, cdn-edge-caching, request-coalescing, read-replicas, horizontal-scaling, redis-cluster"
+    },
+    {
+      "id": "collaborative-editor",
+      "title": "Design a Collaborative Document Editor (Google Docs)",
+      "track": "use-cases",
+      "track_name": "Use Cases",
+      "section": "25. Real-Time & Data-Intensive",
+      "path": "/learn/collaborative-editor",
+      "description": "operational-transformation, crdts, websockets, presence, snapshots, offline-sync"
+    },
+    {
+      "id": "leaderboard",
+      "title": "Design a Real-Time Leaderboard",
+      "track": "use-cases",
+      "track_name": "Use Cases",
+      "section": "25. Real-Time & Data-Intensive",
+      "path": "/learn/leaderboard",
+      "description": "sorted-set, rank-queries, score-sharding, hot-keys, approximate-rank, time-windowed-aggregation"
+    },
+    {
+      "id": "ad-click-aggregator",
+      "title": "Design an Ad Click Aggregator",
+      "track": "use-cases",
+      "track_name": "Use Cases",
+      "section": "25. Real-Time & Data-Intensive",
+      "path": "/learn/ad-click-aggregator",
+      "description": "stream-processing, windowed-aggregation, idempotency, deduplication, watermarks, lambda-architecture"
+    },
+    {
+      "id": "distributed-job-scheduler",
+      "title": "Design a Distributed Job Scheduler",
+      "track": "use-cases",
+      "track_name": "Use Cases",
+      "section": "25. Real-Time & Data-Intensive",
+      "path": "/learn/distributed-job-scheduler",
+      "description": "job-scheduling, leader-election, fencing-tokens, at-least-once-delivery, retries-and-backoff, dead-letter-queue"
+    },
+    {
+      "id": "metrics-monitoring-system",
+      "title": "Design a Metrics & Monitoring System (Prometheus-like)",
+      "track": "use-cases",
+      "track_name": "Use Cases",
+      "section": "25. Real-Time & Data-Intensive",
+      "path": "/learn/metrics-monitoring-system",
+      "description": "time-series, high-cardinality, pull-vs-push, downsampling, query-engine, burn-rate-alerting"
+    },
+    {
+      "id": "ticketing-system",
+      "title": "Design a Ticketing System (Ticketmaster)",
+      "track": "use-cases",
+      "track_name": "Use Cases",
+      "section": "26. Correctness & Booking",
+      "path": "/learn/ticketing-system",
+      "description": "seat-inventory, temporary-holds, optimistic-locking, virtual-waiting-room, payment-saga, fairness"
+    },
+    {
+      "id": "hotel-flight-booking",
+      "title": "Design a Hotel/Flight Booking System (Booking.com)",
+      "track": "use-cases",
+      "track_name": "Use Cases",
+      "section": "26. Correctness & Booking",
+      "path": "/learn/hotel-flight-booking",
+      "description": "saga-pattern, inventory-holds, idempotency, overbooking, read-through-cache, compensation"
+    },
+    {
+      "id": "llm-inference-serving",
+      "title": "Design an LLM Inference Serving System (ChatGPT backend)",
+      "track": "use-cases",
+      "track_name": "Use Cases",
+      "section": "27. Modern AI Systems",
+      "path": "/learn/llm-inference-serving",
+      "description": "gpu-serving, continuous-batching, kv-cache, token-streaming, autoscaling, multi-tenant-fairness"
+    },
+    {
+      "id": "rag-vector-search",
+      "title": "Design RAG + a Vector Database (Semantic Search)",
+      "track": "use-cases",
+      "track_name": "Use Cases",
+      "section": "27. Modern AI Systems",
+      "path": "/learn/rag-vector-search",
+      "description": "embeddings, approximate-nearest-neighbor, hnsw-ivf, hybrid-search, chunking, retrieval-augmented-generation"
+    },
+    {
+      "id": "recommendation-system",
+      "title": "Design a Recommendation System",
+      "track": "use-cases",
+      "track_name": "Use Cases",
+      "section": "27. Modern AI Systems",
+      "path": "/learn/recommendation-system",
+      "description": "two-stage-retrieval, candidate-generation, ranking-models, embeddings, feature-pipelines, ab-testing"
+    },
+    {
+      "id": "feature-store",
+      "title": "Design a Feature Store (Real-Time Personalization)",
+      "track": "use-cases",
+      "track_name": "Use Cases",
+      "section": "27. Modern AI Systems",
+      "path": "/learn/feature-store",
+      "description": "feature-store, online-offline-parity, point-in-time-correctness, feature-pipelines, feature-registry, low-latency-serving"
+    }
+  ]
+}
